@@ -2,7 +2,7 @@
   "version": 3,
   "name": "Groundwork",
   "tagline": "Work on habits, focus timer & workouts",
-  "pitch": "Tap a ring when you do a habit, work through today's tasks with a focus timer, and workout logging.",
+  "pitch": "Tap a ring when you do a habit, work through today's tasks with a focus timer, and log your workouts.",
   "accent": "#527f35",
   "status": "Live",
 
@@ -14,7 +14,7 @@
   ],
 
   "features": [
-    { "title": "Your year at a glance", "text": "Month and Year views show every check-in, your best runs and how you compare.",
+    { "title": "Your year at a glance", "text": "Month and Year views show every check-in, your best runs and your progress.",
       "details": ["Check-ins, days you showed up and your longest run", "Each habit's year as a grid, month by month", "This month so far vs. the same days last month"],
       "screen": { "src": "year.png", "alt": "Groundwork's Year view: 417 check-ins, 107 days showed up, longest run 32, and a grid of check-ins per habit by month" } },
     { "title": "Tasks on a focus timer", "text": "Give each task a time, then start focus and take them one by one.",

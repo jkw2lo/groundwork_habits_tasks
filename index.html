@@ -616,6 +616,7 @@ dialog h2{font-size:20px; font-stretch:112%; margin-bottom:18px}
 .note{font-size:12.5px; color:var(--ink-3); margin:14px 0 0; line-height:1.45}
 .note.err{color:var(--g-clay); font-weight:600}
 #sp-hint{margin-top:9px}
+#wf-clear[hidden] ~ #wf-cancel{margin-left:auto}
 
 .times{display:flex; flex-wrap:wrap; gap:7px; margin-bottom:11px}
 .time-pill{display:inline-flex; align-items:center; gap:5px; padding:5px 6px 5px 13px;
@@ -1343,6 +1344,114 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   .top-in{gap:10px}
   .brand span{display:none}
 }
+
+/* ---------- phones ----------
+   The sections (Habits, Tasks, Workout) move to a bar along the bottom edge, and
+   the header keeps only the views inside the section you're in. */
+.nav-ic{display:none}
+/* a phone on its side, or a narrow window: one row of header, so drop the words that don't navigate */
+@media (max-width:980px){ .brand span, .chip span.txt{display:none} }
+@media (max-width:640px){
+  body{--nav-h:calc(57px + env(safe-area-inset-bottom, 0px)); padding-bottom:calc(var(--nav-h) + 44px)}
+  body.wo-focusing{--nav-h:0px}
+  /* no backdrop-filter here: it would pin the fixed bar to the header instead of the screen */
+  header.top{background:var(--ground); backdrop-filter:none}
+  .top-in{flex-wrap:nowrap; min-height:56px; padding-top:8px; padding-bottom:8px; gap:8px}
+  .top-in > .spacer{display:none}
+  .navs{order:0; width:auto; flex:1 1 auto; min-width:0; flex-wrap:nowrap}
+  .tools{gap:2px}
+  .icon-btn{width:38px; height:40px}
+  #btn-group[style*="hidden"]{display:none}
+  .navs #main-tabs{position:fixed; left:0; right:0; bottom:0; z-index:30; margin:0; gap:0; border-radius:0;
+    padding:4px 10px calc(4px + env(safe-area-inset-bottom, 0px)); background:var(--surface); border-top:1px solid var(--hairline)}
+  #main-tabs button{flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px;
+    min-height:48px; padding:4px 6px; border-radius:12px; font-size:11.5px; font-weight:600; color:var(--ink-3)}
+  #main-tabs button[aria-selected="true"]{background:none; box-shadow:none; color:var(--ink)}
+  #main-tabs .nav-ic{display:block}
+  #main-tabs button[aria-selected="true"] .nav-ic{stroke-width:2.4}
+  .view{padding-top:20px}
+
+  /* bars that pop up from the bottom clear the nav */
+  .nudge{bottom:12px}   /* tucked away below the screen until it's .up */
+  .nudge.up, .wo-rest, .wo-feel{bottom:calc(var(--nav-h) + 12px)}
+  .wo-rest:not([hidden]) ~ .wo-feel, .wo-rest:not([hidden]) ~ .nudge.up, .wo-feel:not([hidden]) ~ .nudge.up{bottom:calc(var(--nav-h) + 72px)}
+  .wo-rest:not([hidden]) ~ .wo-feel:not([hidden]) ~ .nudge.up{bottom:calc(var(--nav-h) + 132px)}
+  .wo-rest{width:max-content}
+
+  /* under 16px, iOS zooms the page whenever a box is tapped */
+  input:not([type="range"]), textarea, select{font-size:16px !important}
+
+  /* fingers, not cursors */
+  .stepper button, .wo-daynav button, .wo-gmove button, .num-step button{width:38px; height:38px}
+  .task .row-btn, .cat-row button, .span-row button, .wtp-del, .wo-note-list li button, .wo-feel .x{width:38px; height:38px}
+  .tile-menu{width:36px; height:36px}
+  .time-pill button{width:30px; height:30px}
+  .tick{position:relative}
+  .tick::after{content:""; position:absolute; inset:-10px}
+  .cat-picks button{padding-top:8px; padding-bottom:8px}
+
+  /* sheets: the buttons stay in reach however long the sheet is */
+  dialog{padding:22px 20px 0; width:calc(100vw - 20px); max-width:none; max-height:calc(100dvh - 20px)}
+  dialog.wide, dialog.wide.xwide{width:calc(100vw - 20px)}
+  .dlg-actions{position:sticky; bottom:0; z-index:4; margin:20px -20px 0; padding:12px 20px 14px;
+    background:var(--surface); border-top:1px solid var(--hairline)}
+  dialog .confirm{margin-bottom:22px}
+  .wt-l{letter-spacing:.02em}
+  .focus-actions{gap:8px}
+  .focus-actions .btn{padding-left:13px; padding-right:13px}
+  .dlg-actions .btn{white-space:nowrap; padding-left:14px; padding-right:14px}
+  .dlg-actions .btn-danger{padding-left:0}
+  .field.two > div{min-width:0}
+  .field.two input{min-width:0; padding-left:9px; padding-right:7px}
+
+  /* buttons under Today line up in pairs */
+  .today-actions{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px}
+  .today-actions .add-tile{justify-content:center; min-height:44px; padding:8px 10px; text-align:center}
+  .today-actions > :last-child:nth-child(odd){grid-column:1 / -1}
+  .layout-pick select{min-width:0; max-width:100%}
+  .arr-actions{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr))}
+  .arr-actions .spacer{display:none}
+  .arr-actions > *{justify-content:center; min-height:44px}
+
+  /* month and year */
+  .period-bar{gap:12px; margin-bottom:20px}
+  .period-bar .js-mark{padding:8px 14px; margin-left:auto}
+  .cal{max-width:none; flex:1 1 100%}
+  .cell{font-size:13px}
+  .card-head .facts{margin-left:0; flex:1 1 auto}
+  .yrow{gap:6px}
+  .yrow .cells{min-width:0; gap:2px}
+  .ycell{border-radius:2px}
+  .stat-row{display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:18px 14px}
+  .stat label{letter-spacing:.06em; line-height:1.35}
+
+  /* tasks */
+  .task-bar{gap:8px}
+  .task-bar .grow{display:none}
+  .task-bar .tabs button{padding-left:10px; padding-right:10px; font-size:13px}
+  .task-bar .btn{margin-left:auto; padding-left:14px; padding-right:14px}
+  .ttext, .log-row .what{white-space:normal; overflow-wrap:anywhere; line-height:1.35}
+  .task{gap:10px; padding-right:6px}
+  .task .row-btn{margin-left:-8px}
+
+  /* workout */
+  #wo-history .log-row .at{width:24px}
+  .wo-vbar .tabs{width:100%}
+  .wo-vbar .tabs button{flex:1; min-height:36px}
+  #view-workout:has(.wo-decking) #wo-helpbar{display:none}
+  .wd-stage{position:relative; padding-bottom:6px}
+  .wd-nav{position:absolute; bottom:0; width:48px; height:48px}
+  .wd-nav:first-child{left:0}
+  .wd-nav:last-child{right:0}
+  .wo-focusing .view{padding-top:env(safe-area-inset-top, 0px)}
+  .wo-focusing .wo-sw-box{height:calc(100vh - 320px); height:calc(100dvh - 320px)}
+}
+@media (max-width:350px){
+  .top-in > .brand{display:none}
+  .navs .tabs button{padding-left:7px; padding-right:7px}
+  .tiles{grid-template-columns:repeat(auto-fill, minmax(calc(128px * var(--tile, 1)), 1fr))}
+  #wo-tiles.wo-m .tiles{grid-template-columns:repeat(auto-fill, minmax(calc(128px * var(--tile, 1)), 1fr))}
+}
 </style>
 
 <header class="top">
@@ -1372,9 +1481,9 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
         <button role="tab" data-wv="history" aria-selected="false">History</button>
       </nav>
       <nav class="tabs" id="main-tabs" role="tablist" aria-label="Sections">
-        <button role="tab" data-sec="habits" aria-selected="true">Habits</button>
-        <button role="tab" data-sec="tasks" aria-selected="false">Tasks</button>
-        <button role="tab" data-sec="workout" aria-selected="false" hidden>Workout</button>
+        <button role="tab" data-sec="habits" aria-selected="true"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.5 2.5 4.8-5.2"/></svg>Habits</button>
+        <button role="tab" data-sec="tasks" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.3 1.3L7.8 5M4 13l1.3 1.3 2.5-2.8M4 19.5l1.3 1.3 2.5-2.8M12 6.5h8M12 13h8M12 19.5h8"/></svg>Tasks</button>
+        <button role="tab" data-sec="workout" aria-selected="false" hidden><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg>Workout</button>
       </nav>
     </div>
     <div class="chip" id="chip" data-state="saved" title="Saving status">
@@ -3867,11 +3976,13 @@ document.getElementById("main-tabs").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
   section = b.dataset.sec;
   applyNav();
+  window.scrollTo(0, 0);
 });
 document.getElementById("habit-tabs").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
   view = b.dataset.view;
   applyNav();
+  window.scrollTo(0, 0);
 });
 document.getElementById("m-prev").addEventListener("click", function(){
   if (mCur.m === 0) { mCur.m = 11; mCur.y--; } else mCur.m--;
@@ -7089,6 +7200,7 @@ document.getElementById("wo-tabs").addEventListener("click", function(e){
   woDetail = null;
   if (woView !== "today") woDeckView = null;
   renderWorkout();
+  window.scrollTo(0, 0);
 });
 
 function renderWorkout(){

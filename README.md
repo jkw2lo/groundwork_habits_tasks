@@ -50,6 +50,16 @@ tray onto spots — or tap a habit, then tap a spot. Empty spots stay empty on T
 Habits left in the tray show under the board, and new habits drop into the first free
 spot. Grouping by category takes precedence over the custom board while it is on.
 
+## Phones
+
+At 640px and under, the sections (Habits, Tasks, Workout) sit in a bar along the bottom
+edge and the header holds only the views inside the current section. The bar is the same
+`#main-tabs` element, pinned with CSS, so the header must not get a `backdrop-filter` or
+`transform` there (either one would pin the bar to the header instead of the screen). It
+hides with the header during a workout. Bars that pop up from the bottom (nudge, rest timer,
+how it felt) sit above it through `--nav-h`. Sheets keep their buttons pinned at the bottom,
+and text boxes are 16px so iOS doesn't zoom in on them.
+
 ## Weather
 
 Today shows the current weather under the date: temperature, conditions, high/low, "feels

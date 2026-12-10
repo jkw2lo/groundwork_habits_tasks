@@ -6,10 +6,10 @@
   "accent": "#527f35",
   "status": "Live",
 
-  "problem": "Most habit trackers reset your streak the day you go on a trip.",
+  "problem": "To build better habits and hold myself accountable, to-dos included.",
   "stats": [
     { "value": "3", "label": "views of every habit: today, month, year" },
-    { "value": "4", "label": "scenes that grow while you focus" },
+    { "value": "1", "label": "place for habits, to-dos and workouts" },
     { "value": "47", "label": "exercises to pick from, by muscle group" }
   ],
 
@@ -20,8 +20,8 @@
     { "title": "Tasks on a focus timer", "text": "Give each task a time, then start focus and take them one by one.",
       "details": ["Do later, +5 min, pause or done, without leaving focus", "A seedling, tower or gumball scene grows as you work", "Unfinished tasks wait under Outstanding"],
       "screen": { "src": "tasks.png", "alt": "Groundwork's Tasks view: 1 of 4 cleared, 10 min focused today, three tasks with times and a Start focus button" } },
-    { "title": "Workouts, one tap per set", "text": "Turn on workout mode and each exercise becomes a circle you tap as your sets go in.",
-      "details": ["Deal me a workout picks a short list from today's plan and what's overdue", "Tells you when to add weight, and offers a step back if sets fall short", "Weekly sets per muscle group, records and a monthly review"],
+    { "title": "Workouts, one tap per set", "text": "In workout mode, each exercise becomes a circle you tap as your sets go in.",
+      "details": ["Deal me a workout picks from today's plan and what's overdue", "Tells you when to add weight, or step back if sets fall short", "Weekly sets per muscle group, records and a monthly review"],
       "screen": { "src": "workout.png", "alt": "Groundwork's Workout tab: Pull day, Back and Shoulders, 0 of 6 highlights done, with red recommended circles for Barbell row, Pull-ups, Deadlift, Overhead press and Lateral raise" } },
     { "title": "Streaks survive a trip", "text": "Mark days away and your streak carries straight over them.",
       "details": ["Or log days you did it but forgot to tap", "Away days count neither for nor against you"] },

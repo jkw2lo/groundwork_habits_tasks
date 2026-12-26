@@ -81,6 +81,9 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
 - **Layout** picks how the Chores page looks on this device: **Buttons** (the default), **Tap
   your half**, **A side each** or **By room**. In the last three, one tap logs both the chore
   and the person.
+- **Who shows** (in the Layout dialog) sets each person to always, on a schedule (weekdays and
+  optional hours) or hidden on this device. Hidden people's entries still count; a button at
+  the top brings them back, for a minute in wall mode. If nobody is due to show, everyone does.
 - **Plan by day** (off by default, shared by all devices) gives weekly chores weekdays and
   monthly ones a "first Monday" and so on, then shows only that day's chores. Daily chores
   always show; ones with no day picked show until they're done that week or month. **Keep
@@ -88,8 +91,12 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   off, they drop away. **All chores** looks past the plan.
 - **Wall mode** (screens over 640px) is for a shared tablet: it hides the rest of the app,
   keeps the screen awake where the browser allows it, opens on Chores, holds back habit
-  reminders, and returns to today a minute after someone looks at another day. It hides the
-  other sections but doesn't lock them.
+  reminders, and returns to today a minute after someone looks at another day.
+  **Logged** lists the day's entries to edit or remove. Dialogs left open
+  there close after a minute.
+- **Wall mode code** (Settings, optional) asks for 4 digits to leave wall mode. It's shared by
+  all devices and readable in Settings, the synced data and backups, so it keeps casual hands
+  out rather than securing anything.
 - **Tally:** time, share and number of chores per person, and a table by chore, for this
   week, last week, this month or all time. Time is each chore's set minutes unless the
   entry was edited. **Week by week** charts each person's hours for the last eight weeks,
@@ -100,7 +107,8 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   room (used by By room; guessed from the name until picked).
   Removing a chore or person keeps their past entries.
 
-The layout and wall mode are per device (`day-rings-v1:chore-look`, `:chore-wall`), not synced.
+The layout, wall mode and who shows are per device (`day-rings-v1:chore-look`, `:chore-wall`,
+`:chore-show`), not synced.
 Data is in `state.chores`. Other data syncs as "newest copy wins", but chore entries from
 two devices are combined (`chMerge`), so two phones on one account don't erase each other.
 This also means that importing an older backup while signed in brings back entries another

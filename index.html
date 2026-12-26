@@ -1426,6 +1426,8 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
 [data-pc]{--pt:var(--on-glaze)}
 [data-pc="ochre"]{--pt:#182018; --pc:#DFA239 !important}   /* brighter than --g-ochre: it fills whole tiles here */
 .ch-tools{margin-left:auto; display:flex; gap:8px}
+.ch-tools .guest{max-width:180px; overflow:hidden; text-overflow:ellipsis}
+@media (min-width:641px) and (max-width:899px){ .ch-day{flex-wrap:wrap} }
 .ch-day .ch-tools button{min-width:0; padding:0 14px; font-size:13.5px; font-weight:600; min-height:38px; height:auto}
 .ch-day.big{margin-bottom:14px; min-height:44px}
 .ch-day.big h1{font-size:clamp(20px, 3vw, 32px); font-stretch:114%; letter-spacing:-.02em; line-height:1.1}
@@ -1467,7 +1469,10 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-cols{display:flex; flex-direction:column; gap:14px; flex:1}
 .ch-col{display:flex; flex-direction:column; gap:7px}
 .ch-col h3{font-size:14.5px; font-family:var(--body); font-weight:600}
-.ch-col > div{flex:var(--r, 1) 1 auto; display:grid; gap:8px; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(104px, 1fr)}
+.ch-band, .ch-blk{display:flex; flex-direction:column; gap:7px; min-width:0}
+.ch-band{flex:var(--r, 1) 1 auto}
+.ch-blk{flex:1 1 auto}
+.ch-keys{flex:var(--r, 1) 1 auto; display:grid; gap:8px; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(104px, 1fr)}
 .ch-key{min-width:0; border-radius:16px; padding:8px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
   text-align:center; background:var(--st); color:var(--sx)}
 .ch-key .ch-ic{font-size:38px}
@@ -1496,6 +1501,8 @@ span.ch-ic{font-size:.8em; width:auto}
   font-size:16px; font-weight:700; line-height:1.15; background:var(--surface); color:color-mix(in srgb, var(--pc) 52%, var(--ink))}
 .ch-pick span{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
 .ch-pick i{font-style:normal; font-size:16px; line-height:1; white-space:nowrap}
+@media (max-width:640px){ .ch-sides.solo .ch-keys{grid-template-columns:repeat(2, minmax(0,1fr))} }
+.ch-rooms.solo .ch-picks{flex-basis:36%}
 .ch-rooms.crowd .ch-line{flex-wrap:wrap; align-content:center; gap:8px 12px; padding:8px 0}
 .ch-rooms.crowd .tx{flex:1 1 60%}
 .ch-rooms.crowd .ch-line{max-height:none}
@@ -1506,8 +1513,35 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-face small{font-size:13.5px; font-weight:600; margin-top:-5px}
 .ch-face:has(small) .ch-ic{font-size:40px}
 .ch-tools button{white-space:nowrap}
-@media (max-width:640px){ .ch-face:has(small) .ch-ic{font-size:32px} .ch-day{flex-wrap:wrap} .ch-day.big h1{flex:1 1 0} .ch-tools:has([data-ch="all"]){flex:1 1 100%; margin:0} .ch-tools:has([data-ch="all"]) button{flex:1} }
+@media (max-width:640px){ .ch-face:has(small) .ch-ic{font-size:32px} .ch-day{flex-wrap:wrap} .ch-day.big h1{flex:1 1 0} .ch-tools:has([data-ch="all"], .guest){flex:1 1 100%; margin:0} .ch-tools:has([data-ch="all"], .guest) button{flex:1; padding:0 8px; overflow:hidden; text-overflow:ellipsis} }
 .ch-day .ch-tools [aria-pressed="true"]{background:var(--ink); color:var(--ground)}
+
+#cl-who h3{font-size:15px; margin:20px 0 4px}
+.cl-p{display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px; padding:11px 0; border-top:1px solid var(--hairline)}
+.cl-p > b{flex:1 1 110px; min-width:0; font-size:15px; overflow-wrap:anywhere}
+.cl-p .ch-dot{display:inline-block; margin-right:8px}
+.cl-m{display:flex; gap:5px; flex-wrap:wrap}
+.cl-m button{min-height:40px; padding:0 12px; border-radius:10px; font-size:13.5px; font-weight:600; background:var(--ground); border:1px solid var(--hairline); color:var(--ink-2)}
+.cl-m button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.cl-t{flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
+.cl-t .cp-days{flex:0 1 310px}
+.cl-t small{flex:1 1 100%; font-size:12.5px; color:var(--ink-2)}
+.cl-h{display:flex; flex-wrap:wrap; gap:8px 12px; font-size:13.5px}
+.cl-h input{height:40px; padding:0 8px; font-size:16px; border-radius:10px; border:1px solid var(--hairline-2); background:var(--ground); color:var(--ink)}
+.cg-row{display:flex; align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--hairline)}
+.cg-row .tx{flex:1; min-width:0}
+.cg-row b{display:block; font-size:15.5px; overflow-wrap:anywhere}
+.cg-row small{display:block; font-size:13px; color:var(--ink-2); margin-top:2px}
+.cg-row .ch-dot{display:inline-block; margin-right:6px}
+.cg-row .btn{min-height:46px; flex:none}
+.cx-dots{display:flex; justify-content:center; gap:16px; margin:10px 0 4px}
+.cx-dots i{width:15px; height:15px; border-radius:50%; border:2px solid var(--ink-2)}
+.cx-dots i.on{background:var(--ink); border-color:var(--ink)}
+#cx-msg{min-height:20px; text-align:center; margin:0 0 10px}
+.cx-pad{display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:8px; max-width:300px; margin:0 auto 14px}
+.cx-pad button{height:62px; border-radius:14px; font-size:23px; font-weight:600; background:var(--ground); border:1px solid var(--hairline); color:var(--ink)}
+.cx-pad button:active{background:var(--hairline-2)}
+#s-ch-pin{width:92px; height:44px; flex:none; text-align:center; font-size:16px; letter-spacing:.1em; border-radius:10px; border:1px solid var(--hairline-2); background:var(--ground); color:var(--ink)}
 
 .cp-grid{margin:18px 0 12px; border-top:1px solid var(--hairline)}
 .cp-row{display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; padding:9px 0; border-bottom:1px solid var(--hairline)}
@@ -1521,7 +1555,7 @@ span.ch-ic{font-size:.8em; width:auto}
 
 @media (min-width:641px){
   .ch-halves{grid-template-columns:repeat(4, minmax(0,1fr))}
-  .ch-col.w > div{grid-template-columns:repeat(var(--wm), minmax(0,1fr))}
+  .ch-col.w .ch-keys{grid-template-columns:repeat(var(--wm), minmax(0,1fr))}
   .ch-toast.top{top:78px; bottom:auto; left:auto; right:clamp(20px, 3.5vw, 56px); transform:none}
   body.ch-wall .ch-toast.top{top:10px; right:20px; min-width:240px}
   body.ch-wall .ch-toast.top button{min-height:46px; padding:6px 22px; font-size:16px}
@@ -1536,10 +1570,16 @@ span.ch-ic{font-size:.8em; width:auto}
   .ch-cols{flex-direction:row; gap:8px}
   .ch-col.d{flex:1 1 0; min-width:0}
   .ch-col.w{flex:var(--wk) 1 0; min-width:0}
-  .ch-col > div{grid-auto-rows:minmax(max-content, 1fr); max-height:calc(var(--r, 1) * 210px)}
-  .ch-col.w > div{grid-template-columns:repeat(var(--wk), minmax(0,1fr))}
+  .ch-keys{grid-auto-rows:minmax(max-content, 1fr); max-height:calc(var(--r, 1) * 210px)}
+  .ch-col.w .ch-keys{grid-template-columns:repeat(var(--c, var(--wk)), minmax(0,1fr))}
+  .ch-band{display:grid; gap:8px; grid-template-columns:repeat(var(--wk), minmax(0,1fr))}
+  .ch-blk{grid-column:span var(--c)}
   .ch-key{min-height:84px}
   .ch-side{padding:14px 16px}
+  .ch-sides.tight .ch-key{min-height:58px; padding:5px 8px; display:grid; grid-template-columns:24px minmax(0,1fr); gap:1px 8px; align-content:center; align-items:center; text-align:left}
+  .ch-sides.tight .ch-key .ch-ic{font-size:24px; grid-row:1 / span 2}
+  .ch-sides.tight .ch-key b{font-size:14px; grid-column:2}
+  .ch-sides.tight .ch-key small{font-size:12.5px; grid-column:2; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
   .ch-halves.tight{grid-auto-rows:minmax(122px, 1fr)}
   .ch-halves.tight .ch-face{gap:6px; padding-top:4px}
   .ch-halves.tight .ch-ic, .ch-halves.tight .ch-face:has(small) .ch-ic{font-size:38px}
@@ -2155,10 +2195,25 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
 </dialog>
 
 <dialog id="dlg-ch-look" class="wide">
-  <h2>Chores layout</h2>
+  <h2>Chores on this device</h2>
   <div class="ch-looks" id="cl-list"></div>
-  <p class="note">Only this device changes. Your other devices keep their own layout.</p>
+  <div id="cl-who"></div>
+  <p class="note">Only this device changes. Your other devices keep their own layout and people.</p>
   <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="cl-close">Close</button></div>
+</dialog>
+
+<dialog id="dlg-ch-logged">
+  <h2 id="cg-title">Logged</h2>
+  <div id="cg-list"></div>
+  <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="cg-close">Close</button></div>
+</dialog>
+
+<dialog id="dlg-ch-pin">
+  <h2>Code to leave wall mode</h2>
+  <div class="cx-dots" id="cx-dots" aria-hidden="true"></div>
+  <p class="note" id="cx-msg" role="status"></p>
+  <div class="cx-pad" id="cx-pad"><button type="button" data-k="1">1</button><button type="button" data-k="2">2</button><button type="button" data-k="3">3</button><button type="button" data-k="4">4</button><button type="button" data-k="5">5</button><button type="button" data-k="6">6</button><button type="button" data-k="7">7</button><button type="button" data-k="8">8</button><button type="button" data-k="9">9</button><span></span><button type="button" data-k="0">0</button><button type="button" data-k="del" aria-label="Delete last digit">⌫</button></div>
+  <div class="dlg-actions"><p class="note" style="flex:1; margin:0">Forgot it? It's in Settings on your other signed-in devices.</p><button type="button" class="btn btn-ghost" id="cx-cancel">Cancel</button></div>
 </dialog>
 
 <dialog id="dlg-ch-plan" class="wide">
@@ -2250,6 +2305,10 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
   <div class="toggle-row" style="margin-top:14px">
     <p>Chores<small>A Chores tab for logging who did what around the house. Turning it off keeps the log</small></p>
     <button class="sw" id="s-chores" aria-pressed="true" aria-label="Show the Chores tab"></button>
+  </div>
+  <div class="toggle-row" style="margin-top:14px">
+    <p>Wall mode code<small>4 digits to leave wall mode on a shared tablet. Empty means no code. For casual privacy, not real security</small><small id="s-ch-pin-msg" role="status"></small></p>
+    <input type="text" id="s-ch-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="None" aria-label="Wall mode code">
   </div>
   <div class="toggle-row" style="margin-top:14px">
     <p>Workout mode<small>A Workout tab for logging sets, kept apart from habits and tasks</small></p>
@@ -5507,6 +5566,7 @@ function syncSettings(){
   swSound.setAttribute("aria-pressed", String(!!state.sound));
   swWorkout.setAttribute("aria-pressed", String(!!state.workout.on));
   swChores.setAttribute("aria-pressed", String(!!state.chores.on));
+  document.getElementById("s-ch-pin").value = state.chores.pin; document.getElementById("s-ch-pin-msg").textContent = "";
   document.getElementById("s-wo").hidden = !state.workout.on;
   if (state.workout.on) woRenderSettings();
   renderTimes();
@@ -5898,6 +5958,7 @@ function showNudge(open){
 function tick(){
   var k = todayKey();
   if (k !== TODAY) { TODAY = k; render(); }
+  if (state && section === "chores" && chView === "today" && chSeenNow() !== chSeen && !document.querySelector("dialog[open]")) renderChores();   // someone's hours began or ended
   wxMaybeRefresh();
   if (firedDay !== TODAY) { firedDay = TODAY; fired = []; saveFired(); }
   if (!state || !state.reminder.on || !liveHabits().length) return;
@@ -9137,7 +9198,7 @@ function chSort(log){
 function normalizeChores(raw){
   raw = raw && typeof raw === "object" ? raw : {};
   var pl = raw.plan && typeof raw.plan === "object" ? raw.plan : {};
-  var s = { v: 2, on: raw.on !== false, at: Math.max(0, +raw.at || 0), plan: { on: !!pl.on, late: pl.late !== false, from: CH_DAY.test(pl.from) ? pl.from : "" }, people: [], list: [], log: [], gone: [] }, seen = {};
+  var s = { v: 2, on: raw.on !== false, pin: /^\d{4}$/.test(raw.pin) ? String(raw.pin) : "", at: Math.max(0, +raw.at || 0), plan: { on: !!pl.on, late: pl.late !== false, from: CH_DAY.test(pl.from) ? pl.from : "" }, people: [], list: [], log: [], gone: [] }, seen = {};
   (Array.isArray(raw.people) ? raw.people : []).forEach(function(p){
     if (!p || !p.id || typeof p.name !== "string") return;
     s.people.push({ id: String(p.id), name: p.name.slice(0, 20), c: CH_COLORS.indexOf(p.c) >= 0 ? p.c : CH_COLORS[s.people.length % CH_COLORS.length], off: !!p.off });
@@ -9171,7 +9232,7 @@ function normalizeChores(raw){
 // wins, and deleted ids are remembered so they stay deleted. True if `win` changed.
 function chMerge(win, other){
   var a = win.chores, b = other.chores, before = JSON.stringify(a), byId = {};
-  if (b.at > a.at) { a.on = b.on; a.people = b.people; a.list = b.list; a.plan = b.plan; a.at = b.at; }
+  if (b.at > a.at) { a.on = b.on; a.people = b.people; a.list = b.list; a.plan = b.plan; a.pin = b.pin; a.at = b.at; }
   b.gone.forEach(function(id){ if (a.gone.indexOf(id) < 0) a.gone.push(id); });
   a.log.concat(b.log).forEach(function(e){ if (!byId[e.id] || e.u > byId[e.id].u) byId[e.id] = e; });
   a.gone.forEach(function(id){ delete byId[id]; });
@@ -9189,7 +9250,32 @@ function chFind(list, id){ return list.filter(function(x){ return x.id === id; }
 function chJob(id){ return chFind(state.chores.list, id) || { id: id, name: "Removed chore", emoji: "\u{1F9F9}", f: "w", m: 10 }; }
 function chPerson(id){ return chFind(state.chores.people, id) || { id: id, name: "Someone", c: "moss" }; }
 function chLivePeople(){ return state.chores.people.filter(function(p){ return !p.off; }); }
-function chMe(){ var live = chLivePeople(); return chFind(live, chWho) || live[0]; }
+/* ---- who shows on this device ----
+   Kept per device: one phone can show only its owner while the wall shows everybody.
+   chShow[id] = { m: "off" | "timed", days, from, to }; nobody listed means always there. */
+var chShow = {}, chGuests = false, chSeen = "";   // chGuests: hidden people brought back for a moment
+try { chShow = JSON.parse(localStorage.getItem(LS_KEY + ":chore-show")) || {}; } catch (e) {}
+if (typeof chShow !== "object" || Array.isArray(chShow)) chShow = {};
+function chDueToShow(r, day, hm){
+  if (!r || r.m !== "off" && r.m !== "timed") return true;
+  if (r.m === "off") return false;
+  var from = r.from || "", to = r.to || "", days = Array.isArray(r.days) ? r.days : [];
+  // past midnight, a late slot still belongs to the day it started
+  if (from && to && from > to && hm < to) return days.indexOf((day + 6) % 7) >= 0;
+  if (days.indexOf(day) < 0) return false;
+  return from && to && from > to ? hm >= from : (!from || hm >= from) && (!to || hm < to);
+}
+function chHidden(){
+  var live = chLivePeople(), day = new Date().getDay(), hm = nowHM();
+  var out = live.filter(function(p){ return !chDueToShow(chShow[p.id], day, hm); });
+  return out.length === live.length ? [] : out;   // never an empty screen
+}
+function chOnScreen(){
+  var hid = chGuests ? [] : chHidden();
+  return chLivePeople().filter(function(p){ return hid.indexOf(p) < 0; });
+}
+function chSeenNow(){ return chHidden().map(function(p){ return p.id; }).join(); }
+function chMe(){ var live = chOnScreen(); return chFind(live, chWho) || live[0]; }
 function chVar(p){ return "--pc:var(--g-" + p.c + ")"; }
 function chDot(p){ return '<i class="ch-dot" style="' + chVar(p) + '"></i>'; }
 function chLen(m){ var h = Math.floor(m / 60); return h ? h + "h" + (m % 60 ? " " + m % 60 + "m" : "") : m + "m"; }
@@ -9205,6 +9291,7 @@ function renderChores(){
   document.querySelectorAll("#ch-tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.cv === chView)); });
   chEl.innerHTML = chView === "tally" ? chTallyHTML() : chView === "log" ? chLogHTML() : chLook === "buttons" ? chTodayHTML() : chBigHTML();
   chApplyWall();
+  chSeen = chSeenNow();
   chJust = null;
   woHideTT();
 }
@@ -9269,7 +9356,8 @@ function chEmptyHTML(k){
 }
 function chActionsHTML(){
   return '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button>' +
-    '<button type="button" class="add-tile" data-ch="plan">Plan by day' + (state.chores.plan.on ? "" : "\u2026") + "</button></div>";
+    '<button type="button" class="add-tile" data-ch="plan">Plan by day' + (state.chores.plan.on ? "" : "\u2026") + "</button>" +
+    (chLivePeople().length > 1 ? '<button type="button" class="add-tile" data-ch="look">Who shows here</button>' : "") + "</div>";
 }
 function chBtnHTML(c, log, k, from){
   var by = {}, order = [], me = chMe(), st;
@@ -9287,8 +9375,13 @@ function chBtnHTML(c, log, k, from){
     (order.length ? '<span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>' : "") +
     '<span class="nm">' + esc(c.name) + '</span><span class="st">' + st + "</span></button>";
 }
+function chGuestBtn(){
+  var hid = chHidden();
+  return !hid.length ? "" : '<button type="button" class="guest" data-ch="guests" aria-pressed="' + chGuests + '">' + (chGuests ? "Hide " : "Show ") + (hid.length === 1 ? esc(hid[0].name) : chGuests ? "others" : "everyone") + "</button>";
+}
 function chToolsHTML(){
-  return '<span class="ch-tools">' + (state.chores.plan.on ? '<button type="button" data-ch="all" aria-pressed="' + chAll + '">All chores</button>' : "") + '<button type="button" data-ch="look">Layout</button>' +
+  var n = state.chores.log.filter(function(e){ return e.d === chK(); }).length;
+  return '<span class="ch-tools">' + (chWall ? '<button type="button" data-ch="logged">Logged (' + n + ")</button>" : "") + chGuestBtn() + (state.chores.plan.on ? '<button type="button" data-ch="all" aria-pressed="' + chAll + '">All chores</button>' : "") + '<button type="button" data-ch="look">Layout</button>' +
     '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button></span>";
 }
 /* ---- the one-tap layouts: every person has their own button on every chore ---- */
@@ -9300,7 +9393,10 @@ function chIcon(c){
     : '<span class="ch-ic" aria-hidden="true">' + esc(c.emoji) + "</span>";
 }
 function chBigHTML(){
-  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chLivePeople(), d = parseKey(k), groups = chGroups(k);
+  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chOnScreen(), d = parseKey(k), groups = chGroups(k);
+  function chAbsent(x){   // done by someone hidden or removed
+    return x.who.filter(function(w){ return !chFind(people, w); }).map(function(w){ return "\u2713 " + esc(chPerson(w).name) + (x.c.f === "d" ? "" : " " + chDayWord(x.by[w].d, k)); }).join(", ");
+  }
   function btn(cell, p, cls, inner){
     var said = cell.say(p);
     return '<button type="button" class="' + cls + (said ? " on" : "") + '" data-ch="log" data-id="' + esc(cell.c.id) + '" data-w="' + esc(p.id) + '"' + chPC(p) +
@@ -9317,37 +9413,51 @@ function chBigHTML(){
         return '<div class="ch-half' + (one ? " one" : many ? " many" : "") + (chJust === x.c.id ? " just" : "") + '"' + (one ? chPC(one) : "") + '><div class="ch-slices">' +
           people.map(function(p){
             var said = x.say(p);
-            return btn(x, p, "ch-slice", "<span>" + (said ? "\u2713 " + esc(p.name) + (many && said.charAt(0) !== "\u00d7" || x.c.f === "d" && x.by[p.id].n < 2 ? "" : " " + said) : one ? "" : esc(p.name)) + "</span>");
+            return btn(x, p, "ch-slice", "<span>" + (said ? "\u2713 " + esc(p.name) + (many && said.charAt(0) !== "\u00d7" || x.c.f === "d" && x.by[p.id].n < 2 ? "" : " " + said) : one && chFind(people, one.id) ? "" : esc(p.name)) + "</span>");
           }).join("") + '</div><div class="ch-face">' + chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
-          (one && !chFind(people, one.id) ? "<small>" + esc(one.name) + "</small>" : !one && !many && x.from ? "<small>" + x.from + "</small>" : "") + "</div></div>";
+          (chAbsent(x) ? "<small>" + chAbsent(x) + "</small>" : !one && !many && x.from ? "<small>" + x.from + "</small>" : "") + "</div></div>";
       }).join("") + "</div>";
     }).join("");
   }
   function sides(){
     var week = state.chores.log.filter(function(e){ return e.d >= mon && e.d <= sun; });
-    var wide = people.length > 2 ? 1 : 2;   // chores across, beside the daily column
-    var split = groups[0].id === "d" && groups[0].xs.length < 6 && groups.length > 1;
+    var solo = people.length === 1, wide = solo ? 3 : people.length > 2 ? 1 : 2;   // chores across, beside the daily column
+    var split = !solo && groups[0].id === "d" && groups[0].xs.length < 6 && groups.length > 1;
     function rowsAt(n){ return groups.reduce(function(r, g){ return r + Math.ceil(g.xs.length / n); }, 0); }
-    var full = wide === 2 && rowsAt(3) > 4 ? 4 : wide + 1;
+    var full = solo ? 5 : wide === 2 && rowsAt(3) > 4 ? 4 : wide + 1;
     function block(p, g, across){
-      return "<h3>" + g.name + '</h3><div style="--r:' + Math.ceil(g.xs.length / across) + '">' + g.xs.map(function(x){
+      return "<h3>" + g.name + '</h3><div class="ch-keys" style="--r:' + Math.ceil(g.xs.length / across) + '">' + g.xs.map(function(x){
         var said = x.say(p), other = !said && x.last;
         return btn(x, p, "ch-key" + (other ? " other" : "") + (said && chJust === x.c.id && chJustW === p.id ? " just" : ""), chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
           (said ? "<small>\u2713 " + said + "</small>" : other ? "<small>" + esc(x.last.name) + ", " + x.lastDay + "</small>" : x.from ? "<small>" + x.from + "</small>" : ""));
       }).join("") + "</div>";
     }
+    var bands = [], rows = 0;
+    groups.forEach(function(g){
+      var b = bands[bands.length - 1], n = g.xs.length;
+      if (b && b.n + n <= full) { b.gs.push(g); b.n += n; } else bands.push({ gs: [g], n: n });
+    });
+    bands.forEach(function(b){ b.r = Math.ceil(b.n / full); rows += b.r; });
+    function banded(p){
+      return bands.map(function(b){
+        return '<div class="ch-band" style="--r:' + b.r + '">' + b.gs.map(function(g){
+          var c = b.gs.length > 1 ? g.xs.length : full;
+          return '<div class="ch-blk" style="--c:' + c + '">' + block(p, g, c) + "</div>";
+        }).join("") + "</div>";
+      }).join("");
+    }
     function blocks(p, gs, across){ return gs.map(function(g){ return block(p, g, across); }).join(""); }
-    return '<div class="ch-sides" style="--wm:' + wide + '">' + people.map(function(p){
+    return '<div class="ch-sides' + (solo ? " solo" : "") + (!split && rows > 4 ? " tight" : "") + '" style="--wm:' + wide + '">' + people.map(function(p){
       return '<section class="ch-side"' + chPC(p) + "><header><h2>" + esc(p.name) + "</h2><span>" + chLen(chSum(week.filter(function(e){ return e.w === p.id; }))) + " this week</span></header>" +
         '<div class="ch-cols">' + (split ? '<div class="ch-col d">' + blocks(p, groups.slice(0, 1), 1) + '</div><div class="ch-col w" style="--wk:' + wide + '">' + blocks(p, groups.slice(1), wide) + "</div>"
-          : '<div class="ch-col w" style="--wk:' + full + '">' + blocks(p, groups, full) + "</div>") + "</div></section>";
+          : '<div class="ch-col w" style="--wk:' + full + '">' + banded(p) + "</div>") + "</div></section>";
     }).join("") + "</div>";
   }
   function rooms(){
     var cols = [{ n: 0, h: [] }, { n: 0, h: [] }, { n: 0, h: [] }];
     function line(x){
-      // the buttons say who and when, unless that person has since been removed
-      var small = !x.last ? x.from : x.who.some(function(w){ return chFind(people, w); }) ? "" : esc(x.last.name) + ", " + x.lastDay;
+      // the buttons say who and when, unless that person isn't on this screen
+      var small = chAbsent(x) || (x.last ? "" : x.from);
       return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b>" + (small ? "<small>" + small + "</small>" : "") + '</div><div class="ch-picks">' +
         people.map(function(p){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-pick", (n ? "<i>\u2713" + (n > 1 || x.c.f !== "d" ? " " + x.say(p) : "") + "</i>" : "") + "<span>" + esc(p.name) + "</span>"); }).join("") + "</div></div>";
     }
@@ -9361,7 +9471,7 @@ function chBigHTML(){
         return '<h3 class="' + b.id + '">' + b.name + "</h3>" + b.xs.map(line).join("");
       }).join("") + "</section>");
     });
-    return '<div class="ch-rooms' + (people.length > 2 ? " crowd" : "") + '">' + cols.filter(function(c){ return c.h.length; }).map(function(c){ return "<div>" + c.h.join("") + "</div>"; }).join("") + "</div>";
+    return '<div class="ch-rooms' + (people.length > 2 ? " crowd" : people.length < 2 ? " solo" : "") + '">' + cols.filter(function(c){ return c.h.length; }).map(function(c){ return "<div>" + c.h.join("") + "</div>"; }).join("") + "</div>";
   }
 
   var day = state.chores.log.filter(function(e){ return e.d === k; });
@@ -9400,13 +9510,75 @@ function chSetWall(on){
 // Someone looks at yesterday and walks off: the next tap should still land on today.
 function chIdle(){
   clearTimeout(chIdleT);
-  if ((chDay || chAll) && chWallOn()) chIdleT = setTimeout(function(){ if ((chDay || chAll) && chWallOn()) { chDay = null; chAll = false; renderChores(); } }, 60000);
+  function strayed(){ return (chDay || chAll || chGuests) && chWallOn(); }
+  if (strayed()) chIdleT = setTimeout(function(){ if (strayed()) { chDay = null; chAll = chGuests = false; renderChores(); } }, 60000);
 }
+// a dialog left open on the wall closes itself, so the chores are there for the next person
+var chLeftT = null;
+function chLeftOpen(dlg){
+  clearTimeout(chLeftT);
+  if (chWallOn()) chLeftT = setTimeout(function(){ if (dlg.open && chWallOn()) dlg.close(); }, 60000);
+}
+/* what was logged that day, to put a mis-tap right without leaving wall mode */
+var dlgLogged = document.getElementById("dlg-ch-logged");
+function chPaintLogged(){
+  var k = chK(), day = state.chores.log.filter(function(e){ return e.d === k; }).reverse();
+  document.getElementById("cg-title").textContent = "Logged " + (k >= shiftKey(TODAY, -1) ? chDayName(k).toLowerCase() : chDayName(k));
+  document.getElementById("cg-list").innerHTML = !day.length ? '<p class="note">Nothing logged.</p>' : day.map(function(e){
+    var c = chJob(e.c), p = chPerson(e.w), what = esc(c.name) + " for " + esc(p.name);
+    return '<div class="cg-row"><div class="tx"><b>' + esc(c.name) + "</b><small>" + chDot(p) + esc(p.name) + (e.t ? " \u00b7 " + fmtTime(e.t) : "") + " \u00b7 " + chLen(e.m) + "</small></div>" +
+      '<button type="button" class="btn btn-soft" data-edit="' + esc(e.id) + '" aria-label="Edit ' + what + '">Edit</button>' +
+      '<button type="button" class="btn btn-soft" data-del="' + esc(e.id) + '" aria-label="Remove ' + what + '">Remove</button></div>';
+  }).join("");
+}
+function chOpenLogged(){ chHideToast(); chPaintLogged(); dlgLogged.showModal(); chLeftOpen(dlgLogged); }
+document.getElementById("cg-list").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.edit) { dlgLogged.close(); chOpenEntry(b.dataset.edit); return; }
+  chDelete(b.dataset.del); chPaintLogged(); chLeftOpen(dlgLogged);
+  (document.querySelector("#cg-list button") || document.getElementById("cg-close")).focus();
+});
+["input", "click"].forEach(function(n){ dlgChore.addEventListener(n, function(){ if (dlgChore.open) chLeftOpen(dlgChore); }); });
+document.getElementById("cg-close").addEventListener("click", function(){ dlgLogged.close(); });
+/* an optional code to leave wall mode. It stops wandering fingers, not someone determined:
+   the code sits readable in the synced data, so it can be looked up on a phone. */
+var dlgPin = document.getElementById("dlg-ch-pin"), chPin = "", chPinBad = 0, chPinWait = 0;
+function chPaintPin(msg){
+  document.getElementById("cx-dots").innerHTML = [0, 1, 2, 3].map(function(i){ return '<i class="' + (i < chPin.length ? "on" : "") + '"></i>'; }).join("");
+  if (msg !== undefined) document.getElementById("cx-msg").textContent = msg;
+}
+function chOpenPin(){ chPin = ""; chPaintPin(""); dlgPin.showModal(); chLeftOpen(dlgPin); }
+function chPinKey(k){
+  chLeftOpen(dlgPin);
+  if (Date.now() < chPinWait) { chPin = ""; chPaintPin("Too many tries. Wait half a minute."); return; }
+  if (k === "del") { chPin = chPin.slice(0, -1); chPaintPin(); return; }
+  if (chPin.length < 4) chPin += k;
+  chPaintPin("");
+  if (chPin.length < 4) return;
+  if (chPin === state.chores.pin || !state.chores.pin) { chPinBad = 0; dlgPin.close(); chSetWall(false); return; }
+  chPin = "";
+  if (++chPinBad >= 5) { chPinBad = 0; chPinWait = Date.now() + 30000; chPaintPin("Too many tries. Wait half a minute."); }
+  else chPaintPin("That's not the code.");
+}
+document.getElementById("cx-pad").addEventListener("click", function(e){ var b = e.target.closest("[data-k]"); if (b) chPinKey(b.dataset.k); });
+dlgPin.addEventListener("keydown", function(e){
+  if (/^\d$/.test(e.key)) { e.preventDefault(); chPinKey(e.key); }
+  else if (e.key === "Backspace") { e.preventDefault(); chPinKey("del"); }
+});
+document.getElementById("cx-cancel").addEventListener("click", function(){ dlgPin.close(); });
+document.getElementById("s-ch-pin").addEventListener("input", function(){
+  var v = this.value.replace(/\D/g, "").slice(0, 4), whole = !v || v.length === 4;
+  this.value = v;
+  document.getElementById("s-ch-pin-msg").textContent = whole ? (v ? "On. Leaving wall mode asks for this code." : "") : "Enter 4 digits.";
+  if (!whole || v === state.chores.pin) return;
+  state.chores.pin = v; state.chores.at = Date.now(); scheduleSave();
+});
 function chOpenLook(){
   document.getElementById("cl-list").innerHTML = CH_LOOKS.map(function(l){
     return '<button type="button" data-look="' + l[0] + '" aria-pressed="' + (l[0] === chLook) + '">' + chThumb(l[0]) + "<span><b>" + l[1] + "</b><small>" + l[2] + "</small></span></button>";
   }).join("");
-  dlgLook.showModal();
+  chPaintShow();
+  dlgLook.showModal(); chLeftOpen(dlgLook);
 }
 function chThumb(id){
   var A = "var(--g-indigo)", B = "var(--g-ochre)", h = "", i;
@@ -9433,6 +9605,42 @@ document.getElementById("cl-list").addEventListener("click", function(e){
   try { localStorage.setItem(LS_KEY + ":chore-look", chLook); } catch (err) {}
   dlgLook.close(); renderChores(); window.scrollTo(0, 0);
 });
+var CH_SHOW = [["on", "Always"], ["timed", "On a schedule"], ["off", "Hidden"]];
+function chPaintShow(){
+  var live = chLivePeople(), box = document.getElementById("cl-who");
+  box.innerHTML = live.length < 2 ? "" : "<h3>Who shows</h3>" + live.map(function(p){
+    var r = chShow[p.id] || {}, m = r.m || "on", days = r.days || [];
+    return '<div class="cl-p" data-id="' + esc(p.id) + '" role="group" aria-label="' + esc(p.name) + '"><b>' + chDot(p) + esc(p.name) + '</b><div class="cl-m">' + CH_SHOW.map(function(o){
+      return '<button type="button" data-m="' + o[0] + '" aria-pressed="' + (o[0] === m) + '">' + o[1] + "</button>";
+    }).join("") + "</div>" + (m !== "timed" ? "" : '<div class="cl-t"><div class="cp-days">' + [1, 2, 3, 4, 5, 6, 0].map(function(d){
+      return '<button type="button" data-d="' + d + '" aria-pressed="' + (days.indexOf(d) >= 0) + '" aria-label="' + WDFULL[d] + '">' + WD[d].slice(0, 2) + "</button>";
+    }).join("") + '</div><div class="cl-h"><label>From <input type="time" data-h="from" value="' + esc(r.from || "") + '"></label><label>until <input type="time" data-h="to" value="' + esc(r.to || "") + '"></label></div>' +
+      "<small>" + (days.length ? "Leave the times empty for the whole day." : "No days picked, so " + esc(p.name) + " stays hidden.") + "</small></div>") + "</div>";
+  }).join("") + '<p class="note">' + (live.every(function(p){ return !chDueToShow(chShow[p.id], new Date().getDay(), nowHM()); })
+    ? "Nobody is due to show right now, so everyone does." : "A button at the top brings hidden people back when you need them. Their entries still count.") + "</p>";
+}
+function chSetShow(id, r){
+  if (r) chShow[id] = r; else delete chShow[id];
+  chGuests = false;
+  try { localStorage.setItem(LS_KEY + ":chore-show", JSON.stringify(chShow)); } catch (e) {}
+  renderChores(); chLeftOpen(dlgLook);
+}
+document.getElementById("cl-who").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var id = b.closest("[data-id]").dataset.id, r = chShow[id] || {}, m = b.dataset.m, d = +b.dataset.d;
+  if (m) chSetShow(id, m === "on" ? null : { m: m, days: r.days || [0, 6], from: r.from || "", to: r.to || "" });
+  else {
+    r.days = r.days.indexOf(d) >= 0 ? r.days.filter(function(x){ return x !== d; }) : r.days.concat([d]);
+    chSetShow(id, r);
+  }
+  chPaintShow();
+  var again = document.querySelector('#cl-who [data-id="' + CSS.escape(id) + '"] ' + (m ? '[data-m="' + m + '"]' : '[data-d="' + d + '"]'));
+  if (again) again.focus({ preventScroll: true });
+});
+document.getElementById("cl-who").addEventListener("change", function(e){
+  var h = e.target.dataset.h, id = e.target.closest("[data-id]").dataset.id;
+  if (h && chShow[id]) { chShow[id][h] = e.target.value; chSetShow(id, chShow[id]); }
+});
 document.getElementById("cl-close").addEventListener("click", function(){ dlgLook.close(); });
 function chTodayHTML(){
   var k = chK(), me = chMe(), groups = chGroups(k);
@@ -9441,9 +9649,9 @@ function chTodayHTML(){
     '<p class="eyebrow">' + chDayName(k) + '</p><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
     (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + chToolsHTML() + "</div>" +
     '<h1 class="headline">' + (day.length ? day.length + (day.length === 1 ? " chore" : " chores") + " <em>\u00b7 " + chLen(chSum(day)) + "</em>" : "Nothing logged yet") + "</h1></div>" +
-    '<div class="ch-who"><p>Who did it? Then tap the chore.</p><div class="ch-people">' + chLivePeople().map(function(p){
+    (chOnScreen().length < 2 ? "" : '<div class="ch-who"><p>Who did it? Then tap the chore.</p><div class="ch-people">' + chOnScreen().map(function(p){
       return '<button type="button" data-ch="who" data-id="' + esc(p.id) + '" aria-pressed="' + (p === me) + '" style="' + chVar(p) + '"><i class="ch-dot"></i>' + esc(p.name) + "</button>";
-    }).join("") + "</div></div>" +
+    }).join("") + "</div></div>") +
     (groups.length ? '<div class="sections">' + groups.map(function(g){
       return '<section><div class="sec-head"><h2>' + g.name + '</h2><span class="sec-rule"></span><span class="sec-stat"><b>' + g.xs.filter(function(x){ return x.log.length; }).length + "</b> of " + g.xs.length + ' done</span></div><div class="ch-grid">' +
         g.xs.map(function(x){ return chBtnHTML(x.c, x.log, k, x.from); }).join("") + "</div></section>";
@@ -9615,7 +9823,9 @@ chEl.addEventListener("click", function(e){
   if (a === "look") { chOpenLook(); return; }
   if (a === "plan") { chOpenPlan(); return; }
   if (a === "all") chAll = !chAll;
-  if (a === "wall") { chSetWall(!chWall); return; }
+  if (a === "guests") chGuests = !chGuests;
+  if (a === "logged") { chOpenLogged(); return; }
+  if (a === "wall") { if (chWall && state.chores.pin) chOpenPin(); else chSetWall(!chWall); return; }
   if (a === "edit") { chOpenEntry(id); return; }
   if (a === "manage") { chOpenManage(); return; }
   if (a === "csv") { chCSV(); return; }
@@ -9653,7 +9863,7 @@ function chOpenEntry(id){
   document.getElementById("ce-note").value = e.n || "";
   document.getElementById("ce-err").textContent = "";
   chPaintWho();
-  dlgChore.showModal();
+  dlgChore.showModal(); chLeftOpen(dlgChore);
 }
 document.getElementById("ce-who").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;

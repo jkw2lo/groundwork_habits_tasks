@@ -1338,8 +1338,80 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   .brand span{display:none}
 }
 
+/* ---------- chores ---------- */
+.ch-day{display:flex; align-items:center; gap:10px; margin-bottom:8px}
+.ch-day .eyebrow{margin:0}
+.ch-day button{min-width:34px; height:34px; border-radius:9px; border:1px solid var(--hairline); background:var(--surface); color:var(--ink-2)}
+.ch-day button:disabled{opacity:.3; cursor:default}
+.ch-day .ch-now{padding:0 12px; font-size:13px; font-weight:600}
+.ch-who{margin:0 0 26px}
+.ch-who > p{margin:0 0 8px; font-size:14px; font-weight:600; color:var(--ink-2)}
+.ch-people{display:flex; flex-wrap:wrap; gap:8px}
+.ch-people button{display:inline-flex; align-items:center; gap:9px; min-height:48px; padding:8px 20px; border-radius:12px;
+  border:2px solid var(--hairline); background:var(--surface); font-size:16px; font-weight:600; color:var(--ink-2); max-width:100%}
+.ch-people button[aria-pressed="true"]{border-color:var(--pc); color:var(--ink); background:color-mix(in srgb, var(--pc) 14%, var(--surface))}
+.ch-dot{display:inline-block; width:10px; height:10px; border-radius:50%; background:var(--pc); flex:none}
+.ch-grid{display:grid; gap:10px; grid-template-columns:repeat(auto-fill, minmax(150px, 1fr))}
+.ch-btn{display:flex; flex-direction:column; align-items:flex-start; justify-content:space-between; gap:8px; text-align:left;
+  min-height:132px; padding:14px; border-radius:var(--r); border:1.5px solid var(--hairline); background:var(--surface);
+  box-shadow:var(--shadow); transition:transform .15s, border-color .15s; position:relative; min-width:0}
+.ch-btn:hover{border-color:var(--ink-3)}
+.ch-btn:active{transform:scale(.97)}
+.ch-btn .emo{font-size:30px; line-height:1.1}
+.ch-btn .nm{font-size:16px; font-weight:600; line-height:1.25; overflow-wrap:anywhere}
+.ch-btn .st{display:flex; flex-wrap:wrap; gap:2px 9px; font-size:12.5px; color:var(--ink-2); max-width:100%}
+.ch-btn .st span{display:inline-flex; align-items:center; gap:5px}
+.ch-btn .st .ch-dot{width:8px; height:8px}
+.ch-btn.done{border-color:var(--g-moss); background:color-mix(in srgb, var(--g-moss) 11%, var(--surface))}
+.ch-btn .ok{position:absolute; top:12px; right:12px; width:24px; height:24px; border-radius:50%; display:grid; place-items:center;
+  background:var(--g-moss); color:var(--on-glaze)}
+.ch-btn.just{animation:pop .42s cubic-bezier(.3,1.4,.4,1)}
+@media (prefers-reduced-motion:reduce){ .ch-btn.just{animation:none} }
+.ch-row{width:100%; text-align:left; min-height:46px}
+.ch-row:hover{border-color:var(--hairline-2)}
+.ch-row .by{display:inline-flex; align-items:center; gap:6px; flex:none; font-size:13px; color:var(--ink-2); max-width:34%}
+.ch-row .what small{color:var(--ink-3); font-size:12.5px; margin-left:6px}
+.ch-list{margin-top:32px}
+.ch-tally{display:grid; gap:12px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 210px), 1fr)); margin-bottom:18px; max-width:900px}
+.ch-card{padding:18px; border-radius:var(--r); border:1px solid var(--hairline); background:var(--surface); box-shadow:var(--shadow)}
+.ch-card h2{display:flex; align-items:center; gap:8px; font-size:15px; margin-bottom:8px; overflow-wrap:anywhere}
+.ch-card b{display:block; font-family:var(--display); font-size:34px; line-height:1.1; font-stretch:112%; letter-spacing:-.02em}
+.ch-card p{margin:6px 0 0; font-size:13.5px; color:var(--ink-2)}
+.ch-share{display:flex; gap:2px; height:14px; border-radius:4px; overflow:hidden; max-width:900px; margin-bottom:28px}
+.ch-share i{display:block; min-width:2px; background:var(--pc)}
+.ch-scroll{overflow-x:auto; max-width:900px}
+.ch-table{width:100%; border-collapse:collapse; font-size:14px; font-variant-numeric:tabular-nums}
+.ch-table th{font-size:12.5px; color:var(--ink-2); font-weight:600; text-align:right; padding:8px 10px}
+.ch-table td{padding:10px; border-top:1px solid var(--hairline); text-align:right; white-space:nowrap}
+.ch-table th:first-child, .ch-table td:first-child{text-align:left; padding-left:0; white-space:normal}
+.ch-table td small{display:block; color:var(--ink-3); font-size:12px}
+.ch-table .nil{color:var(--ink-3)}
+.ch-toast{position:fixed; left:50%; bottom:22px; transform:translateX(-50%); z-index:61; display:flex; align-items:center; gap:8px;
+  width:max-content; max-width:calc(100vw - 24px); background:var(--ink); color:var(--ground); padding:9px 10px 9px 18px; border-radius:16px; box-shadow:var(--shadow-lift)}
+.ch-toast p{margin:0 6px 0 0; font-size:14px; font-weight:500; min-width:0; overflow-wrap:anywhere}
+.ch-toast button{min-height:38px; padding:6px 14px; border-radius:10px; font-size:13.5px; font-weight:600; flex:none;
+  background:color-mix(in srgb, var(--ground) 22%, transparent); color:var(--ground)}
+.ch-toast:not([hidden]) ~ .nudge.up{bottom:92px}
+.ch-ed{display:grid; gap:8px; margin-bottom:10px}
+.ch-ed > div{display:grid; grid-template-columns:46px minmax(0,1fr) 72px 92px 38px; gap:6px; align-items:center}
+.ch-ed.ppl > div{grid-template-columns:minmax(0,1fr) 38px}
+.field .ch-ed input, .field .ch-ed select{width:100%; min-width:0; padding:9px 8px; border-radius:10px; border:1.5px solid var(--hairline);
+  background:var(--ground); color:var(--ink); font:inherit; font-size:15px}
+.ch-ed button{width:38px; height:38px; border-radius:9px; color:var(--ink-3); font-size:19px}
+.ch-ed button:hover{background:var(--surface-2); color:var(--ink)}
+.field input[type=number].ch-min{width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--hairline);
+  background:var(--ground); color:var(--ink); font:inherit; font-size:15px}
+@media (max-width:640px){
+  .ch-people button{flex:1 1 40%; justify-content:center}
+  .ch-toast{bottom:calc(var(--nav-h) + 12px)}
+  .ch-toast:not([hidden]) ~ .nudge.up{bottom:calc(var(--nav-h) + 84px)}
+  .ch-ed.jobs > div{grid-template-columns:46px minmax(0,1fr) 38px; padding-bottom:10px; border-bottom:1px solid var(--hairline)}
+  .ch-ed.jobs .m{grid-column:1 / 3; grid-row:2; width:50%}
+  .ch-ed.jobs .f{grid-column:1 / 4; grid-row:2; width:50%; justify-self:end}
+}
+
 /* ---------- phones ----------
-   The sections (Habits, Tasks, Workout) move to a bar along the bottom edge, and
+   The sections (Habits, Tasks, Chores, Workout) move to a bar along the bottom edge, and
    the header keeps only the views inside the section you're in. */
 .nav-ic{display:none}
 /* a phone on its side, or a narrow window: one row of header, so drop the words that don't navigate */
@@ -1473,9 +1545,15 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
         <button role="tab" data-wv="progress" aria-selected="false">Progress</button>
         <button role="tab" data-wv="history" aria-selected="false">History</button>
       </nav>
+      <nav class="tabs" id="ch-tabs" role="tablist" aria-label="Chore views" hidden>
+        <button role="tab" data-cv="today" aria-selected="true">Chores</button>
+        <button role="tab" data-cv="tally" aria-selected="false">Tally</button>
+        <button role="tab" data-cv="log" aria-selected="false">Log</button>
+      </nav>
       <nav class="tabs" id="main-tabs" role="tablist" aria-label="Sections">
         <button role="tab" data-sec="habits" aria-selected="true"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.5 2.5 4.8-5.2"/></svg>Habits</button>
         <button role="tab" data-sec="tasks" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.3 1.3L7.8 5M4 13l1.3 1.3 2.5-2.8M4 19.5l1.3 1.3 2.5-2.8M12 6.5h8M12 13h8M12 19.5h8"/></svg>Tasks</button>
+        <button role="tab" data-sec="chores" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 3.5l-7 8M8.5 10.5l5 4.5-3.5 5.5c-3-.3-5.5-2-6.5-4.5zM7 17l1.5-2M10 18.8l1.200-2"/></svg>Chores</button>
         <button role="tab" data-sec="workout" aria-selected="false" hidden><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg>Workout</button>
       </nav>
     </div>
@@ -1608,6 +1686,7 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
     </div>
     <div id="y-body"></div>
   </section>
+  <section class="view" id="view-chores"></section>
   <section class="view" id="view-workout">
     <button type="button" class="wo-helpbar" id="wo-helpbar" data-wo="help">
       <span class="ic" aria-hidden="true">?</span>
@@ -1641,6 +1720,12 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   <p id="wo-feel-text"></p>
   <div class="wo-feel-b"><button type="button" data-feel="1">Easy</button><button type="button" data-feel="2">OK</button><button type="button" data-feel="3">Hard</button></div>
   <button type="button" class="x" id="wo-feel-x" aria-label="Skip">×</button>
+</div>
+
+<div class="ch-toast" id="ch-toast" role="status" hidden>
+  <p id="ch-toast-text"></p>
+  <button type="button" id="ch-toast-edit">Edit</button>
+  <button type="button" id="ch-toast-undo">Undo</button>
 </div>
 
 <div class="nudge" id="nudge" role="status">
@@ -1890,6 +1975,39 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   <iframe id="wo-help-frame" title="How workout mode works"></iframe>
 </dialog>
 
+<dialog id="dlg-chore">
+  <h2 id="ce-title">Edit entry</h2>
+  <div class="field"><label>Who did it</label><div class="cat-picks" id="ce-who"></div></div>
+  <div class="field two">
+    <div><label for="ce-min">Minutes</label><input class="ch-min" type="number" id="ce-min" min="1" max="600" inputmode="numeric"></div>
+    <div><label for="ce-time">Time</label><input type="time" id="ce-time"></div>
+  </div>
+  <div class="field"><label for="ce-day">Day</label><input type="date" id="ce-day"></div>
+  <div class="field"><label for="ce-note">Note</label><input type="text" id="ce-note" maxlength="80" placeholder="Optional, e.g. what was cooked" autocomplete="off"></div>
+  <p class="note err" id="ce-err" role="alert"></p>
+  <div class="dlg-actions">
+    <button type="button" class="btn btn-danger" id="ce-del">Delete</button>
+    <button type="button" class="btn btn-ghost" id="ce-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="ce-save">Save</button>
+  </div>
+</dialog>
+
+<dialog id="dlg-chores" class="wide">
+  <h2>Chores and people</h2>
+  <div class="field"><label>People</label><div class="ch-ed ppl" id="cm-people"></div>
+    <button type="button" class="btn btn-soft" id="cm-addp">Add person</button></div>
+  <div class="field"><label>Chores</label>
+    <p class="note" style="margin:0 0 10px">Minutes are what one tap counts for. Changing them affects new entries only.</p>
+    <div class="ch-ed jobs" id="cm-jobs"></div>
+    <button type="button" class="btn btn-soft" id="cm-addc">Add chore</button></div>
+  <p class="note err" id="cm-err" role="alert"></p>
+  <div class="dlg-actions">
+    <div style="flex:1"></div>
+    <button type="button" class="btn btn-ghost" id="cm-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="cm-save">Save</button>
+  </div>
+</dialog>
+
 <dialog id="dlg-settings">
   <h2>Settings</h2>
   <div class="field">
@@ -1940,6 +2058,10 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
       <button type="button" class="btn btn-ghost" id="s-wx-here">Use my location</button>
     </div>
     <p class="note" id="s-wx-note">Wind is shown in km/h. Kept on this device only.</p>
+  </div>
+  <div class="toggle-row" style="margin-top:14px">
+    <p>Chores<small>A Chores tab for logging who did what around the house. Turning it off keeps the log</small></p>
+    <button class="sw" id="s-chores" aria-pressed="true" aria-label="Show the Chores tab"></button>
   </div>
   <div class="toggle-row" style="margin-top:14px">
     <p>Workout mode<small>A Workout tab for logging sets, kept apart from habits and tasks</small></p>
@@ -2652,6 +2774,7 @@ function defaults(){
     notify: false,
     layouts: normalizeLayouts({}),
     workout: woDefaults(),
+    chores: normalizeChores(null),
     savedAt: 0
   };
 }
@@ -2686,6 +2809,7 @@ function normalize(raw){
     notify: !!raw.notify,
     layouts: normalizeLayouts(raw),
     workout: normalizeWorkout(raw.workout),
+    chores: normalizeChores(raw.chores),
     savedAt: Math.max(0, +raw.savedAt || 0)
   };
   if (Array.isArray(raw.categories)) {
@@ -3943,6 +4067,10 @@ function render(){
   // the Workout tab exists only while workout mode is on (it can change from a sync or import)
   document.querySelector('#main-tabs [data-sec="workout"]').hidden = !state.workout.on;
   if (section === "workout" && !state.workout.on) { section = "habits"; applyNav(); return; }
+  document.querySelector('#main-tabs [data-sec="chores"]').hidden = !state.chores.on;
+  if (section === "chores" && !state.chores.on) { section = "habits"; applyNav(); return; }
+  if (section !== "chores") chHideToast();
+  if (section === "chores") { renderChores(); return; }
   if (section === "workout") { renderWorkout(); return; }
   if (section === "tasks") { renderTasks(); startDayLoop(); return; }
   if (view === "today") renderToday();
@@ -3959,8 +4087,9 @@ function applyNav(){
   });
   document.getElementById("habit-tabs").hidden = section !== "habits";
   document.getElementById("wo-tabs").hidden = section !== "workout";
+  document.getElementById("ch-tabs").hidden = section !== "chores";
   btnGroup.style.visibility = section === "habits" ? "" : "hidden";
-  var active = section === "tasks" ? "view-tasks" : (section === "workout" ? "view-workout" : "view-" + view);
+  var active = section === "tasks" || section === "chores" ? "view-" + section : (section === "workout" ? "view-workout" : "view-" + view);
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id === active); });
   render();
 }
@@ -5188,6 +5317,7 @@ function syncSettings(){
   swRemind.setAttribute("aria-pressed", String(!!state.reminder.on));
   swSound.setAttribute("aria-pressed", String(!!state.sound));
   swWorkout.setAttribute("aria-pressed", String(!!state.workout.on));
+  swChores.setAttribute("aria-pressed", String(!!state.chores.on));
   document.getElementById("s-wo").hidden = !state.workout.on;
   if (state.workout.on) woRenderSettings();
   renderTimes();
@@ -5416,12 +5546,16 @@ function onAuth(user){
       try { remote = d && typeof d.state === "string" ? normalize(JSON.parse(d.state)) : null; } catch (e) {}
       var theirs = remote ? remote.savedAt : 0, mine = state.savedAt || 0;
       if (remote && theirs > mine) {
+        var extra = chMerge(remote, state);   // chores logged here that the other device hasn't seen
         replaceState(remote, ":before-sync");
-        scheduleSave(true);
+        scheduleSave(!extra);
         syncSettings();
         flashNote(first ? "Loaded your synced habits." : "Updated from another device.");
       } else if (first && (!remote || mine > theirs)) {
+        if (remote && chMerge(state, remote)) { render(); scheduleSave(); }
         fbPush();
+      } else if (remote && chMerge(state, remote)) {
+        render(); scheduleSave();
       }
       first = false;
       fb.synced = new Date();
@@ -8717,6 +8851,370 @@ swWorkout.addEventListener("click", function(){
     document.getElementById("s-wo").hidden = true;
     applyNav();
   }
+});
+
+/* ---------------- chores ----------------
+   Its own slice, state.chores: people, the chore list, and a flat log of who did
+   what. One tap adds one entry worth that chore's minutes; entries keep their own
+   minutes, so later changes to a chore never rewrite history. */
+var CH_COLORS = ["indigo", "ochre", "teal", "clay", "plum", "moss"];   // fixed order: neighbours stay apart for colour-blind readers
+var CH_START = [
+  ["coffee", "Coffee table clean-up", "\u{1F6CB}\uFE0F", "d", 5],
+  ["dw-empty", "Empty dishwasher", "\u{1F37D}\uFE0F", "d", 10],
+  ["dw-load", "Load dishwasher", "\u{1FAE7}", "d", 10],
+  ["counters", "Wipe kitchen counters", "\u{1F9FD}", "d", 5],
+  ["dinner", "Cook dinner", "\u{1F373}", "d", 45],
+  ["toilet", "Clean toilet and sink", "\u{1F6BD}", "w", 15],
+  ["bath", "Clean bath", "\u{1F6C1}", "w", 20],
+  ["v-bed", "Vacuum bedroom", "\u{1F6CF}\uFE0F", "w", 10],
+  ["v-living", "Vacuum living space", "\u{1F9F9}", "w", 15],
+  ["v-wash", "Vacuum washroom", "\u{1F6BF}", "w", 5],
+  ["l-wash", "Laundry: wash", "\u{1F9FA}", "w", 10],
+  ["l-dry", "Laundry: dry", "\u{1F300}", "w", 5],
+  ["l-away", "Laundry: put away", "\u{1F455}", "w", 20],
+  ["linens", "Blankets and linens", "\u{1F9F5}", "w", 20],
+  ["trash", "Trash and recycling", "\u{1F5D1}\uFE0F", "w", 10]
+];
+var CH_DAY = /^\d{4}-\d{2}-\d{2}$/;
+var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chEditId = null, chEditWho = null, chJust = null;
+var chWho = null;   // who this device logs for
+try { chWho = localStorage.getItem(LS_KEY + ":chore-who"); } catch (e) {}
+var chEl = document.getElementById("view-chores"), chToastEl = document.getElementById("ch-toast"),
+    dlgChore = document.getElementById("dlg-chore"), dlgChores = document.getElementById("dlg-chores");
+
+function chMin(v, dflt){ v = Math.round(+v); return v > 0 ? Math.min(600, v) : dflt; }
+function chSort(log){
+  return log.sort(function(a, b){
+    var x = a.d + (a.t || "") + a.id, y = b.d + (b.t || "") + b.id;
+    return x < y ? -1 : x > y ? 1 : 0;
+  });
+}
+function normalizeChores(raw){
+  raw = raw && typeof raw === "object" ? raw : {};
+  var s = { on: raw.on !== false, at: Math.max(0, +raw.at || 0), people: [], list: [], log: [], gone: [] }, seen = {};
+  (Array.isArray(raw.people) ? raw.people : []).forEach(function(p){
+    if (!p || !p.id || typeof p.name !== "string") return;
+    s.people.push({ id: String(p.id), name: p.name.slice(0, 20), c: CH_COLORS.indexOf(p.c) >= 0 ? p.c : CH_COLORS[s.people.length % CH_COLORS.length], off: !!p.off });
+  });
+  if (!s.people.some(function(p){ return !p.off; })) {
+    // fixed ids, so two devices starting fresh agree
+    s.people = s.people.concat([{ id: "p1", name: "Me", c: "indigo", off: false }, { id: "p2", name: "Partner", c: "ochre", off: false }]
+      .filter(function(p){ return !s.people.some(function(q){ return q.id === p.id; }); }));
+    if (!s.people.some(function(p){ return !p.off; })) s.people[0].off = false;
+  }
+  if (Array.isArray(raw.list)) raw.list.forEach(function(c){
+    if (!c || !c.id || typeof c.name !== "string") return;
+    s.list.push({ id: String(c.id), name: c.name.slice(0, 32), emoji: String(c.emoji || "\u{1F9F9}").slice(0, 12), f: c.f === "d" ? "d" : "w", m: chMin(c.m, 10), off: !!c.off });
+  });
+  else s.list = CH_START.map(function(c){ return { id: c[0], name: c[1], emoji: c[2], f: c[3], m: c[4], off: false }; });
+  (Array.isArray(raw.gone) ? raw.gone : []).forEach(function(id){ id = String(id); if (!seen[id]) { seen[id] = 1; s.gone.push(id); } });
+  (Array.isArray(raw.log) ? raw.log : []).forEach(function(x){
+    if (!x || !x.id || !x.c || !x.w || !CH_DAY.test(x.d) || seen[x.id]) return;
+    seen[x.id] = 1;
+    var e = { id: String(x.id), c: String(x.c), w: String(x.w), d: x.d, t: /^\d{2}:\d{2}$/.test(x.t) ? x.t : "", m: chMin(x.m, 10), u: Math.max(0, +x.u || 0) };
+    if (typeof x.n === "string" && x.n) e.n = x.n.slice(0, 80);
+    s.log.push(e);
+  });
+  chSort(s.log);
+  return s;
+}
+// Sync keeps the newest copy of everything, which would drop a chore logged on the
+// other phone. So entries from both copies are combined: the later edit of an entry
+// wins, and deleted ids are remembered so they stay deleted. True if `win` changed.
+function chMerge(win, other){
+  var a = win.chores, b = other.chores, before = JSON.stringify(a), byId = {};
+  if (b.at > a.at) { a.on = b.on; a.people = b.people; a.list = b.list; a.at = b.at; }
+  b.gone.forEach(function(id){ if (a.gone.indexOf(id) < 0) a.gone.push(id); });
+  a.log.concat(b.log).forEach(function(e){ if (!byId[e.id] || e.u > byId[e.id].u) byId[e.id] = e; });
+  a.gone.forEach(function(id){ delete byId[id]; });
+  a.log = chSort(Object.keys(byId).map(function(id){ return byId[id]; }));
+  // both lists edited at once: keep whatever the log still refers to
+  [["people", "w"], ["list", "c"]].forEach(function(k){
+    b[k[0]].forEach(function(o){
+      if (!a[k[0]].some(function(x){ return x.id === o.id; }) && a.log.some(function(e){ return e[k[1]] === o.id; })) a[k[0]].push(o);
+    });
+  });
+  return JSON.stringify(a) !== before;
+}
+
+function chFind(list, id){ return list.filter(function(x){ return x.id === id; })[0] || null; }
+function chJob(id){ return chFind(state.chores.list, id) || { id: id, name: "Removed chore", emoji: "\u{1F9F9}", f: "w", m: 10 }; }
+function chPerson(id){ return chFind(state.chores.people, id) || { id: id, name: "Someone", c: "moss" }; }
+function chLivePeople(){ return state.chores.people.filter(function(p){ return !p.off; }); }
+function chMe(){ var live = chLivePeople(); return chFind(live, chWho) || live[0]; }
+function chVar(p){ return "--pc:var(--g-" + p.c + ")"; }
+function chDot(p){ return '<i class="ch-dot" style="' + chVar(p) + '"></i>'; }
+function chLen(m){ var h = Math.floor(m / 60); return h ? h + "h" + (m % 60 ? " " + m % 60 + "m" : "") : m + "m"; }
+function chSum(log){ return log.reduce(function(n, e){ return n + e.m; }, 0); }
+function chK(){ return chDay && chDay < TODAY ? chDay : TODAY; }
+function chDayName(k){
+  var d = parseKey(k);
+  return k === TODAY ? "Today" : k === shiftKey(TODAY, -1) ? "Yesterday" : WD[d.getDay()] + ", " + MSHORT[d.getMonth()] + " " + d.getDate() +
+    (d.getFullYear() !== parseKey(TODAY).getFullYear() ? ", " + d.getFullYear() : "");
+}
+
+function renderChores(){
+  document.querySelectorAll("#ch-tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.cv === chView)); });
+  chEl.innerHTML = chView === "tally" ? chTallyHTML() : chView === "log" ? chLogHTML() : chTodayHTML();
+  chJust = null;
+}
+function chRowHTML(e){
+  var c = chJob(e.c), p = chPerson(e.w);
+  return '<button type="button" class="log-row ch-row" data-ch="edit" data-id="' + esc(e.id) + '"><span class="at">' + (e.t ? fmtTime(e.t) : "") + "</span>" +
+    '<span class="what">' + esc(c.emoji) + " " + esc(c.name) + (e.n ? "<small>" + esc(e.n) + "</small>" : "") + "</span>" +
+    '<span class="by">' + chDot(p) + esc(p.name) + '</span><span class="len">' + chLen(e.m) + "</span></button>";
+}
+function chBtnHTML(c, log, k){
+  var by = {}, order = [], me = chMe(), st;
+  log.forEach(function(e){
+    if (e.c !== c.id) return;
+    if (!by[e.w]) { by[e.w] = { n: 0, d: e.d }; order.push(e.w); }
+    by[e.w].n++; by[e.w].d = e.d;
+  });
+  st = order.map(function(w){
+    var p = chPerson(w), x = by[w];
+    return "<span>" + chDot(p) + esc(p.name) + (x.n > 1 ? " \u00d7" + x.n : c.f === "w" ? " \u00b7 " + (x.d === k && k === TODAY ? "today" : WD[parseKey(x.d).getDay()]) : "") + "</span>";
+  }).join("") || "<span>" + c.m + " min</span>";
+  return '<button type="button" class="ch-btn' + (order.length ? " done" : "") + (chJust === c.id ? " just" : "") + '" data-ch="log" data-id="' + esc(c.id) +
+    '" title="Log this for ' + esc(me.name) + '"><span class="emo" aria-hidden="true">' + esc(c.emoji) + "</span>" +
+    (order.length ? '<span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>' : "") +
+    '<span class="nm">' + esc(c.name) + '</span><span class="st">' + st + "</span></button>";
+}
+function chTodayHTML(){
+  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), me = chMe(), live = state.chores.list.filter(function(c){ return !c.off; });
+  var day = state.chores.log.filter(function(e){ return e.d === k; }),
+      week = state.chores.log.filter(function(e){ return e.d >= mon && e.d <= sun; });
+  function section(title, f, log, when){
+    var cs = live.filter(function(c){ return c.f === f; });
+    if (!cs.length) return "";
+    var done = cs.filter(function(c){ return log.some(function(e){ return e.c === c.id; }); }).length;
+    return '<section><div class="sec-head"><h2>' + title + '</h2><span class="sec-rule"></span><span class="sec-stat"><b>' + done + "</b> of " + cs.length + " done " + when + "</span></div>" +
+      '<div class="ch-grid">' + cs.map(function(c){ return chBtnHTML(c, log, k); }).join("") + "</div></section>";
+  }
+  return '<div class="today-head"><div class="ch-day"><button type="button" data-ch="prev" aria-label="Previous day">\u2039</button>' +
+    '<p class="eyebrow">' + chDayName(k) + '</p><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
+    (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + "</div>" +
+    '<h1 class="headline">' + (day.length ? day.length + (day.length === 1 ? " chore" : " chores") + " <em>\u00b7 " + chLen(chSum(day)) + "</em>" : "Nothing logged yet") + "</h1></div>" +
+    '<div class="ch-who"><p>Who did it? Then tap the chore.</p><div class="ch-people">' + chLivePeople().map(function(p){
+      return '<button type="button" data-ch="who" data-id="' + esc(p.id) + '" aria-pressed="' + (p === me) + '" style="' + chVar(p) + '"><i class="ch-dot"></i>' + esc(p.name) + "</button>";
+    }).join("") + "</div></div>" +
+    '<div class="sections">' + section("Daily", "d", day, k === TODAY ? "today" : "that day") + section("Weekly", "w", week, mon === woMonday(TODAY) ? "this week" : "that week") + "</div>" +
+    '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button></div>' +
+    (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : "");
+}
+function chTallyHTML(){
+  var mon = woMonday(TODAY), from = "", to = "9999", log, total, people, jobs;
+  if (chPeriod === "week") from = mon;
+  else if (chPeriod === "last") { from = shiftKey(mon, -7); to = shiftKey(mon, -1); }
+  else if (chPeriod === "month") from = TODAY.slice(0, 8) + "01";
+  log = state.chores.log.filter(function(e){ return e.d >= from && e.d <= to; });
+  total = chSum(log);
+  var head = '<div class="task-bar"><div class="tabs" role="group" aria-label="Period">' +
+    [["week", "This week"], ["last", "Last week"], ["month", "Month"], ["all", "All"]].map(function(x){
+      return '<button type="button" data-ch="period" data-id="' + x[0] + '" aria-selected="' + (chPeriod === x[0]) + '" aria-pressed="' + (chPeriod === x[0]) + '">' + x[1] + "</button>";
+    }).join("") + "</div></div>";
+  if (!log.length) return head + '<div class="empty"><h2>Nothing to tally</h2><p>Chores logged in this period add up here, by person.</p></div>';
+  // everyone current shows, even at zero; people since removed show if they did something
+  people = state.chores.people.filter(function(p){ return !p.off; });
+  log.forEach(function(e){ if (!people.some(function(p){ return p.id === e.w; })) people.push(chPerson(e.w)); });
+  people = people.map(function(p){
+    var mine = log.filter(function(e){ return e.w === p.id; }), kinds = {};
+    mine.forEach(function(e){ kinds[e.c] = 1; });
+    return { p: p, log: mine, m: chSum(mine), kinds: Object.keys(kinds).length };
+  });
+  jobs = {};
+  log.forEach(function(e){ jobs[e.c] = (jobs[e.c] || 0) + e.m; });
+  return head + '<div class="ch-tally">' + people.map(function(x){
+      return '<div class="ch-card"><h2>' + chDot(x.p) + esc(x.p.name) + "</h2><b>" + chLen(x.m) + "</b><p>" + Math.round(x.m / total * 100) + "% of the time</p><p>" +
+        x.log.length + (x.log.length === 1 ? " chore" : " chores") + " logged, " + x.kinds + (x.kinds === 1 ? " kind" : " different kinds") + "</p></div>";
+    }).join("") + '</div><div class="ch-share" aria-hidden="true">' + people.map(function(x){
+      return x.m ? '<i style="flex:' + x.m + " 1 0;" + chVar(x.p) + '" title="' + esc(x.p.name) + ": " + chLen(x.m) + '"></i>' : "";
+    }).join("") + '</div><div class="sec-head" style="max-width:900px"><h2>By chore</h2><span class="sec-rule"></span></div><div class="ch-scroll"><table class="ch-table"><thead><tr><th scope="col">Chore</th>' +
+    people.map(function(x){ return '<th scope="col">' + chDot(x.p) + " " + esc(x.p.name) + "</th>"; }).join("") + "</tr></thead><tbody>" +
+    Object.keys(jobs).sort(function(a, b){ return jobs[b] - jobs[a]; }).map(function(id){
+      var c = chJob(id);
+      return "<tr><td>" + esc(c.emoji) + " " + esc(c.name) + "</td>" + people.map(function(x){
+        var es = x.log.filter(function(e){ return e.c === id; });
+        return es.length ? "<td>" + es.length + "\u00d7<small>" + chLen(chSum(es)) + "</small></td>" : '<td class="nil">0</td>';
+      }).join("") + "</tr>";
+    }).join("") + '</tbody></table></div><p class="note">Time is each chore\u2019s set minutes, unless an entry was changed.</p>';
+}
+function chLogHTML(){
+  var by = {}, days;
+  state.chores.log.forEach(function(e){ (by[e.d] = by[e.d] || []).push(e); });
+  days = Object.keys(by).sort().reverse();
+  if (!days.length) return '<div class="empty"><h2>No chores logged yet</h2><p>Every chore you tap lands here, with who did it and when.</p></div>';
+  return '<div class="task-bar"><div class="grow"></div><button type="button" class="btn btn-soft" data-ch="csv">Download CSV</button></div>' +
+    days.slice(0, chShown).map(function(k){
+      return '<div class="log-day"><h3>' + chDayName(k) + "<span>" + by[k].length + (by[k].length === 1 ? " chore" : " chores") + " \u00b7 " + chLen(chSum(by[k])) + "</span></h3>" +
+        by[k].slice().reverse().map(chRowHTML).join("") + "</div>";
+    }).join("") + (days.length > chShown ? '<button type="button" class="btn btn-soft" data-ch="more">Show older days</button>' : "");
+}
+
+function chHideToast(){ clearTimeout(chToastT); chToastEl.hidden = true; chToastId = null; }
+function chLogOne(c){
+  var k = chK(), p = chMe(), e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c: c.id, w: p.id, d: k, t: k === TODAY ? nowHM() : "", m: c.m, u: 0 };
+  state.chores.log.push(e);
+  chSort(state.chores.log);
+  chJust = c.id;
+  sndCheck();
+  scheduleSave();
+  renderChores();
+  var again = chEl.querySelector('.ch-btn[data-id="' + CSS.escape(c.id) + '"]');
+  if (again) again.focus({ preventScroll: true });
+  document.getElementById("ch-toast-text").textContent = c.name + " \u00b7 " + p.name + " \u00b7 " + chLen(e.m);
+  chToastEl.hidden = false; chToastId = e.id;
+  clearTimeout(chToastT);
+  chToastT = setTimeout(chHideToast, 7000);
+}
+function chDelete(id){
+  state.chores.log = state.chores.log.filter(function(e){ return e.id !== id; });
+  if (state.chores.gone.indexOf(id) < 0) state.chores.gone.push(id);
+  if (chToastId === id) chHideToast();
+  sndUndo(); scheduleSave(); render();
+}
+document.getElementById("ch-tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  chView = b.dataset.cv; chShown = 30;
+  chHideToast();
+  renderChores(); window.scrollTo(0, 0);
+});
+chEl.addEventListener("click", function(e){
+  var b = e.target.closest("[data-ch]"); if (!b) return;
+  var a = b.dataset.ch, id = b.dataset.id;
+  if (a === "log") { chLogOne(chJob(id)); return; }
+  if (a === "edit") { chOpenEntry(id); return; }
+  if (a === "manage") { chOpenManage(); return; }
+  if (a === "csv") { chCSV(); return; }
+  if (a === "who") { chWho = id; try { localStorage.setItem(LS_KEY + ":chore-who", id); } catch (err) {} }
+  if (a === "prev") chDay = shiftKey(chK(), -1);
+  if (a === "next") { chDay = shiftKey(chK(), 1); if (chDay >= TODAY) chDay = null; }
+  if (a === "now") chDay = null;
+  if (a === "period") chPeriod = id;
+  if (a === "more") chShown += 30;
+  renderChores();
+  var back = chEl.querySelector('[data-ch="' + a + '"]' + (id ? '[data-id="' + CSS.escape(id) + '"]' : ""));
+  if (back) back.focus({ preventScroll: true });
+});
+document.getElementById("ch-toast-undo").addEventListener("click", function(){ if (chToastId) chDelete(chToastId); });
+document.getElementById("ch-toast-edit").addEventListener("click", function(){ if (chToastId) chOpenEntry(chToastId); });
+
+/* ---- one entry ---- */
+function chPaintWho(){
+  var ps = chLivePeople(), cur = chPerson(chEditWho);
+  if (!chFind(ps, cur.id)) ps = ps.concat([cur]);
+  document.getElementById("ce-who").innerHTML = ps.map(function(p){
+    return '<button type="button" data-id="' + esc(p.id) + '" aria-pressed="' + (p.id === chEditWho) + '">' + esc(p.name) + "</button>";
+  }).join("");
+}
+function chOpenEntry(id){
+  var e = chFind(state.chores.log, id); if (!e) return;
+  chHideToast();
+  chEditId = id; chEditWho = e.w;
+  document.getElementById("ce-title").textContent = chJob(e.c).name;
+  document.getElementById("ce-min").value = e.m;
+  document.getElementById("ce-time").value = e.t;
+  document.getElementById("ce-day").value = e.d;
+  document.getElementById("ce-day").max = TODAY;
+  document.getElementById("ce-note").value = e.n || "";
+  document.getElementById("ce-err").textContent = "";
+  chPaintWho();
+  dlgChore.showModal();
+}
+document.getElementById("ce-who").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  chEditWho = b.dataset.id; chPaintWho();
+});
+document.getElementById("ce-cancel").addEventListener("click", function(){ dlgChore.close(); });
+document.getElementById("ce-del").addEventListener("click", function(){ dlgChore.close(); chDelete(chEditId); });
+document.getElementById("ce-save").addEventListener("click", function(){
+  var e = chFind(state.chores.log, chEditId), d = document.getElementById("ce-day").value, m = chMin(document.getElementById("ce-min").value, 0);
+  var err = !e ? "This entry was deleted on another device." : !m ? "Enter the minutes, 1 or more." : !CH_DAY.test(d) || d > TODAY ? "Pick today or an earlier day." : "";
+  document.getElementById("ce-err").textContent = err;
+  if (err) return;
+  e.w = chEditWho; e.m = m; e.d = d; e.t = document.getElementById("ce-time").value; e.u = Date.now();
+  var n = document.getElementById("ce-note").value.trim();
+  if (n) e.n = n; else delete e.n;
+  chSort(state.chores.log);
+  scheduleSave(); dlgChore.close(); render();
+});
+
+/* ---- the chore list and the people ---- */
+function chPersonRow(p){
+  return '<div data-id="' + esc(p.id) + '"><input type="text" class="n" maxlength="20" aria-label="Name" placeholder="Name" value="' + esc(p.name) + '"><button type="button" aria-label="Remove ' + esc(p.name || "person") + '">\u00d7</button></div>';
+}
+function chJobRow(c){
+  return '<div data-id="' + esc(c.id) + '"><input type="text" class="e" maxlength="12" aria-label="Emoji" value="' + esc(c.emoji) + '">' +
+    '<input type="text" class="n" maxlength="32" aria-label="Chore" placeholder="Chore" value="' + esc(c.name) + '">' +
+    '<input type="number" class="m" min="1" max="600" inputmode="numeric" aria-label="Minutes" value="' + c.m + '">' +
+    '<select class="f" aria-label="How often"><option value="d"' + (c.f === "d" ? " selected" : "") + '>Daily</option><option value="w"' + (c.f === "w" ? " selected" : "") + ">Weekly</option></select>" +
+    '<button type="button" aria-label="Remove ' + esc(c.name || "chore") + '">\u00d7</button></div>';
+}
+function chOpenManage(){
+  document.getElementById("cm-people").innerHTML = chLivePeople().map(chPersonRow).join("");
+  document.getElementById("cm-jobs").innerHTML = state.chores.list.filter(function(c){ return !c.off; }).map(chJobRow).join("");
+  document.getElementById("cm-err").textContent = "";
+  dlgChores.showModal();
+}
+["cm-people", "cm-jobs"].forEach(function(id){
+  document.getElementById(id).addEventListener("click", function(e){ var b = e.target.closest("button"); if (b) b.parentNode.remove(); });
+});
+function chAddRow(id, html){
+  var el = document.getElementById(id);
+  el.insertAdjacentHTML("beforeend", html);
+  el.lastElementChild.querySelector(".n").focus();
+}
+document.getElementById("cm-addp").addEventListener("click", function(){ chAddRow("cm-people", chPersonRow({ id: "", name: "" })); });
+document.getElementById("cm-addc").addEventListener("click", function(){ chAddRow("cm-jobs", chJobRow({ id: "", name: "", emoji: "\u{1F9F9}", f: "w", m: 10 })); });
+document.getElementById("cm-cancel").addEventListener("click", function(){ dlgChores.close(); });
+document.getElementById("cm-save").addEventListener("click", function(){
+  var ch = state.chores;
+  // Rows become the live list, in order. Whatever was removed stays, switched off, if the
+  // log mentions it; adding the same name again picks up its history.
+  function collect(boxId, old, ref, fill){
+    var out = [];
+    document.querySelectorAll("#" + boxId + " > div").forEach(function(row){
+      var name = row.querySelector(".n").value.trim(); if (!name) return;
+      var was = chFind(old, row.dataset.id) || old.filter(function(o){ return o.off && out.indexOf(o) < 0 && o.name.toLowerCase() === name.toLowerCase(); })[0];
+      var o = was || { id: (ref === "w" ? "p" : "c") + Date.now().toString(36) + Math.random().toString(36).slice(2, 6) };
+      o.name = name; o.off = false; fill(o, row, out);
+      out.push(o);
+    });
+    old.forEach(function(o){ if (out.indexOf(o) < 0 && ch.log.some(function(e){ return e[ref] === o.id; })) { o.off = true; out.push(o); } });
+    return out;
+  }
+  if (![].some.call(document.querySelectorAll("#cm-people .n"), function(i){ return i.value.trim(); })) {
+    document.getElementById("cm-err").textContent = "Keep at least one person."; return;
+  }
+  ch.people = collect("cm-people", ch.people, "w", function(p, row, out){
+    if (p.c) return;
+    var used = ch.people.concat(out).map(function(q){ return q.c; });
+    p.c = CH_COLORS.filter(function(c){ return used.indexOf(c) < 0; })[0] || CH_COLORS[out.length % CH_COLORS.length];
+  });
+  ch.list = collect("cm-jobs", ch.list, "c", function(c, row){
+    c.emoji = row.querySelector(".e").value.trim() || "\u{1F9F9}";
+    c.m = chMin(row.querySelector(".m").value, c.m || 10);
+    c.f = row.querySelector(".f").value;
+  });
+  ch.at = Date.now();
+  scheduleSave(); dlgChores.close(); render();
+});
+
+function chCSV(){
+  // a leading = + - @ would run as a formula when the file opens in a spreadsheet
+  function safe(s){ return /^[=+\-@]/.test(s) ? "'" + s : s; }
+  var rows = [["date", "time", "person", "chore", "daily_or_weekly", "minutes", "note"]];
+  state.chores.log.forEach(function(e){
+    var c = chJob(e.c);
+    rows.push([e.d, e.t, safe(chPerson(e.w).name), safe(c.name), c.f === "d" ? "daily" : "weekly", e.m, safe(e.n || "")]);
+  });
+  saveFile("groundwork-chores-" + TODAY + ".csv", rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n") + "\n", "text/csv", flashNote);
+}
+var swChores = document.getElementById("s-chores");
+swChores.addEventListener("click", function(){
+  state.chores.on = !state.chores.on; state.chores.at = Date.now();
+  swChores.setAttribute("aria-pressed", String(state.chores.on));
+  scheduleSave(); render();
 });
 
 /* ---------------- start ---------------- */

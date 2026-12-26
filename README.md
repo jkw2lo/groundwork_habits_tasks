@@ -52,7 +52,7 @@ spot. Grouping by category takes precedence over the custom board while it is on
 
 ## Phones
 
-At 640px and under, the sections (Habits, Tasks, Workout) sit in a bar along the bottom
+At 640px and under, the sections (Habits, Tasks, Chores, Workout) sit in a bar along the bottom
 edge and the header holds only the views inside the current section. The bar is the same
 `#main-tabs` element, pinned with CSS, so the header must not get a `backdrop-filter` or
 `transform` there (either one would pin the bar to the header instead of the screen). It
@@ -68,6 +68,29 @@ picks °C, °F or Off, and the place: type a city (**Set city**) or **Use my loc
 Clicking the temperature on Today also flips °C/°F. Data comes from Open-Meteo (free, no
 key), is refreshed every 30 minutes, and the place and unit are kept in this browser's
 localStorage only (`day-rings-v1:weather`), never in the shared data.
+
+## Chores
+
+The **Chores** tab logs who did what around the house. Settings → **Chores** hides it
+(the log is kept).
+
+- **Chores:** pick who did it, then tap the chore. Daily chores reset each day, weekly ones
+  each Monday. Every tap adds an entry, so the same chore can be logged twice; the bar that
+  pops up has **Undo** and **Edit**. The arrows by the date log an earlier day. Each device
+  remembers who it logs for.
+- **Tally:** time, share and number of chores per person, and a table by chore, for this
+  week, last week, this month or all time. Time is each chore's set minutes unless the
+  entry was edited.
+- **Log:** every entry by day. Tap one to change who, minutes, day, time or note, or delete
+  it. **Download CSV** exports the lot.
+- **Edit chores and names** sets the people, the chore list, minutes and daily/weekly.
+  Removing a chore or person keeps their past entries.
+
+Data is in `state.chores`. Other data syncs as "newest copy wins", but chore entries from
+two devices are combined (`chMerge`), so two phones on one account don't erase each other.
+This also means that importing an older backup while signed in brings back entries another
+device still has. Both people sign in to the same account, so they also share its habits,
+tasks and workouts.
 
 ## Workout mode
 

@@ -1401,6 +1401,8 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
 .ch-ed button:hover{background:var(--surface-2); color:var(--ink)}
 .field input[type=number].ch-min{width:100%; padding:10px 12px; border-radius:10px; border:1.5px solid var(--hairline);
   background:var(--ground); color:var(--ink); font:inherit; font-size:15px}
+/* the trend sits under the by-chore table, or under the empty note */
+.ch-trend{margin-top:32px; max-width:900px}
 @media (max-width:640px){
   .ch-people button{flex:1 1 40%; justify-content:center}
   .ch-toast{bottom:calc(var(--nav-h) + 12px)}
@@ -4069,7 +4071,7 @@ function render(){
   if (section === "workout" && !state.workout.on) { section = "habits"; applyNav(); return; }
   document.querySelector('#main-tabs [data-sec="chores"]').hidden = !state.chores.on;
   if (section === "chores" && !state.chores.on) { section = "habits"; applyNav(); return; }
-  if (section !== "chores") chHideToast();
+  if (section !== "chores") { chHideToast(); woHideTT(); }
   if (section === "chores") { renderChores(); return; }
   if (section === "workout") { renderWorkout(); return; }
   if (section === "tasks") { renderTasks(); startDayLoop(); return; }
@@ -8957,6 +8959,7 @@ function renderChores(){
   document.querySelectorAll("#ch-tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.cv === chView)); });
   chEl.innerHTML = chView === "tally" ? chTallyHTML() : chView === "log" ? chLogHTML() : chTodayHTML();
   chJust = null;
+  woHideTT();
 }
 function chRowHTML(e){
   var c = chJob(e.c), p = chPerson(e.w);
@@ -9002,6 +9005,85 @@ function chTodayHTML(){
     '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button></div>' +
     (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : "");
 }
+// Hours per person for the last eight weeks: a cluster per week, a bar per person.
+// Always the same eight weeks, whatever period the tally above is showing.
+var CH_WEEKS = 8, chWeeks = [];
+function chTrendHTML(){
+  var mon = woMonday(TODAY), first = shiftKey(mon, -7 * (CH_WEEKS - 1)), began = "", max = 0;
+  var log = state.chores.log.filter(function(e){ return e.d >= first && e.d <= TODAY; });
+  if (!log.length) return "";
+  began = woMonday(state.chores.log[0].d);   // the log is sorted, so weeks before this had nothing to log to
+  var people = chLivePeople();
+  log.forEach(function(e){ if (!people.some(function(p){ return p.id === e.w; })) people.push(chPerson(e.w)); });
+  chWeeks = [];
+  for (var i = 0; i < CH_WEEKS; i++) {
+    var k = shiftKey(first, i * 7), end = shiftKey(k, 6);
+    var es = log.filter(function(e){ return e.d >= k && e.d <= end; });
+    chWeeks.push({ k: k, now: k === mon, before: k < began, total: chSum(es), by: people.map(function(p){
+      var m = chSum(es.filter(function(e){ return e.w === p.id; }));
+      max = Math.max(max, m);
+      return { p: p, m: m };
+    }) });
+  }
+  var W = Math.max(280, Math.min(900, chEl.clientWidth || 640) - 42), H = 210, L = 38, B = 24, T = 8, plotW = W - L - 4, base = H - B, plotH = base - T;
+  var ticks = woTicks(max / 60), top = ticks[ticks.length - 1] * 60, band = plotW / CH_WEEKS, n = people.length;
+  var bw = Math.max(2, Math.min(22, (band * 0.74 - 2 * (n - 1)) / n)), group = bw * n + 2 * (n - 1);
+  function y(m){ return base - m / top * plotH; }
+  function f(v){ return v.toFixed(1); }
+  var svg = '<svg class="wo-chart" viewBox="0 0 ' + W + " " + H + '" role="group" aria-label="Hours per person, last ' + CH_WEEKS + ' weeks">';
+  ticks.forEach(function(v){
+    svg += '<line class="grid" x1="' + L + '" x2="' + (W - 4) + '" y1="' + f(y(v * 60)) + '" y2="' + f(y(v * 60)) + '"/>' +
+      '<text x="' + (L - 6) + '" y="' + f(y(v * 60) + 3.5) + '" text-anchor="end">' + v + "h</text>";
+  });
+  chWeeks.forEach(function(wk, i){
+    var left = L + band * i, x = left + (band - group) / 2;
+    svg += '<g class="col" data-wk="' + i + '" tabindex="0" role="img" aria-label="' + esc(chWeekName(wk) + ": " +
+      (wk.before ? "not logging yet" : wk.by.map(function(b){ return b.p.name + " " + chLen(b.m); }).join(", "))) + '">' +
+      '<rect class="hitbox" x="' + f(left) + '" y="' + T + '" width="' + f(band) + '" height="' + (H - T) + '" fill="transparent"/>';
+    wk.by.forEach(function(b, j){
+      if (!b.m) return;
+      var x0 = x + j * (bw + 2), h = Math.max(2, base - y(b.m)), r = Math.min(4, h, bw / 2), yt = base - h;
+      svg += '<path class="seg" fill="var(--g-' + b.p.c + ')" d="M' + f(x0) + " " + base + "V" + f(yt + r) + "Q" + f(x0) + " " + f(yt) + " " + f(x0 + r) + " " + f(yt) +
+        "H" + f(x0 + bw - r) + "Q" + f(x0 + bw) + " " + f(yt) + " " + f(x0 + bw) + " " + f(yt + r) + "V" + base + 'Z"/>';
+    });
+    svg += "</g>";
+    if ((CH_WEEKS - 1 - i) % (W < 480 ? 2 : 1) === 0) svg += '<text x="' + f(left + band / 2) + '" y="' + (H - 6) + '" text-anchor="middle">' + woShortDay(wk.k) + "</text>";
+  });
+  svg += "</svg>";
+  return '<div class="sec-head ch-trend"><h2>Week by week</h2><span class="sec-rule"></span><span class="sec-stat">last ' + CH_WEEKS + ' weeks</span></div><div class="card" style="max-width:900px">' +
+    '<div class="wo-legend">' + people.map(function(p){ return "<span>" + chDot(p) + esc(p.name) + "</span>"; }).join("") + "</div>" + svg +
+    '<p class="note">Weeks start on Monday. The last one is still in progress.</p>' +
+    '<details class="wo-more"><summary>Show as a table</summary><div class="wo-tablewrap"><table class="wo-table"><thead><tr><th>Week of</th>' +
+    people.map(function(p){ return "<th>" + esc(p.name) + "</th>"; }).join("") + "<th>Total</th></tr></thead><tbody>" +
+    chWeeks.filter(function(wk){ return !wk.before; }).reverse().map(function(wk){
+      return "<tr><td>" + woShortDay(wk.k) + "</td>" + wk.by.map(function(b){ return "<td>" + chLen(b.m) + "</td>"; }).join("") + "<td>" + chLen(wk.total) + "</td></tr>";
+    }).join("") + "</tbody></table></div></details></div>";
+}
+function chWeekName(wk){ return "Week of " + woShortDay(wk.k) + (wk.now ? ", so far" : ""); }
+function chTrendTip(e){
+  var col = e.target.closest && e.target.closest("[data-wk]");
+  chEl.querySelectorAll(".col.hl").forEach(function(g){ if (g !== col) g.classList.remove("hl"); });
+  if (!col) { woHideTT(); return; }
+  col.classList.add("hl");
+  var wk = chWeeks[+col.dataset.wk], r = col.getBoundingClientRect(), pt = e.type !== "focusin";
+  woShowTT(pt ? e.clientX : r.left + r.width / 2, pt ? e.clientY : r.top + 10, chWeekName(wk) + (wk.before ? " \u00b7 not logging yet" : ""),
+    wk.before ? [] : wk.by.map(function(b){ return { c: "var(--g-" + b.p.c + ")", v: chLen(b.m), l: b.p.name }; }));
+}
+function chTrendOff(){ woHideTT(); chEl.querySelectorAll(".col.hl").forEach(function(g){ g.classList.remove("hl"); }); }
+["pointermove", "pointerdown", "focusin"].forEach(function(n){ chEl.addEventListener(n, chTrendTip); });
+// a finger lifting also "leaves": keep the tip up until the next tap or scroll
+chEl.addEventListener("pointerleave", function(e){ if (e.pointerType !== "touch") chTrendOff(); });
+chEl.addEventListener("focusout", chTrendOff);
+window.addEventListener("scroll", function(){ if (section === "chores") chTrendOff(); }, { passive: true });
+(function(){
+  var rt = null, w = window.innerWidth;   // phones resize as the address bar hides: only the width matters
+  window.addEventListener("resize", function(){
+    if (window.innerWidth === w) return;
+    w = window.innerWidth;
+    clearTimeout(rt);
+    rt = setTimeout(function(){ if (section === "chores" && chView === "tally") renderChores(); }, 150);
+  });
+})();
 function chTallyHTML(){
   var mon = woMonday(TODAY), from = "", to = "9999", log, total, people, jobs;
   if (chPeriod === "week") from = mon;
@@ -9013,7 +9095,7 @@ function chTallyHTML(){
     [["week", "This week"], ["last", "Last week"], ["month", "Month"], ["all", "All"]].map(function(x){
       return '<button type="button" data-ch="period" data-id="' + x[0] + '" aria-selected="' + (chPeriod === x[0]) + '" aria-pressed="' + (chPeriod === x[0]) + '">' + x[1] + "</button>";
     }).join("") + "</div></div>";
-  if (!log.length) return head + '<div class="empty"><h2>Nothing to tally</h2><p>Chores logged in this period add up here, by person.</p></div>';
+  if (!log.length) return head + '<div class="empty"><h2>Nothing to tally</h2><p>Chores logged in this period add up here, by person.</p></div>' + chTrendHTML();
   // everyone current shows, even at zero; people since removed show if they did something
   people = state.chores.people.filter(function(p){ return !p.off; });
   log.forEach(function(e){ if (!people.some(function(p){ return p.id === e.w; })) people.push(chPerson(e.w)); });
@@ -9037,7 +9119,7 @@ function chTallyHTML(){
         var es = x.log.filter(function(e){ return e.c === id; });
         return es.length ? "<td>" + es.length + "\u00d7<small>" + chLen(chSum(es)) + "</small></td>" : '<td class="nil">0</td>';
       }).join("") + "</tr>";
-    }).join("") + '</tbody></table></div><p class="note">Time is each chore\u2019s set minutes, unless an entry was changed.</p>';
+    }).join("") + '</tbody></table></div><p class="note">Time is each chore\u2019s set minutes, unless an entry was changed.</p>' + chTrendHTML();
 }
 function chLogHTML(){
   var by = {}, days;

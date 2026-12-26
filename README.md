@@ -80,7 +80,8 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   remembers who it logs for.
 - **Tally:** time, share and number of chores per person, and a table by chore, for this
   week, last week, this month or all time. Time is each chore's set minutes unless the
-  entry was edited.
+  entry was edited. **Week by week** charts each person's hours for the last eight weeks,
+  whichever period is picked.
 - **Log:** every entry by day. Tap one to change who, minutes, day, time or note, or delete
   it. **Download CSV** exports the lot.
 - **Edit chores and names** sets the people, the chore list, minutes and daily/weekly.

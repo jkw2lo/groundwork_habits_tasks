@@ -1467,7 +1467,7 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-cols{display:flex; flex-direction:column; gap:14px; flex:1}
 .ch-col{display:flex; flex-direction:column; gap:7px}
 .ch-col h3{font-size:14.5px; font-family:var(--body); font-weight:600}
-.ch-col > div{flex:1; display:grid; gap:8px; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(104px, 1fr)}
+.ch-col > div{flex:var(--r, 1) 1 auto; display:grid; gap:8px; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(104px, 1fr)}
 .ch-key{min-width:0; border-radius:16px; padding:8px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
   text-align:center; background:var(--st); color:var(--sx)}
 .ch-key .ch-ic{font-size:38px}
@@ -1483,7 +1483,10 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-room{flex:var(--n) 1 auto; border-radius:20px; padding:12px 12px 8px 16px; display:flex; flex-direction:column;
   background:color-mix(in srgb, var(--rc) 22%, var(--surface))}
 .ch-room h2{font-size:21px; font-stretch:112%}
-.ch-line{flex:1; min-height:78px; display:flex; align-items:center; gap:12px}
+.ch-room h3{display:flex; align-items:center; gap:10px; margin-top:6px; font-size:14px; font-family:var(--body); font-weight:700; color:var(--ink-2)}
+.ch-room h3::after{content:""; flex:1; height:1px; margin-right:4px; background:color-mix(in srgb, var(--rc) 45%, transparent)}
+.ch-room h3.late{color:var(--ink)}
+.ch-line{flex:1; min-height:70px; max-height:120px; display:flex; align-items:center; gap:12px}
 .ch-line .ch-ic{font-size:38px}
 .ch-line .tx{flex:1; min-width:0}
 .ch-line b{display:block; font-size:17px}
@@ -1496,10 +1499,25 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-rooms.crowd .ch-circ{width:54px; height:54px; font-size:18px}
 .ch-circ.on{background:var(--pc); color:var(--pt)}
 .ch-circ:active{transform:scale(.94)}
+.ch-face small{font-size:13.5px; font-weight:600; margin-top:-5px}
+.ch-face:has(small) .ch-ic{font-size:40px}
+.ch-tools button{white-space:nowrap}
+@media (max-width:640px){ .ch-face:has(small) .ch-ic{font-size:32px} .ch-day{flex-wrap:wrap} .ch-day.big h1{flex:1 1 0} .ch-tools:has([data-ch="all"]){flex:1 1 100%; margin:0} .ch-tools:has([data-ch="all"]) button{flex:1} }
+.ch-day .ch-tools [aria-pressed="true"]{background:var(--ink); color:var(--ground)}
+
+.cp-grid{margin:18px 0 12px; border-top:1px solid var(--hairline)}
+.cp-row{display:flex; align-items:center; gap:8px 14px; flex-wrap:wrap; padding:9px 0; border-bottom:1px solid var(--hairline)}
+.cp-row .tx{flex:1 1 170px; min-width:0}
+.cp-row b{display:block; font-size:14.5px; overflow-wrap:anywhere}
+.cp-row small{display:block; font-size:12.5px; color:var(--ink-2); margin-top:1px}
+.cp-days{display:grid; grid-template-columns:repeat(7, minmax(0, 40px)); gap:5px; flex:0 1 310px}
+.cp-days button{height:40px; border-radius:10px; font-size:13px; font-weight:600; background:var(--ground); border:1px solid var(--hairline); color:var(--ink-2)}
+.cp-days button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.cp-link{font:inherit; color:var(--ink); text-decoration:underline; padding:0}
 
 @media (min-width:641px){
   .ch-halves{grid-template-columns:repeat(4, minmax(0,1fr))}
-  .ch-col.w > div{grid-template-columns:repeat(var(--wk), minmax(0,1fr))}
+  .ch-col.w > div{grid-template-columns:repeat(var(--wm), minmax(0,1fr))}
   .ch-toast.top{top:78px; bottom:auto; left:auto; right:clamp(20px, 3.5vw, 56px); transform:none}
   body.ch-wall .ch-toast.top{top:10px; right:20px; min-width:240px}
   body.ch-wall .ch-toast.top button{min-height:46px; padding:6px 22px; font-size:16px}
@@ -1508,13 +1526,21 @@ span.ch-ic{font-size:.8em; width:auto}
 /* wide enough to fill the screen and not scroll */
 @media (min-width:900px){
   .ch-fit{min-height:calc(100vh - 176px); min-height:calc(100dvh - 176px)}
-  .ch-halves{grid-template-columns:repeat(5, minmax(0,1fr)); flex:var(--rows) 1 auto; grid-auto-rows:minmax(158px, 1fr)}
+  .ch-halves{grid-template-columns:repeat(5, minmax(0,1fr)); flex:var(--rows) 1 auto; max-height:calc(var(--rows) * 260px); grid-auto-rows:minmax(158px, 1fr)}
   .ch-face .ch-ic{font-size:64px}
   .ch-face b{font-size:19px}
   .ch-cols{flex-direction:row; gap:8px}
   .ch-col.d{flex:1 1 0; min-width:0}
   .ch-col.w{flex:var(--wk) 1 0; min-width:0}
-  .ch-col > div{grid-auto-rows:minmax(92px, 1fr)}
+  .ch-col > div{grid-auto-rows:minmax(max-content, 1fr); max-height:calc(var(--r, 1) * 210px)}
+  .ch-col.w > div{grid-template-columns:repeat(var(--wk), minmax(0,1fr))}
+  .ch-key{min-height:84px}
+  .ch-side{padding:14px 16px}
+  .ch-halves.tight{grid-auto-rows:minmax(122px, 1fr)}
+  .ch-halves.tight .ch-face{gap:6px; padding-top:4px}
+  .ch-halves.tight .ch-ic, .ch-halves.tight .ch-face:has(small) .ch-ic{font-size:38px}
+  .ch-halves.tight .ch-face b{font-size:17.5px}
+  .ch-halves.tight .ch-face:has(small) .ch-ic{font-size:30px}
   .ch-rooms{flex-direction:row}
   .ch-line b{font-size:19px}
 }
@@ -1684,7 +1710,7 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
       <nav class="tabs" id="main-tabs" role="tablist" aria-label="Sections">
         <button role="tab" data-sec="habits" aria-selected="true"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.5 2.5 4.8-5.2"/></svg>Habits</button>
         <button role="tab" data-sec="tasks" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.3 1.3L7.8 5M4 13l1.3 1.3 2.5-2.8M4 19.5l1.3 1.3 2.5-2.8M12 6.5h8M12 13h8M12 19.5h8"/></svg>Tasks</button>
-        <button role="tab" data-sec="chores" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19.5 3.5l-7 8M8.5 10.5l5 4.5-3.5 5.5c-3-.3-5.5-2-6.5-4.5zM7 17l1.5-2M10 18.8l1.200-2"/></svg>Chores</button>
+        <button role="tab" data-sec="chores" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v7.5M7.5 14.5a4.5 4.5 0 0 1 9 0zM7.5 14.5L5.5 21.5h13l-2-7M12 18v3.5"/></svg>Chores</button>
         <button role="tab" data-sec="workout" aria-selected="false" hidden><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg>Workout</button>
       </nav>
     </div>
@@ -2128,6 +2154,25 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
   <div class="ch-looks" id="cl-list"></div>
   <p class="note">Only this device changes. Your other devices keep their own layout.</p>
   <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="cl-close">Close</button></div>
+</dialog>
+
+<dialog id="dlg-ch-plan" class="wide">
+  <h2>Plan by day</h2>
+  <div class="toggle-row">
+    <p>Show each day's chores only<small>Give chores a day, like laundry on Monday. Daily chores always show</small></p>
+    <button type="button" class="sw" id="cp-on" aria-label="Show each day's chores only"></button>
+  </div>
+  <div id="cp-body">
+    <div class="toggle-row" style="margin-top:14px">
+      <p>Keep missed chores<small>A chore nobody did stays under Left over until it's done or its day comes round again. Off, it just drops off</small></p>
+      <button type="button" class="sw" id="cp-late" aria-label="Keep missed chores"></button>
+    </div>
+    <div class="cp-grid" id="cp-grid"></div>
+    <p class="note">With no day picked, a chore shows every day until it's done that week or month. To make a chore daily, weekly or monthly, <button type="button" class="cp-link" id="cp-edit">edit the chore</button>.</p>
+  </div>
+  <div class="dlg-actions"><div style="flex:1"></div>
+    <button type="button" class="btn btn-ghost" id="cp-cancel">Cancel</button>
+    <button type="button" class="btn btn-primary" id="cp-save">Save</button></div>
 </dialog>
 
 <dialog id="dlg-chores" class="wide">
@@ -9006,18 +9051,20 @@ var CH_START = [
   ["dinner", "Cook dinner", "\u{1F373}", "d", 45, "kitchen"],
   ["toilet", "Clean toilet and sink", "\u{1F6BD}", "w", 15, "wash"],
   ["bath", "Clean bath", "\u{1F6C1}", "w", 20, "wash"],
-  ["v-bed", "Vacuum bedroom", "\u{1F6CF}\uFE0F", "w", 10, "bed"],
-  ["v-living", "Vacuum living space", "\u{1F9F9}", "w", 15, "living"],
-  ["v-wash", "Vacuum washroom", "\u{1F6BF}", "w", 5, "wash"],
+  ["v-bed", "Vacuum bedroom", "\u{1F6CF}\uFE0F", "d", 10, "bed"],
+  ["v-living", "Vacuum living space", "\u{1F9F9}", "d", 15, "living"],
+  ["v-wash", "Vacuum washroom", "\u{1F6BF}", "d", 5, "wash"],
   ["l-wash", "Laundry: wash", "\u{1F9FA}", "w", 10, "laundry"],
   ["l-dry", "Laundry: dry", "\u{1F300}", "w", 5, "laundry"],
   ["l-away", "Laundry: put away", "\u{1F455}", "w", 20, "laundry"],
   ["linens", "Blankets and linens", "\u{1F9F5}", "w", 20, "bed"],
   ["trash", "Trash and recycling", "\u{1F5D1}\uFE0F", "w", 10, "kitchen"]
 ];
-var CH_ROOMS = [["kitchen", "Kitchen", "ochre"], ["living", "Living room", "moss"], ["wash", "Washroom", "sea"], ["bed", "Bedroom", "plum"], ["laundry", "Laundry", "clay"], ["other", "Other", "teal"]];
-// Line icons for the starting chores, on a 48 grid. A chore that was added, or given another emoji, shows its emoji.
+var CH_ROOMS = [["kitchen", "Kitchen", "ochre"], ["living", "Living room", "moss"], ["wash", "Washroom", "sea"], ["bed", "Bedroom", "plum"], ["laundry", "Laundry", "clay"], ["else", "Other", "teal"]];
+// Line icons on a 48 grid: the starting chores by id, and any other chore whose emoji is one of theirs.
+// An emoji with no drawing here is shown as it is.
 var CH_ICONS = {
+  "broom": "M24 5v15M15 29a9 9 0 0 1 18 0zM15 29l-4 14h26l-4-14M20 36l-1 7M28 36l1 7",
   "coffee": "M5 23h38M10 23v17M38 23v17M17 23v-9h11v9M28 16h4v4h-4",
   "dw-empty": "M9 6h30v36H9zM9 15h30M24 36V21M17.5 27.5l6.5-6.5 6.5 6.5",
   "dw-load": "M9 6h30v36H9zM9 15h30M24 21v15M17.5 29.5l6.5 6.5 6.5-6.5",
@@ -9042,6 +9089,7 @@ var CH_LOOKS = [
 ];
 var CH_DAY = /^\d{4}-\d{2}-\d{2}$/;
 var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chEditId = null, chEditWho = null, chJust = null, chJustW = null;
+var chAll = false;   // with a day plan on, look past it for a moment
 var chWho = null;   // who this device logs for
 try { chWho = localStorage.getItem(LS_KEY + ":chore-who"); } catch (e) {}
 // how Chores looks on this device: a phone and a tablet on the wall can differ
@@ -9056,10 +9104,24 @@ var chEl = document.getElementById("view-chores"), chToastEl = document.getEleme
     dlgChore = document.getElementById("dlg-chore"), dlgChores = document.getElementById("dlg-chores");
 
 function chMin(v, dflt){ v = Math.round(+v); return v > 0 ? Math.min(600, v) : dflt; }
-function chRoom(r, id){
+// No room picked yet: go by the name. ("other" is what older versions saved when nobody had picked.)
+function chRoom(r, id, name){
   if (CH_ROOMS.some(function(x){ return x[0] === r; })) return r;
   var s = CH_START.filter(function(c){ return c[0] === id; })[0];
-  return s ? s[5] : "other";
+  return s ? s[5] : chGuessRoom(name || "");
+}
+function chGuessRoom(name){
+  var g = [["kitchen", /kitchen|dish|counter|cook|dinner|lunch|breakfast|stove|oven|fridge|microwave|sink|trash|garbage|recycl|compost|grocer/i],
+    ["wash", /bath|toilet|shower|washroom|restroom|mirror/i], ["laundry", /laundry|washer|dryer|iron|fold|clothes/i],
+    ["bed", /bed|linen|sheet|blanket|pillow|closet/i], ["living", /living|couch|sofa|coffee table|tv|lounge/i]];
+  // a room named outright beats a word that only hints at one ("Bathroom sink")
+  if (/bath|washroom/i.test(name)) return "wash";
+  return (g.filter(function(x){ return x[1].test(name); })[0] || ["else"])[0];
+}
+function chDays(v, f){   // weekdays a chore is planned for, Sunday 0; a monthly chore has one at most
+  if (f === "d" || !Array.isArray(v)) return [];
+  v = v.filter(function(d, i){ return d >= 0 && d <= 6 && d % 1 === 0 && v.indexOf(d) === i; });
+  return f === "m" ? v.slice(0, 1) : v;
 }
 function chSort(log){
   return log.sort(function(a, b){
@@ -9069,7 +9131,8 @@ function chSort(log){
 }
 function normalizeChores(raw){
   raw = raw && typeof raw === "object" ? raw : {};
-  var s = { on: raw.on !== false, at: Math.max(0, +raw.at || 0), people: [], list: [], log: [], gone: [] }, seen = {};
+  var pl = raw.plan && typeof raw.plan === "object" ? raw.plan : {};
+  var s = { v: 2, on: raw.on !== false, at: Math.max(0, +raw.at || 0), plan: { on: !!pl.on, late: pl.late !== false, from: CH_DAY.test(pl.from) ? pl.from : "" }, people: [], list: [], log: [], gone: [] }, seen = {};
   (Array.isArray(raw.people) ? raw.people : []).forEach(function(p){
     if (!p || !p.id || typeof p.name !== "string") return;
     s.people.push({ id: String(p.id), name: p.name.slice(0, 20), c: CH_COLORS.indexOf(p.c) >= 0 ? p.c : CH_COLORS[s.people.length % CH_COLORS.length], off: !!p.off });
@@ -9082,9 +9145,11 @@ function normalizeChores(raw){
   }
   if (Array.isArray(raw.list)) raw.list.forEach(function(c){
     if (!c || !c.id || typeof c.name !== "string") return;
-    s.list.push({ id: String(c.id), name: c.name.slice(0, 32), emoji: String(c.emoji || "\u{1F9F9}").slice(0, 12), f: c.f === "d" ? "d" : "w", m: chMin(c.m, 10), r: chRoom(c.r, c.id), off: !!c.off });
+    var f = c.f === "d" || c.f === "m" ? c.f : "w";
+    if (!(raw.v >= 2) && /^v-(bed|living|wash)$/.test(c.id)) f = "d";   // vacuuming started out weekly
+    s.list.push({ id: String(c.id), name: c.name.slice(0, 32), emoji: String(c.emoji || "\u{1F9F9}").slice(0, 12), f: f, days: chDays(c.days, f), s: CH_DAY.test(c.s) ? c.s : "", m: chMin(c.m, 10), r: chRoom(c.r, c.id, c.name), off: !!c.off });
   });
-  else s.list = CH_START.map(function(c){ return { id: c[0], name: c[1], emoji: c[2], f: c[3], m: c[4], r: c[5], off: false }; });
+  else s.list = CH_START.map(function(c){ return { id: c[0], name: c[1], emoji: c[2], f: c[3], days: [], s: "", m: c[4], r: c[5], off: false }; });
   (Array.isArray(raw.gone) ? raw.gone : []).forEach(function(id){ id = String(id); if (!seen[id]) { seen[id] = 1; s.gone.push(id); } });
   (Array.isArray(raw.log) ? raw.log : []).forEach(function(x){
     if (!x || !x.id || !x.c || !x.w || !CH_DAY.test(x.d) || seen[x.id]) return;
@@ -9101,7 +9166,7 @@ function normalizeChores(raw){
 // wins, and deleted ids are remembered so they stay deleted. True if `win` changed.
 function chMerge(win, other){
   var a = win.chores, b = other.chores, before = JSON.stringify(a), byId = {};
-  if (b.at > a.at) { a.on = b.on; a.people = b.people; a.list = b.list; a.at = b.at; }
+  if (b.at > a.at) { a.on = b.on; a.people = b.people; a.list = b.list; a.plan = b.plan; a.at = b.at; }
   b.gone.forEach(function(id){ if (a.gone.indexOf(id) < 0) a.gone.push(id); });
   a.log.concat(b.log).forEach(function(e){ if (!byId[e.id] || e.u > byId[e.id].u) byId[e.id] = e; });
   a.gone.forEach(function(id){ delete byId[id]; });
@@ -9144,7 +9209,64 @@ function chRowHTML(e){
     '<span class="what">' + esc(c.emoji) + " " + esc(c.name) + (e.n ? "<small>" + esc(e.n) + "</small>" : "") + "</span>" +
     '<span class="by">' + chDot(p) + esc(p.name) + '</span><span class="len">' + chLen(e.m) + "</span></button>";
 }
-function chBtnHTML(c, log, k){
+/* ---- what is due ----
+   Every layout shows the same groups. Without a day plan: every day, this week, this month.
+   With one: that day's chores, whatever was missed, then the ones with no day picked. */
+function chDue(c, k){
+  if (c.f === "d") return { g: "today", open: true };
+  var P = state.chores.plan, since = c.s > P.from ? c.s : P.from, mon = woMonday(k), first = k.slice(0, 8) + "01", yest = shiftKey(k, -1);
+  function n(a, b){ return state.chores.log.filter(function(e){ return e.c === c.id && e.d >= a && e.d <= b; }).length; }
+  function late(from){ return P.late ? { g: "late", open: true, from: from } : null; }
+  if (!c.days.length) return c.f === "w" ? (n(mon, yest) ? null : { g: "week", open: true }) : n(first, yest) ? null : { g: "month", open: true };
+  if (c.f === "m") {   // the first such weekday of the month
+    var on = function(f){ return shiftKey(f, (c.days[0] - parseKey(f).getDay() + 7) % 7); }, d = on(first);
+    if (d === k) return { g: "today", open: !n(first, yest) };
+    if (d > k) { first = shiftKey(first, -1).slice(0, 8) + "01"; d = on(first); }
+    return d < since || n(first, yest) ? null : late(d);
+  }
+  function planned(m){ return c.days.map(function(x){ return shiftKey(m, (x + 6) % 7); }).filter(function(x){ return x <= k && x >= since; }).sort(); }
+  var ds = planned(mon), last = ds[ds.length - 1], have = n(mon, yest);
+  if (c.days.indexOf(parseKey(k).getDay()) >= 0) return { g: "today", open: have < Math.max(1, ds.length) };
+  if (ds.length) return have >= ds.length || n(last, yest) ? null : late(last);
+  // nothing planned yet this week: last week's can still be waiting
+  var pm = shiftKey(mon, -7);
+  ds = planned(pm); last = ds[ds.length - 1];
+  return !ds.length || n(pm, shiftKey(mon, -1)) >= ds.length || n(last, yest) ? null : late(last);
+}
+function chPlanned(){ return state.chores.plan.on && !chAll; }
+function chDayWord(d, k){   // "today", "Mon", or a date once the weekday would be unclear
+  return d === TODAY ? "today" : d >= woMonday(k) && d <= shiftKey(woMonday(k), 6) ? WD[parseKey(d).getDay()] : woShortDay(d);
+}
+function chGroups(k){
+  var plan = chPlanned(), mon = woMonday(k), sun = shiftKey(mon, 6), month = k.slice(0, 7), now = k === TODAY;
+  var defs = plan ? [["today", now ? "Today" : "That day"], ["late", "Left over"], ["week", "Any day this week"], ["month", "Any day this month"]]
+    : [["d", "Every day"], ["w", mon === woMonday(TODAY) ? "This week" : "That week"], ["m", month === TODAY.slice(0, 7) ? "This month" : "That month"]];
+  var cells = [];
+  state.chores.list.forEach(function(c){
+    if (c.off) return;
+    var due = plan ? chDue(c, k) : { g: c.f };
+    var log = state.chores.log.filter(function(e){
+      return e.c === c.id && (c.f === "d" || plan && (!due || due.open) ? e.d === k : c.f === "w" ? e.d >= mon && e.d <= sun : e.d.slice(0, 7) === month);
+    });
+    if (!due) { if (!log.length) return; due = { g: "today" }; }   // done anyway: keep it in view that day
+    var by = {}, last = log[log.length - 1];
+    log.forEach(function(e){ var x = by[e.w] || (by[e.w] = { n: 0 }); x.n++; x.d = e.d; });
+    cells.push({ c: c, g: due.g, log: log, by: by, who: Object.keys(by), from: due.from ? "From " + chDayWord(due.from, k) : "",
+      last: last ? chPerson(last.w) : null, lastDay: last ? chDayWord(last.d, k) : "",
+      say: function(p){ var x = by[p.id]; return !x ? "" : x.n > 1 ? "\u00d7" + x.n : chDayWord(x.d, k); } });
+  });
+  return defs.map(function(d){ return { id: d[0], name: d[1], xs: cells.filter(function(x){ return x.g === d[0]; }) }; }).filter(function(g){ return g.xs.length; });
+}
+function chEmptyHTML(k){
+  return state.chores.list.some(function(c){ return !c.off; })
+    ? '<div class="empty"><h2>Nothing planned ' + (k === TODAY ? "today" : "that day") + '</h2><p>Did something anyway? Tap All chores to log it.</p></div>'
+    : '<div class="empty"><h2>No chores yet</h2><p>Add some with Edit chores and names.</p></div>';
+}
+function chActionsHTML(){
+  return '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button>' +
+    '<button type="button" class="add-tile" data-ch="plan">Plan by day' + (state.chores.plan.on ? "" : "\u2026") + "</button></div>";
+}
+function chBtnHTML(c, log, k, from){
   var by = {}, order = [], me = chMe(), st;
   log.forEach(function(e){
     if (e.c !== c.id) return;
@@ -9153,22 +9275,23 @@ function chBtnHTML(c, log, k){
   });
   st = order.map(function(w){
     var p = chPerson(w), x = by[w];
-    return "<span>" + chDot(p) + esc(p.name) + (x.n > 1 ? " \u00d7" + x.n : c.f === "w" ? " \u00b7 " + (x.d === k && k === TODAY ? "today" : WD[parseKey(x.d).getDay()]) : "") + "</span>";
-  }).join("") || "<span>" + c.m + " min</span>";
+    return "<span>" + chDot(p) + esc(p.name) + (x.n > 1 ? " \u00d7" + x.n : c.f !== "d" ? " \u00b7 " + chDayWord(x.d, k) : "") + "</span>";
+  }).join("") || "<span>" + c.m + " min" + (from ? " \u00b7 " + from.replace("From", "from") : "") + "</span>";
   return '<button type="button" class="ch-btn' + (order.length ? " done" : "") + (chJust === c.id ? " just" : "") + '" data-ch="log" data-id="' + esc(c.id) +
     '" title="Log this for ' + esc(me.name) + '"><span class="emo" aria-hidden="true">' + esc(c.emoji) + "</span>" +
     (order.length ? '<span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>' : "") +
     '<span class="nm">' + esc(c.name) + '</span><span class="st">' + st + "</span></button>";
 }
 function chToolsHTML(){
-  return '<span class="ch-tools"><button type="button" data-ch="look">Layout</button>' +
+  return '<span class="ch-tools">' + (state.chores.plan.on ? '<button type="button" data-ch="all" aria-pressed="' + chAll + '">All chores</button>' : "") + '<button type="button" data-ch="look">Layout</button>' +
     '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button></span>";
 }
 /* ---- the one-tap layouts: every person has their own button on every chore ---- */
 function chPC(p){ return ' data-pc="' + p.c + '" style="' + chVar(p) + '"'; }
 function chIcon(c){
-  var s = CH_START.filter(function(x){ return x[0] === c.id; })[0];
-  return s && s[2] === c.emoji ? '<svg class="ch-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="' + CH_ICONS[c.id] + '"/></svg>'
+  var s = CH_START.filter(function(x){ return x[0] === c.id && x[2] === c.emoji; })[0] || CH_START.filter(function(x){ return x[2] === c.emoji; })[0];
+  var id = !s ? "" : s[2] === "\u{1F9F9}" && s[0] !== c.id ? "broom" : s[0];
+  return id ? '<svg class="ch-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="' + CH_ICONS[id] + '"/></svg>'
     : '<span class="ch-ic" aria-hidden="true">' + esc(c.emoji) + "</span>";
 }
 function chMarks(people){   // one letter each, more only where two names start alike
@@ -9181,64 +9304,66 @@ function chMarks(people){   // one letter each, more only where two names start 
   });
 }
 function chBigHTML(){
-  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chLivePeople(), d = parseKey(k);
-  var cells = state.chores.list.filter(function(c){ return !c.off; }).map(function(c){
-    var log = state.chores.log.filter(function(e){ return e.c === c.id && (c.f === "d" ? e.d === k : e.d >= mon && e.d <= sun); });
-    var by = {};
-    log.forEach(function(e){ var x = by[e.w] || (by[e.w] = { n: 0 }); x.n++; x.d = e.d; });
-    function day(x){ return x.d === TODAY ? "today" : WD[parseKey(x.d).getDay()]; }
-    return { c: c, by: by, who: Object.keys(by), last: log.length ? chPerson(log[log.length - 1].w) : null, lastDay: log.length ? day(log[log.length - 1]) : "",
-      say: function(p){ var x = by[p.id]; return !x ? "" : x.n > 1 ? "\u00d7" + x.n : day(x); } };
-  });
+  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chLivePeople(), d = parseKey(k), groups = chGroups(k);
   function btn(cell, p, cls, inner){
     var said = cell.say(p);
     return '<button type="button" class="' + cls + (said ? " on" : "") + '" data-ch="log" data-id="' + esc(cell.c.id) + '" data-w="' + esc(p.id) + '"' + chPC(p) +
       ' aria-label="Log ' + esc(cell.c.name) + " for " + esc(p.name) + (said ? ", done " + said : "") + '">' + inner + "</button>";
   }
-  function of(f){ return cells.filter(function(x){ return x.c.f === f; }); }
-  var groups = [["Every day", of("d")], ["This week", of("w")]].filter(function(g){ return g[1].length; });
-  if (mon !== woMonday(TODAY)) groups.forEach(function(g){ if (g[0] === "This week") g[0] = "That week"; });
-  var body = !cells.length ? '<div class="empty"><h2>No chores yet</h2><p>Add some with Edit chores and names.</p></div>'
+  var body = !groups.length ? chEmptyHTML(k)
     : chLook === "half" ? halves() : chLook === "sides" ? sides() : rooms();
 
   function halves(){
+    var tight = groups.reduce(function(n, g){ return n + Math.ceil(g.xs.length / 5); }, 0) > 3 ? " tight" : "";
     return groups.map(function(g){
-      return '<h2 class="ch-gh">' + g[0] + '</h2><div class="ch-halves" style="--rows:' + Math.ceil(g[1].length / 5) + '">' + g[1].map(function(x){
+      return '<h2 class="ch-gh">' + g.name + '</h2><div class="ch-halves' + tight + '" style="--rows:' + Math.ceil(g.xs.length / 5) + '">' + g.xs.map(function(x){
         var one = x.who.length === 1 ? chPerson(x.who[0]) : null, many = x.who.length > 1;
         return '<div class="ch-half' + (one ? " one" : many ? " many" : "") + (chJust === x.c.id ? " just" : "") + '"' + (one ? chPC(one) : "") + '><div class="ch-slices">' +
           people.map(function(p){
             var said = x.say(p);
             return btn(x, p, "ch-slice", "<span>" + (said ? "\u2713 " + esc(p.name) + (many && said.charAt(0) !== "\u00d7" || x.c.f === "d" && x.by[p.id].n < 2 ? "" : " " + said) : one ? "" : esc(p.name)) + "</span>");
           }).join("") + '</div><div class="ch-face">' + chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
-          (one && !chFind(people, one.id) ? "<small>" + esc(one.name) + "</small>" : "") + "</div></div>";
+          (one && !chFind(people, one.id) ? "<small>" + esc(one.name) + "</small>" : !one && !many && x.from ? "<small>" + x.from + "</small>" : "") + "</div></div>";
       }).join("") + "</div>";
     }).join("");
   }
   function sides(){
     var week = state.chores.log.filter(function(e){ return e.d >= mon && e.d <= sun; });
-    return '<div class="ch-sides" style="--wk:' + (people.length > 2 ? 1 : 2) + '">' + people.map(function(p){
+    var wide = people.length > 2 ? 1 : 2;   // chores across, beside the daily column
+    var split = groups[0].id === "d" && groups[0].xs.length < 6 && groups.length > 1;
+    function rowsAt(n){ return groups.reduce(function(r, g){ return r + Math.ceil(g.xs.length / n); }, 0); }
+    var full = wide === 2 && rowsAt(3) > 4 ? 4 : wide + 1;
+    function block(p, g, across){
+      return "<h3>" + g.name + '</h3><div style="--r:' + Math.ceil(g.xs.length / across) + '">' + g.xs.map(function(x){
+        var said = x.say(p), other = !said && x.last;
+        return btn(x, p, "ch-key" + (other ? " other" : "") + (said && chJust === x.c.id && chJustW === p.id ? " just" : ""), chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
+          (said ? "<small>\u2713 " + said + "</small>" : other ? "<small>" + esc(x.last.name) + ", " + x.lastDay + "</small>" : x.from ? "<small>" + x.from + "</small>" : ""));
+      }).join("") + "</div>";
+    }
+    function blocks(p, gs, across){ return gs.map(function(g){ return block(p, g, across); }).join(""); }
+    return '<div class="ch-sides" style="--wm:' + wide + '">' + people.map(function(p){
       return '<section class="ch-side"' + chPC(p) + "><header><h2>" + esc(p.name) + "</h2><span>" + chLen(chSum(week.filter(function(e){ return e.w === p.id; }))) + " this week</span></header>" +
-        '<div class="ch-cols">' + groups.map(function(g){
-          return '<div class="ch-col ' + (g[1][0].c.f === "d" ? "d" : "w") + '"><h3>' + g[0] + "</h3><div>" + g[1].map(function(x){
-            var said = x.say(p), other = !said && x.last;
-            return btn(x, p, "ch-key" + (other ? " other" : "") + (said && chJust === x.c.id && chJustW === p.id ? " just" : ""), chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
-              (said ? "<small>\u2713 " + said + "</small>" : other ? "<small>" + esc(x.last.name) + ", " + x.lastDay + "</small>" : ""));
-          }).join("") + "</div></div>";
-        }).join("") + "</div></section>";
+        '<div class="ch-cols">' + (split ? '<div class="ch-col d">' + blocks(p, groups.slice(0, 1), 1) + '</div><div class="ch-col w" style="--wk:' + wide + '">' + blocks(p, groups.slice(1), wide) + "</div>"
+          : '<div class="ch-col w" style="--wk:' + full + '">' + blocks(p, groups, full) + "</div>") + "</div></section>";
     }).join("") + "</div>";
   }
   function rooms(){
     var marks = chMarks(people), cols = [{ n: 0, h: [] }, { n: 0, h: [] }, { n: 0, h: [] }];
-    CH_ROOMS.map(function(r){ return { r: r, xs: cells.filter(function(x){ return x.c.r === r[0]; }) }; })
-      .filter(function(g){ return g.xs.length; }).sort(function(a, b){ return b.xs.length - a.xs.length; }).forEach(function(g){
-        var col = cols.slice().sort(function(a, b){ return a.n - b.n; })[0];   // biggest room first, into the emptiest column
-        col.n += g.xs.length + 0.8;
-        col.h.push('<section class="ch-room" style="--rc:var(--g-' + g.r[2] + "); --n:" + g.xs.length + '"><h2>' + g.r[1] + "</h2>" + g.xs.map(function(x){
-          return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b><small>" +
-            (x.last ? esc(x.last.name) + ", " + x.lastDay : x.c.f === "d" ? "Every day" : "This week") + '</small></div><div class="ch-dots">' +
-            people.map(function(p, i){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-circ", n > 1 ? "\u00d7" + n : n ? "\u2713" : esc(marks[i])); }).join("") + "</div></div>";
-        }).join("") + "</section>");
-      });
+    function line(x){
+      var small = x.last ? esc(x.last.name) + ", " + x.lastDay : x.from;
+      return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b>" + (small ? "<small>" + small + "</small>" : "") + '</div><div class="ch-dots">' +
+        people.map(function(p, i){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-circ", n > 1 ? "\u00d7" + n : n ? "\u2713" : esc(marks[i])); }).join("") + "</div></div>";
+    }
+    CH_ROOMS.map(function(r){
+      var gs = groups.map(function(g){ return { id: g.id, name: g.name, xs: g.xs.filter(function(x){ return x.c.r === r[0]; }) }; }).filter(function(g){ return g.xs.length; });
+      return { r: r, gs: gs, n: gs.reduce(function(n, g){ return n + g.xs.length + 0.4; }, 0) };
+    }).filter(function(g){ return g.gs.length; }).sort(function(a, b){ return b.n - a.n; }).forEach(function(g){
+      var col = cols.slice().sort(function(a, b){ return a.n - b.n; })[0];   // biggest room first, into the emptiest column
+      col.n += g.n + 0.8;
+      col.h.push('<section class="ch-room" style="--rc:var(--g-' + g.r[2] + "); --n:" + g.n.toFixed(1) + '"><h2>' + g.r[1] + "</h2>" + g.gs.map(function(b){
+        return '<h3 class="' + b.id + '">' + b.name + "</h3>" + b.xs.map(line).join("");
+      }).join("") + "</section>");
+    });
     return '<div class="ch-rooms' + (people.length > 2 ? " crowd" : "") + '">' + cols.filter(function(c){ return c.h.length; }).map(function(c){ return "<div>" + c.h.join("") + "</div>"; }).join("") + "</div>";
   }
 
@@ -9247,7 +9372,7 @@ function chBigHTML(){
     '</h1><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
     (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + chToolsHTML() + "</div>" +
     '<div class="ch-fit">' + body + "</div>" + (chWall ? "" :
-    '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button></div>' +
+    chActionsHTML() +
     (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : ""));
 }
 /* ---- wall mode: only the chores, for a tablet that stays up ---- */
@@ -9278,7 +9403,7 @@ function chSetWall(on){
 // Someone looks at yesterday and walks off: the next tap should still land on today.
 function chIdle(){
   clearTimeout(chIdleT);
-  if (chDay && chWallOn()) chIdleT = setTimeout(function(){ if (chDay && chWallOn()) { chDay = null; renderChores(); } }, 60000);
+  if ((chDay || chAll) && chWallOn()) chIdleT = setTimeout(function(){ if ((chDay || chAll) && chWallOn()) { chDay = null; chAll = false; renderChores(); } }, 60000);
 }
 function chOpenLook(){
   document.getElementById("cl-list").innerHTML = CH_LOOKS.map(function(l){
@@ -9313,16 +9438,8 @@ document.getElementById("cl-list").addEventListener("click", function(e){
 });
 document.getElementById("cl-close").addEventListener("click", function(){ dlgLook.close(); });
 function chTodayHTML(){
-  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), me = chMe(), live = state.chores.list.filter(function(c){ return !c.off; });
-  var day = state.chores.log.filter(function(e){ return e.d === k; }),
-      week = state.chores.log.filter(function(e){ return e.d >= mon && e.d <= sun; });
-  function section(title, f, log, when){
-    var cs = live.filter(function(c){ return c.f === f; });
-    if (!cs.length) return "";
-    var done = cs.filter(function(c){ return log.some(function(e){ return e.c === c.id; }); }).length;
-    return '<section><div class="sec-head"><h2>' + title + '</h2><span class="sec-rule"></span><span class="sec-stat"><b>' + done + "</b> of " + cs.length + " done " + when + "</span></div>" +
-      '<div class="ch-grid">' + cs.map(function(c){ return chBtnHTML(c, log, k); }).join("") + "</div></section>";
-  }
+  var k = chK(), me = chMe(), groups = chGroups(k);
+  var day = state.chores.log.filter(function(e){ return e.d === k; });
   return '<div class="today-head"><div class="ch-day"><button type="button" data-ch="prev" aria-label="Previous day">\u2039</button>' +
     '<p class="eyebrow">' + chDayName(k) + '</p><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
     (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + chToolsHTML() + "</div>" +
@@ -9330,8 +9447,11 @@ function chTodayHTML(){
     '<div class="ch-who"><p>Who did it? Then tap the chore.</p><div class="ch-people">' + chLivePeople().map(function(p){
       return '<button type="button" data-ch="who" data-id="' + esc(p.id) + '" aria-pressed="' + (p === me) + '" style="' + chVar(p) + '"><i class="ch-dot"></i>' + esc(p.name) + "</button>";
     }).join("") + "</div></div>" +
-    '<div class="sections">' + section("Daily", "d", day, k === TODAY ? "today" : "that day") + section("Weekly", "w", week, mon === woMonday(TODAY) ? "this week" : "that week") + "</div>" +
-    '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button></div>' +
+    (groups.length ? '<div class="sections">' + groups.map(function(g){
+      return '<section><div class="sec-head"><h2>' + g.name + '</h2><span class="sec-rule"></span><span class="sec-stat"><b>' + g.xs.filter(function(x){ return x.log.length; }).length + "</b> of " + g.xs.length + ' done</span></div><div class="ch-grid">' +
+        g.xs.map(function(x){ return chBtnHTML(x.c, x.log, k, x.from); }).join("") + "</div></section>";
+    }).join("") + "</div>" : chEmptyHTML(k)) +
+    chActionsHTML() +
     (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : "");
 }
 // Hours per person for the last eight weeks: a cluster per week, a bar per person.
@@ -9496,6 +9616,8 @@ chEl.addEventListener("click", function(e){
   var a = b.dataset.ch, id = b.dataset.id;
   if (a === "log") { chLogOne(chJob(id), b.dataset.w ? chPerson(b.dataset.w) : null); chIdle(); return; }
   if (a === "look") { chOpenLook(); return; }
+  if (a === "plan") { chOpenPlan(); return; }
+  if (a === "all") chAll = !chAll;
   if (a === "wall") { chSetWall(!chWall); return; }
   if (a === "edit") { chOpenEntry(id); return; }
   if (a === "manage") { chOpenManage(); return; }
@@ -9562,7 +9684,7 @@ function chJobRow(c){
   return '<div data-id="' + esc(c.id) + '"><input type="text" class="e" maxlength="12" aria-label="Emoji" value="' + esc(c.emoji) + '">' +
     '<input type="text" class="n" maxlength="32" aria-label="Chore" placeholder="Chore" value="' + esc(c.name) + '">' +
     '<input type="number" class="m" min="1" max="600" inputmode="numeric" aria-label="Minutes" value="' + c.m + '">' +
-    '<select class="f" aria-label="How often"><option value="d"' + (c.f === "d" ? " selected" : "") + '>Daily</option><option value="w"' + (c.f === "w" ? " selected" : "") + ">Weekly</option></select>" +
+    '<select class="f" aria-label="How often"><option value="d"' + (c.f === "d" ? " selected" : "") + '>Daily</option><option value="w"' + (c.f === "w" ? " selected" : "") + ">Weekly</option>" + '<option value="m"' + (c.f === "m" ? " selected" : "") + ">Monthly</option></select>" +
     '<select class="r" aria-label="Room">' + CH_ROOMS.map(function(r){ return '<option value="' + r[0] + '"' + (r[0] === c.r ? " selected" : "") + ">" + r[1] + "</option>"; }).join("") + "</select>" +
     '<button type="button" aria-label="Remove ' + esc(c.name || "chore") + '">\u00d7</button></div>';
 }
@@ -9581,7 +9703,13 @@ function chAddRow(id, html){
   el.lastElementChild.querySelector(".n").focus();
 }
 document.getElementById("cm-addp").addEventListener("click", function(){ chAddRow("cm-people", chPersonRow({ id: "", name: "" })); });
-document.getElementById("cm-addc").addEventListener("click", function(){ chAddRow("cm-jobs", chJobRow({ id: "", name: "", emoji: "\u{1F9F9}", f: "w", m: 10, r: "other" })); });
+document.getElementById("cm-addc").addEventListener("click", function(){ chAddRow("cm-jobs", chJobRow({ id: "", name: "", emoji: "\u{1F9F9}", f: "w", m: 10, r: "else" })); });
+// a new chore's room follows its name until someone picks one
+document.getElementById("cm-jobs").addEventListener("input", function(e){
+  var row = e.target.closest("[data-id]"); if (!row || row.dataset.id) return;
+  if (e.target.matches(".r")) row.dataset.picked = "1";
+  else if (e.target.matches(".n") && !row.dataset.picked) row.querySelector(".r").value = chGuessRoom(e.target.value);
+});
 document.getElementById("cm-cancel").addEventListener("click", function(){ dlgChores.close(); });
 document.getElementById("cm-save").addEventListener("click", function(){
   var ch = state.chores;
@@ -9610,20 +9738,70 @@ document.getElementById("cm-save").addEventListener("click", function(){
   ch.list = collect("cm-jobs", ch.list, "c", function(c, row){
     c.emoji = row.querySelector(".e").value.trim() || "\u{1F9F9}";
     c.m = chMin(row.querySelector(".m").value, c.m || 10);
-    c.f = row.querySelector(".f").value;
+    var f = row.querySelector(".f").value;
+    if (f !== c.f) { c.f = f; c.s = TODAY; }
+    c.days = chDays(c.days, f);
     c.r = row.querySelector(".r").value;
   });
   ch.at = Date.now();
   scheduleSave(); dlgChores.close(); render();
 });
 
+/* ---- the day plan: Monday is laundry day, and so on ---- */
+var chDraft = null, dlgPlan = document.getElementById("dlg-ch-plan");
+function chOpenPlan(){
+  var P = state.chores.plan;
+  chDraft = { on: P.on, late: P.late, days: {} };
+  state.chores.list.forEach(function(c){ if (!c.off && c.f !== "d") chDraft.days[c.id] = c.days.slice(); });
+  chPaintPlan(); dlgPlan.showModal();
+}
+function chPaintPlan(){
+  var D = chDraft, jobs = state.chores.list.filter(function(c){ return D.days[c.id]; });
+  document.getElementById("cp-on").setAttribute("aria-pressed", String(D.on));
+  document.getElementById("cp-late").setAttribute("aria-pressed", String(D.late));
+  document.getElementById("cp-body").hidden = !D.on;
+  document.getElementById("cp-grid").innerHTML = !jobs.length ? '<p class="note">Every chore is daily, so there is nothing to plan yet.</p>' : jobs.map(function(c){
+    var ds = D.days[c.id];
+    return '<div class="cp-row" role="group" aria-label="' + esc(c.name) + '"><div class="tx"><b>' + esc(c.name) + "</b><small>" +
+      (c.f === "m" ? (ds.length ? "First " + WD[ds[0]] + " of the month" : "Any day this month") : ds.length ? "Weekly" : "Any day this week") + '</small></div><div class="cp-days">' +
+      [1, 2, 3, 4, 5, 6, 0].map(function(d){
+        return '<button type="button" data-id="' + esc(c.id) + '" data-d="' + d + '" aria-pressed="' + (ds.indexOf(d) >= 0) + '" aria-label="' + WDFULL[d] + '">' + WD[d].slice(0, 2) + "</button>";
+      }).join("") + "</div></div>";
+  }).join("");
+}
+document.getElementById("cp-on").addEventListener("click", function(){ chDraft.on = !chDraft.on; chPaintPlan(); });
+document.getElementById("cp-late").addEventListener("click", function(){ chDraft.late = !chDraft.late; chPaintPlan(); });
+document.getElementById("cp-grid").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var ds = chDraft.days[b.dataset.id], d = +b.dataset.d, i = ds.indexOf(d);
+  if (i >= 0) ds.splice(i, 1);
+  else { if (chJob(b.dataset.id).f === "m") ds.length = 0; ds.push(d); }
+  chPaintPlan();
+  var again = document.querySelector('#cp-grid [data-id="' + CSS.escape(b.dataset.id) + '"][data-d="' + d + '"]');
+  if (again) again.focus({ preventScroll: true });
+});
+document.getElementById("cp-cancel").addEventListener("click", function(){ dlgPlan.close(); });
+document.getElementById("cp-edit").addEventListener("click", function(){ dlgPlan.close(); chOpenManage(); });
+document.getElementById("cp-save").addEventListener("click", function(){
+  var ch = state.chores, P = ch.plan;
+  if (chDraft.on && !P.on) P.from = TODAY;   // days before the plan began were never missed
+  P.on = chDraft.on; P.late = chDraft.late;
+  ch.list.forEach(function(c){
+    var ds = chDraft.days[c.id]; if (!ds) return;
+    ds = chDays(ds, c.f).sort();
+    if (ds.join() !== c.days.slice().sort().join()) { c.days = ds; c.s = TODAY; }
+  });
+  chAll = false; ch.at = Date.now();
+  scheduleSave(); dlgPlan.close(); render();
+});
+
 function chCSV(){
   // a leading = + - @ would run as a formula when the file opens in a spreadsheet
   function safe(s){ return /^[=+\-@]/.test(s) ? "'" + s : s; }
-  var rows = [["date", "time", "person", "chore", "daily_or_weekly", "minutes", "note"]];
+  var rows = [["date", "time", "person", "chore", "how_often", "minutes", "note"]];
   state.chores.log.forEach(function(e){
     var c = chJob(e.c);
-    rows.push([e.d, e.t, safe(chPerson(e.w).name), safe(c.name), c.f === "d" ? "daily" : "weekly", e.m, safe(e.n || "")]);
+    rows.push([e.d, e.t, safe(chPerson(e.w).name), safe(c.name), { d: "daily", w: "weekly", m: "monthly" }[c.f], e.m, safe(e.n || "")]);
   });
   saveFile("groundwork-chores-" + TODAY + ".csv", rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n") + "\n", "text/csv", flashNote);
 }

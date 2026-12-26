@@ -75,12 +75,17 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
 (the log is kept).
 
 - **Chores:** pick who did it, then tap the chore. Daily chores reset each day, weekly ones
-  each Monday. Every tap adds an entry, so the same chore can be logged twice; the bar that
+  each Monday, monthly ones on the 1st. Every tap adds an entry, so the same chore can be logged twice; the bar that
   pops up has **Undo** and **Edit**. The arrows by the date log an earlier day. Each device
   remembers who it logs for.
 - **Layout** picks how the Chores page looks on this device: **Buttons** (the default), **Tap
   your half**, **A side each** or **By room**. In the last three, one tap logs both the chore
   and the person.
+- **Plan by day** (off by default, shared by all devices) gives weekly chores weekdays and
+  monthly ones a "first Monday" and so on, then shows only that day's chores. Daily chores
+  always show; ones with no day picked show until they're done that week or month. **Keep
+  missed chores** lists undone ones under Left over until they're done or due again (`chDue`);
+  off, they drop away. **All chores** looks past the plan.
 - **Wall mode** (screens over 640px) is for a shared tablet: it hides the rest of the app,
   keeps the screen awake where the browser allows it, opens on Chores, holds back habit
   reminders, and returns to today a minute after someone looks at another day. It hides the
@@ -91,8 +96,8 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   whichever period is picked.
 - **Log:** every entry by day. Tap one to change who, minutes, day, time or note, or delete
   it. **Download CSV** exports the lot.
-- **Edit chores and names** sets the people, the chore list, minutes, daily/weekly and
-  room (used by By room).
+- **Edit chores and names** sets the people, the chore list, minutes, daily/weekly/monthly and
+  room (used by By room; guessed from the name until picked).
   Removing a chore or person keeps their past entries.
 
 The layout and wall mode are per device (`day-rings-v1:chore-look`, `:chore-wall`), not synced.

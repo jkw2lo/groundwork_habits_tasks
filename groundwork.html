@@ -1393,7 +1393,7 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   background:color-mix(in srgb, var(--ground) 22%, transparent); color:var(--ground)}
 .ch-toast:not([hidden]) ~ .nudge.up{bottom:92px}
 .ch-ed{display:grid; gap:8px; margin-bottom:10px}
-.ch-ed > div{display:grid; grid-template-columns:46px minmax(0,1fr) 72px 92px 38px; gap:6px; align-items:center}
+.ch-ed > div{display:grid; grid-template-columns:46px minmax(0,1fr) 64px 92px 118px 38px; gap:6px; align-items:center}
 .ch-ed.ppl > div{grid-template-columns:minmax(0,1fr) 38px}
 .field .ch-ed input, .field .ch-ed select{width:100%; min-width:0; padding:9px 8px; border-radius:10px; border:1.5px solid var(--hairline);
   background:var(--ground); color:var(--ink); font:inherit; font-size:15px}
@@ -1407,10 +1407,132 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
   .ch-people button{flex:1 1 40%; justify-content:center}
   .ch-toast{bottom:calc(var(--nav-h) + 12px)}
   .ch-toast:not([hidden]) ~ .nudge.up{bottom:calc(var(--nav-h) + 84px)}
-  .ch-ed.jobs > div{grid-template-columns:46px minmax(0,1fr) 38px; padding-bottom:10px; border-bottom:1px solid var(--hairline)}
-  .ch-ed.jobs .m{grid-column:1 / 3; grid-row:2; width:50%}
-  .ch-ed.jobs .f{grid-column:1 / 4; grid-row:2; width:50%; justify-self:end}
+  .ch-ed.jobs > div{grid-template-columns:58px minmax(0,1fr) minmax(0,1fr) 38px; padding-bottom:10px; border-bottom:1px solid var(--hairline)}
+  .ch-ed.jobs .n{grid-column:2 / 4}
+  .ch-ed.jobs button{grid-column:4; grid-row:1}
+  .ch-ed.jobs .m{grid-column:1; grid-row:2}
+  .ch-ed.jobs .f{grid-column:2; grid-row:2}
+  .ch-ed.jobs .r{grid-column:3 / 5; grid-row:2}
 }
+
+/* the one-tap layouts. --pc is a person's colour, --pt what reads on it */
+[data-pc]{--pt:var(--on-glaze)}
+[data-pc="ochre"]{--pt:#182018; --pc:#DFA239 !important}   /* brighter than --g-ochre: it fills whole tiles here */
+.ch-tools{margin-left:auto; display:flex; gap:8px}
+.ch-day .ch-tools button{min-width:0; padding:0 14px; font-size:13.5px; font-weight:600; min-height:38px; height:auto}
+.ch-day.big{margin-bottom:14px; min-height:44px}
+.ch-day.big h1{font-size:clamp(20px, 3vw, 32px); font-stretch:114%; letter-spacing:-.02em; line-height:1.1}
+.ch-day.big > button{min-width:44px; height:44px; font-size:18px}
+.ch-ic{display:block; flex:none; width:1em; height:1em; line-height:1; fill:none; stroke:currentColor; stroke-width:2.6; stroke-linecap:round; stroke-linejoin:round}
+span.ch-ic{font-size:.8em; width:auto}
+.ch-fit{display:flex; flex-direction:column; gap:10px}
+.ch-gh{font-size:16px; font-family:var(--body); font-weight:600; color:var(--ink-2)}
+
+.ch-halves{display:grid; gap:10px; grid-template-columns:repeat(2, minmax(0,1fr)); grid-auto-rows:minmax(148px, 1fr)}
+.ch-half{position:relative; border-radius:20px; overflow:hidden; background:var(--surface)}
+.ch-half.one{background:var(--pc); color:var(--pt)}
+.ch-slices{position:absolute; inset:0; display:flex}
+.ch-slice{flex:1 1 0; min-width:0; display:flex; align-items:flex-end; padding:0 12px 12px; font-size:15px; font-weight:700;
+  background:color-mix(in srgb, var(--pc) 11%, var(--surface)); color:color-mix(in srgb, var(--pc) 50%, var(--ink))}
+.ch-slice:last-child:not(:first-child){justify-content:flex-end}
+.ch-slice:not(:first-child):not(:last-child){justify-content:center}
+.ch-slice span{overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ch-half.one .ch-slice{background:none; color:inherit}
+.ch-half.one .ch-slice.on{overflow:visible}
+.ch-half.one .ch-slice.on span{overflow:visible}
+.ch-half.many .ch-slice.on{background:color-mix(in srgb, var(--pc) 42%, var(--surface)); color:var(--ink)}
+.ch-slice:active{filter:brightness(.93)}
+.ch-slice:focus-visible, .ch-key:focus-visible{outline-offset:-4px; border-radius:20px}
+.ch-face{position:absolute; inset:0 0 34px; padding:8px 10px 0; pointer-events:none; display:flex; flex-direction:column; align-items:center; justify-content:center;
+  gap:8px; text-align:center}
+.ch-face .ch-ic{font-size:54px}
+.ch-face b, .ch-key b, .ch-line b{font-weight:700; line-height:1.18; overflow-wrap:anywhere; text-wrap:balance}
+.ch-face b{font-size:16.5px}
+.ch-half.just, .ch-key.just{animation:pop .42s cubic-bezier(.3,1.4,.4,1)}
+
+.ch-sides{display:flex; border-radius:20px; overflow:hidden; flex:1}
+.ch-side{flex:1 1 0; min-width:0; padding:16px; display:flex; flex-direction:column; gap:12px;
+  --sb:color-mix(in srgb, var(--pc) 80%, #000); --st:var(--pc); --sx:var(--pt); background:var(--sb); color:var(--sx)}
+.ch-side[data-pc="ochre"]{--sb:var(--pc); --st:color-mix(in srgb, var(--pc) 66%, #fff)}
+.ch-side header{display:flex; align-items:baseline; justify-content:space-between; gap:4px 12px; flex-wrap:wrap}
+.ch-side header h2{font-size:clamp(20px, 3vw, 32px); font-stretch:114%; line-height:1.1; overflow-wrap:anywhere}
+.ch-side header span{font-size:15px; font-weight:600}
+.ch-cols{display:flex; flex-direction:column; gap:14px; flex:1}
+.ch-col{display:flex; flex-direction:column; gap:7px}
+.ch-col h3{font-size:14.5px; font-family:var(--body); font-weight:600}
+.ch-col > div{flex:1; display:grid; gap:8px; grid-template-columns:minmax(0,1fr); grid-auto-rows:minmax(104px, 1fr)}
+.ch-key{min-width:0; border-radius:16px; padding:8px 6px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px;
+  text-align:center; background:var(--st); color:var(--sx)}
+.ch-key .ch-ic{font-size:38px}
+.ch-key b{font-size:15.5px}
+.ch-key small{font-size:13px; font-weight:600; line-height:1.2}
+.ch-key.on{background:var(--surface); color:var(--ink)}
+.ch-key.other{background:none}
+.ch-key.other > *{opacity:.82}
+.ch-key:active{transform:scale(.97)}
+
+.ch-rooms{display:flex; flex-direction:column; gap:12px; flex:1}
+.ch-rooms > div{flex:1 1 0; min-width:0; display:flex; flex-direction:column; gap:12px}
+.ch-room{flex:var(--n) 1 auto; border-radius:20px; padding:12px 12px 8px 16px; display:flex; flex-direction:column;
+  background:color-mix(in srgb, var(--rc) 22%, var(--surface))}
+.ch-room h2{font-size:21px; font-stretch:112%}
+.ch-line{flex:1; min-height:78px; display:flex; align-items:center; gap:12px}
+.ch-line .ch-ic{font-size:38px}
+.ch-line .tx{flex:1; min-width:0}
+.ch-line b{display:block; font-size:17px}
+.ch-line small{display:block; font-size:13.5px; color:var(--ink-2); margin-top:2px}
+.ch-dots{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; max-width:60%}
+.ch-circ{width:62px; height:62px; border-radius:50%; font-size:21px; font-weight:700; background:var(--surface); color:color-mix(in srgb, var(--pc) 52%, var(--ink))}
+.ch-rooms.crowd .ch-line{flex-wrap:wrap; align-content:center; gap:8px 12px; padding:8px 0}
+.ch-rooms.crowd .tx{flex:1 1 60%}
+.ch-rooms.crowd .ch-dots{max-width:none; width:100%; justify-content:flex-start; padding-left:50px}
+.ch-rooms.crowd .ch-circ{width:54px; height:54px; font-size:18px}
+.ch-circ.on{background:var(--pc); color:var(--pt)}
+.ch-circ:active{transform:scale(.94)}
+
+@media (min-width:641px){
+  .ch-halves{grid-template-columns:repeat(4, minmax(0,1fr))}
+  .ch-col.w > div{grid-template-columns:repeat(var(--wk), minmax(0,1fr))}
+  .ch-toast.top{top:78px; bottom:auto; left:auto; right:clamp(20px, 3.5vw, 56px); transform:none}
+  body.ch-wall .ch-toast.top{top:10px; right:20px; min-width:240px}
+  body.ch-wall .ch-toast.top button{min-height:46px; padding:6px 22px; font-size:16px}
+  body.ch-wall .ch-toast.top p{font-size:16px}
+}
+/* wide enough to fill the screen and not scroll */
+@media (min-width:900px){
+  .ch-fit{min-height:calc(100vh - 176px); min-height:calc(100dvh - 176px)}
+  .ch-halves{grid-template-columns:repeat(5, minmax(0,1fr)); flex:var(--rows) 1 auto; grid-auto-rows:minmax(158px, 1fr)}
+  .ch-face .ch-ic{font-size:64px}
+  .ch-face b{font-size:19px}
+  .ch-cols{flex-direction:row; gap:8px}
+  .ch-col.d{flex:1 1 0; min-width:0}
+  .ch-col.w{flex:var(--wk) 1 0; min-width:0}
+  .ch-col > div{grid-auto-rows:minmax(92px, 1fr)}
+  .ch-rooms{flex-direction:row}
+  .ch-line b{font-size:19px}
+}
+body.ch-wall{padding-bottom:0}
+body.ch-wall header.top{display:none}
+body.ch-wall .wrap{max-width:none; padding:0 20px}
+body.ch-wall .view{padding-top:14px; padding-bottom:18px}
+@media (min-width:900px){ body.ch-wall .ch-fit{min-height:calc(100vh - 92px); min-height:calc(100dvh - 92px)} }
+@media (max-width:640px){ .ch-wallbtn{display:none} body.ch-wall .ch-wallbtn{display:block} }
+@media (prefers-reduced-motion:reduce){ .ch-half.just, .ch-key.just{animation:none} }
+/* at night the two sides go deep instead of bright */
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]) .ch-side[data-pc]{--sb:color-mix(in srgb, var(--pc) 20%, #101412); --st:color-mix(in srgb, var(--pc) 36%, #101412); --sx:var(--ink)}
+  :root:not([data-theme="light"]) .ch-key.on{background:var(--ink); color:var(--ground)}
+}
+:root[data-theme="dark"] .ch-key.on{background:var(--ink); color:var(--ground)}
+:root[data-theme="dark"] .ch-side[data-pc]{--sb:color-mix(in srgb, var(--pc) 20%, #101412); --st:color-mix(in srgb, var(--pc) 36%, #101412); --sx:var(--ink)}
+
+.ch-looks{display:grid; gap:10px; grid-template-columns:repeat(auto-fit, minmax(min(100%, 250px), 1fr))}
+.ch-looks button{display:flex; align-items:center; gap:14px; text-align:left; padding:12px; border-radius:14px; border:2px solid var(--hairline); background:var(--ground)}
+.ch-looks button:hover{border-color:var(--hairline-2)}
+.ch-looks button[aria-pressed="true"]{border-color:var(--ink)}
+.ch-looks svg{flex:none; width:96px; height:64px}
+.ch-looks b{display:block; font-size:15px}
+.ch-looks small{display:block; font-size:12.5px; color:var(--ink-2); line-height:1.35; margin-top:2px}
 
 /* ---------- phones ----------
    The sections (Habits, Tasks, Chores, Workout) move to a bar along the bottom edge, and
@@ -1992,6 +2114,13 @@ dialog.wide.xwide{width:min(940px, calc(100vw - 32px))}
     <button type="button" class="btn btn-ghost" id="ce-cancel">Cancel</button>
     <button type="button" class="btn btn-primary" id="ce-save">Save</button>
   </div>
+</dialog>
+
+<dialog id="dlg-ch-look" class="wide">
+  <h2>Chores layout</h2>
+  <div class="ch-looks" id="cl-list"></div>
+  <p class="note">Only this device changes. Your other devices keep their own layout.</p>
+  <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="cl-close">Close</button></div>
 </dialog>
 
 <dialog id="dlg-chores" class="wide">
@@ -4072,6 +4201,7 @@ function render(){
   document.querySelector('#main-tabs [data-sec="chores"]').hidden = !state.chores.on;
   if (section === "chores" && !state.chores.on) { section = "habits"; applyNav(); return; }
   if (section !== "chores") { chHideToast(); woHideTT(); }
+  chApplyWall();
   if (section === "chores") { renderChores(); return; }
   if (section === "workout") { renderWorkout(); return; }
   if (section === "tasks") { renderTasks(); startDayLoop(); return; }
@@ -5552,7 +5682,7 @@ function onAuth(user){
         replaceState(remote, ":before-sync");
         scheduleSave(!extra);
         syncSettings();
-        flashNote(first ? "Loaded your synced habits." : "Updated from another device.");
+        if (!chWallOn()) flashNote(first ? "Loaded your synced habits." : "Updated from another device.");
       } else if (first && (!remote || mine > theirs)) {
         if (remote && chMerge(state, remote)) { render(); scheduleSave(); }
         fbPush();
@@ -5714,6 +5844,7 @@ function tick(){
   wxMaybeRefresh();
   if (firedDay !== TODAY) { firedDay = TODAY; fired = []; saveFired(); }
   if (!state || !state.reminder.on || !liveHabits().length) return;
+  if (chWallOn()) return;   // habits stay off the shared screen
 
   var now = new Date();
   var hm = pad(now.getHours()) + ":" + pad(now.getMinutes());
@@ -8861,30 +8992,68 @@ swWorkout.addEventListener("click", function(){
    minutes, so later changes to a chore never rewrite history. */
 var CH_COLORS = ["indigo", "ochre", "teal", "clay", "plum", "moss"];   // fixed order: neighbours stay apart for colour-blind readers
 var CH_START = [
-  ["coffee", "Coffee table clean-up", "\u{1F6CB}\uFE0F", "d", 5],
-  ["dw-empty", "Empty dishwasher", "\u{1F37D}\uFE0F", "d", 10],
-  ["dw-load", "Load dishwasher", "\u{1FAE7}", "d", 10],
-  ["counters", "Wipe kitchen counters", "\u{1F9FD}", "d", 5],
-  ["dinner", "Cook dinner", "\u{1F373}", "d", 45],
-  ["toilet", "Clean toilet and sink", "\u{1F6BD}", "w", 15],
-  ["bath", "Clean bath", "\u{1F6C1}", "w", 20],
-  ["v-bed", "Vacuum bedroom", "\u{1F6CF}\uFE0F", "w", 10],
-  ["v-living", "Vacuum living space", "\u{1F9F9}", "w", 15],
-  ["v-wash", "Vacuum washroom", "\u{1F6BF}", "w", 5],
-  ["l-wash", "Laundry: wash", "\u{1F9FA}", "w", 10],
-  ["l-dry", "Laundry: dry", "\u{1F300}", "w", 5],
-  ["l-away", "Laundry: put away", "\u{1F455}", "w", 20],
-  ["linens", "Blankets and linens", "\u{1F9F5}", "w", 20],
-  ["trash", "Trash and recycling", "\u{1F5D1}\uFE0F", "w", 10]
+  ["coffee", "Coffee table clean-up", "\u{1F6CB}\uFE0F", "d", 5, "living"],
+  ["dw-empty", "Empty dishwasher", "\u{1F37D}\uFE0F", "d", 10, "kitchen"],
+  ["dw-load", "Load dishwasher", "\u{1FAE7}", "d", 10, "kitchen"],
+  ["counters", "Wipe kitchen counters", "\u{1F9FD}", "d", 5, "kitchen"],
+  ["dinner", "Cook dinner", "\u{1F373}", "d", 45, "kitchen"],
+  ["toilet", "Clean toilet and sink", "\u{1F6BD}", "w", 15, "wash"],
+  ["bath", "Clean bath", "\u{1F6C1}", "w", 20, "wash"],
+  ["v-bed", "Vacuum bedroom", "\u{1F6CF}\uFE0F", "w", 10, "bed"],
+  ["v-living", "Vacuum living space", "\u{1F9F9}", "w", 15, "living"],
+  ["v-wash", "Vacuum washroom", "\u{1F6BF}", "w", 5, "wash"],
+  ["l-wash", "Laundry: wash", "\u{1F9FA}", "w", 10, "laundry"],
+  ["l-dry", "Laundry: dry", "\u{1F300}", "w", 5, "laundry"],
+  ["l-away", "Laundry: put away", "\u{1F455}", "w", 20, "laundry"],
+  ["linens", "Blankets and linens", "\u{1F9F5}", "w", 20, "bed"],
+  ["trash", "Trash and recycling", "\u{1F5D1}\uFE0F", "w", 10, "kitchen"]
+];
+var CH_ROOMS = [["kitchen", "Kitchen", "ochre"], ["living", "Living room", "moss"], ["wash", "Washroom", "sea"], ["bed", "Bedroom", "plum"], ["laundry", "Laundry", "clay"], ["other", "Other", "teal"]];
+// Line icons for the starting chores, on a 48 grid. A chore that was added, or given another emoji, shows its emoji.
+var CH_ICONS = {
+  "coffee": "M5 23h38M10 23v17M38 23v17M17 23v-9h11v9M28 16h4v4h-4",
+  "dw-empty": "M9 6h30v36H9zM9 15h30M24 36V21M17.5 27.5l6.5-6.5 6.5 6.5",
+  "dw-load": "M9 6h30v36H9zM9 15h30M24 21v15M17.5 29.5l6.5 6.5 6.5-6.5",
+  "counters": "M17 24c0-4 3-4 3-8h9c0 4 3 4 3 8v18H17zM18 7h12l3 4v5H18zM11 8H8M11 12H7M11 16H8",
+  "dinner": "M9 20h30v14a6 6 0 0 1-6 6H15a6 6 0 0 1-6-6zM4 25h5M39 25h5M18 14c0-3 3-3 3-6M27 14c0-3 3-3 3-6",
+  "toilet": "M12 6h10v16H12zM12 22h27c0 7-5 12-11 12h-8c-5 0-8-5-8-12M20 34l-2 8h14l-2-8",
+  "bath": "M5 24h38v4a10 10 0 0 1-10 10H15A10 10 0 0 1 5 28zM14 38l-2 4M34 38l2 4M10 24V11a5 5 0 0 1 10 0",
+  "v-wash": "M10 42V14a7 7 0 0 1 14 0v2M16 24a8 8 0 0 1 16 0zM18 30v2M24 30v2M30 30v2M18 38v2M24 38v2M30 38v2",
+  "v-bed": "M5 40V12M5 33h38v7M43 33v-6a6 6 0 0 0-6-6H21v12M9 26a4 4 0 1 0 8 0a4 4 0 1 0-8 0",
+  "v-living": "M10 21v-5a5 5 0 0 1 5-5h18a5 5 0 0 1 5 5v5M5 26a4.5 4.5 0 0 1 9 0v4h20v-4a4.5 4.5 0 0 1 9 0v10H5zM11 36v5M37 36v5",
+  "l-wash": "M8 6h32v36H8zM8 15h32M14 10.5h1M21 10.5h1M15 28a9 9 0 1 0 18 0a9 9 0 1 0-18 0M16 28c4-4 9 4 16 0",
+  "l-dry": "M8 6h32v36H8zM8 15h32M14 10.5h1M21 10.5h1M15 28a9 9 0 1 0 18 0a9 9 0 1 0-18 0M21 23c2 3-2 6 0 10M27 23c2 3-2 6 0 10",
+  "l-away": "M17 8L6 15l4 8 5-3v20h18V20l5 3 4-8-11-7c-2 5-12 5-14 0z",
+  "linens": "M8 11h28a4.5 4.5 0 0 1 0 9H8zM40 20H12a4.5 4.5 0 0 0 0 9h28zM8 29h28a4.5 4.5 0 0 1 0 9H8z",
+  "trash": "M8 13h32M19 13V7h10v6M12 13l2 28h20l2-28M20 20v14M28 20v14"
+};
+var CH_LOOKS = [
+  ["buttons", "Buttons", "Pick who, then tap the chore"],
+  ["half", "Tap your half", "Each person has a side of every tile"],
+  ["sides", "A side each", "Each person has a side of the screen"],
+  ["rooms", "By room", "Chores grouped by room"]
 ];
 var CH_DAY = /^\d{4}-\d{2}-\d{2}$/;
-var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chEditId = null, chEditWho = null, chJust = null;
+var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chEditId = null, chEditWho = null, chJust = null, chJustW = null;
 var chWho = null;   // who this device logs for
 try { chWho = localStorage.getItem(LS_KEY + ":chore-who"); } catch (e) {}
+// how Chores looks on this device: a phone and a tablet on the wall can differ
+var chLook = "buttons", chWall = false, chIdleT = null, chWake = null;
+try {
+  chLook = localStorage.getItem(LS_KEY + ":chore-look") || chLook;
+  chWall = localStorage.getItem(LS_KEY + ":chore-wall") === "1";
+} catch (e) {}
+if (!CH_LOOKS.some(function(l){ return l[0] === chLook; })) chLook = "buttons";
+var dlgLook = document.getElementById("dlg-ch-look");
 var chEl = document.getElementById("view-chores"), chToastEl = document.getElementById("ch-toast"),
     dlgChore = document.getElementById("dlg-chore"), dlgChores = document.getElementById("dlg-chores");
 
 function chMin(v, dflt){ v = Math.round(+v); return v > 0 ? Math.min(600, v) : dflt; }
+function chRoom(r, id){
+  if (CH_ROOMS.some(function(x){ return x[0] === r; })) return r;
+  var s = CH_START.filter(function(c){ return c[0] === id; })[0];
+  return s ? s[5] : "other";
+}
 function chSort(log){
   return log.sort(function(a, b){
     var x = a.d + (a.t || "") + a.id, y = b.d + (b.t || "") + b.id;
@@ -8906,9 +9075,9 @@ function normalizeChores(raw){
   }
   if (Array.isArray(raw.list)) raw.list.forEach(function(c){
     if (!c || !c.id || typeof c.name !== "string") return;
-    s.list.push({ id: String(c.id), name: c.name.slice(0, 32), emoji: String(c.emoji || "\u{1F9F9}").slice(0, 12), f: c.f === "d" ? "d" : "w", m: chMin(c.m, 10), off: !!c.off });
+    s.list.push({ id: String(c.id), name: c.name.slice(0, 32), emoji: String(c.emoji || "\u{1F9F9}").slice(0, 12), f: c.f === "d" ? "d" : "w", m: chMin(c.m, 10), r: chRoom(c.r, c.id), off: !!c.off });
   });
-  else s.list = CH_START.map(function(c){ return { id: c[0], name: c[1], emoji: c[2], f: c[3], m: c[4], off: false }; });
+  else s.list = CH_START.map(function(c){ return { id: c[0], name: c[1], emoji: c[2], f: c[3], m: c[4], r: c[5], off: false }; });
   (Array.isArray(raw.gone) ? raw.gone : []).forEach(function(id){ id = String(id); if (!seen[id]) { seen[id] = 1; s.gone.push(id); } });
   (Array.isArray(raw.log) ? raw.log : []).forEach(function(x){
     if (!x || !x.id || !x.c || !x.w || !CH_DAY.test(x.d) || seen[x.id]) return;
@@ -8957,7 +9126,8 @@ function chDayName(k){
 
 function renderChores(){
   document.querySelectorAll("#ch-tabs button").forEach(function(b){ b.setAttribute("aria-selected", String(b.dataset.cv === chView)); });
-  chEl.innerHTML = chView === "tally" ? chTallyHTML() : chView === "log" ? chLogHTML() : chTodayHTML();
+  chEl.innerHTML = chView === "tally" ? chTallyHTML() : chView === "log" ? chLogHTML() : chLook === "buttons" ? chTodayHTML() : chBigHTML();
+  chApplyWall();
   chJust = null;
   woHideTT();
 }
@@ -8983,6 +9153,158 @@ function chBtnHTML(c, log, k){
     (order.length ? '<span class="ok"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" role="img" aria-label="Done"><path d="M5 12.5l4.6 4.6L19 7.4"/></svg></span>' : "") +
     '<span class="nm">' + esc(c.name) + '</span><span class="st">' + st + "</span></button>";
 }
+function chToolsHTML(){
+  return '<span class="ch-tools"><button type="button" data-ch="look">Layout</button>' +
+    '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button></span>";
+}
+/* ---- the one-tap layouts: every person has their own button on every chore ---- */
+function chPC(p){ return ' data-pc="' + p.c + '" style="' + chVar(p) + '"'; }
+function chIcon(c){
+  var s = CH_START.filter(function(x){ return x[0] === c.id; })[0];
+  return s && s[2] === c.emoji ? '<svg class="ch-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="' + CH_ICONS[c.id] + '"/></svg>'
+    : '<span class="ch-ic" aria-hidden="true">' + esc(c.emoji) + "</span>";
+}
+function chMarks(people){   // one letter each, more only where two names start alike
+  return people.map(function(p){
+    for (var n = 1; n < 4; n++) {
+      var m = p.name.slice(0, n).toLowerCase();
+      if (!people.some(function(q){ return q !== p && q.name.slice(0, n).toLowerCase() === m; })) break;
+    }
+    return p.name.charAt(0).toUpperCase() + p.name.slice(1, Math.min(n, 3));
+  });
+}
+function chBigHTML(){
+  var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chLivePeople(), d = parseKey(k);
+  var cells = state.chores.list.filter(function(c){ return !c.off; }).map(function(c){
+    var log = state.chores.log.filter(function(e){ return e.c === c.id && (c.f === "d" ? e.d === k : e.d >= mon && e.d <= sun); });
+    var by = {};
+    log.forEach(function(e){ var x = by[e.w] || (by[e.w] = { n: 0 }); x.n++; x.d = e.d; });
+    function day(x){ return x.d === TODAY ? "today" : WD[parseKey(x.d).getDay()]; }
+    return { c: c, by: by, who: Object.keys(by), last: log.length ? chPerson(log[log.length - 1].w) : null, lastDay: log.length ? day(log[log.length - 1]) : "",
+      say: function(p){ var x = by[p.id]; return !x ? "" : x.n > 1 ? "\u00d7" + x.n : day(x); } };
+  });
+  function btn(cell, p, cls, inner){
+    var said = cell.say(p);
+    return '<button type="button" class="' + cls + (said ? " on" : "") + '" data-ch="log" data-id="' + esc(cell.c.id) + '" data-w="' + esc(p.id) + '"' + chPC(p) +
+      ' aria-label="Log ' + esc(cell.c.name) + " for " + esc(p.name) + (said ? ", done " + said : "") + '">' + inner + "</button>";
+  }
+  function of(f){ return cells.filter(function(x){ return x.c.f === f; }); }
+  var groups = [["Every day", of("d")], ["This week", of("w")]].filter(function(g){ return g[1].length; });
+  if (mon !== woMonday(TODAY)) groups.forEach(function(g){ if (g[0] === "This week") g[0] = "That week"; });
+  var body = !cells.length ? '<div class="empty"><h2>No chores yet</h2><p>Add some with Edit chores and names.</p></div>'
+    : chLook === "half" ? halves() : chLook === "sides" ? sides() : rooms();
+
+  function halves(){
+    return groups.map(function(g){
+      return '<h2 class="ch-gh">' + g[0] + '</h2><div class="ch-halves" style="--rows:' + Math.ceil(g[1].length / 5) + '">' + g[1].map(function(x){
+        var one = x.who.length === 1 ? chPerson(x.who[0]) : null, many = x.who.length > 1;
+        return '<div class="ch-half' + (one ? " one" : many ? " many" : "") + (chJust === x.c.id ? " just" : "") + '"' + (one ? chPC(one) : "") + '><div class="ch-slices">' +
+          people.map(function(p){
+            var said = x.say(p);
+            return btn(x, p, "ch-slice", "<span>" + (said ? "\u2713 " + esc(p.name) + (many && said.charAt(0) !== "\u00d7" || x.c.f === "d" && x.by[p.id].n < 2 ? "" : " " + said) : one ? "" : esc(p.name)) + "</span>");
+          }).join("") + '</div><div class="ch-face">' + chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
+          (one && !chFind(people, one.id) ? "<small>" + esc(one.name) + "</small>" : "") + "</div></div>";
+      }).join("") + "</div>";
+    }).join("");
+  }
+  function sides(){
+    var week = state.chores.log.filter(function(e){ return e.d >= mon && e.d <= sun; });
+    return '<div class="ch-sides" style="--wk:' + (people.length > 2 ? 1 : 2) + '">' + people.map(function(p){
+      return '<section class="ch-side"' + chPC(p) + "><header><h2>" + esc(p.name) + "</h2><span>" + chLen(chSum(week.filter(function(e){ return e.w === p.id; }))) + " this week</span></header>" +
+        '<div class="ch-cols">' + groups.map(function(g){
+          return '<div class="ch-col ' + (g[1][0].c.f === "d" ? "d" : "w") + '"><h3>' + g[0] + "</h3><div>" + g[1].map(function(x){
+            var said = x.say(p), other = !said && x.last;
+            return btn(x, p, "ch-key" + (other ? " other" : "") + (said && chJust === x.c.id && chJustW === p.id ? " just" : ""), chIcon(x.c) + "<b>" + esc(x.c.name) + "</b>" +
+              (said ? "<small>\u2713 " + said + "</small>" : other ? "<small>" + esc(x.last.name) + ", " + x.lastDay + "</small>" : ""));
+          }).join("") + "</div></div>";
+        }).join("") + "</div></section>";
+    }).join("") + "</div>";
+  }
+  function rooms(){
+    var marks = chMarks(people), cols = [{ n: 0, h: [] }, { n: 0, h: [] }, { n: 0, h: [] }];
+    CH_ROOMS.map(function(r){ return { r: r, xs: cells.filter(function(x){ return x.c.r === r[0]; }) }; })
+      .filter(function(g){ return g.xs.length; }).sort(function(a, b){ return b.xs.length - a.xs.length; }).forEach(function(g){
+        var col = cols.slice().sort(function(a, b){ return a.n - b.n; })[0];   // biggest room first, into the emptiest column
+        col.n += g.xs.length + 0.8;
+        col.h.push('<section class="ch-room" style="--rc:var(--g-' + g.r[2] + "); --n:" + g.xs.length + '"><h2>' + g.r[1] + "</h2>" + g.xs.map(function(x){
+          return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b><small>" +
+            (x.last ? esc(x.last.name) + ", " + x.lastDay : x.c.f === "d" ? "Every day" : "This week") + '</small></div><div class="ch-dots">' +
+            people.map(function(p, i){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-circ", n > 1 ? "\u00d7" + n : n ? "\u2713" : esc(marks[i])); }).join("") + "</div></div>";
+        }).join("") + "</section>");
+      });
+    return '<div class="ch-rooms' + (people.length > 2 ? " crowd" : "") + '">' + cols.filter(function(c){ return c.h.length; }).map(function(c){ return "<div>" + c.h.join("") + "</div>"; }).join("") + "</div>";
+  }
+
+  var day = state.chores.log.filter(function(e){ return e.d === k; });
+  return '<div class="ch-day big"><button type="button" data-ch="prev" aria-label="Previous day">\u2039</button><h1>' + WDFULL[d.getDay()] + ", " + MSHORT[d.getMonth()] + " " + d.getDate() +
+    '</h1><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
+    (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + chToolsHTML() + "</div>" +
+    '<div class="ch-fit">' + body + "</div>" + (chWall ? "" :
+    '<div class="today-actions"><button type="button" class="add-tile" data-ch="manage">Edit chores and names</button></div>' +
+    (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : ""));
+}
+/* ---- wall mode: only the chores, for a tablet that stays up ---- */
+function chWallOn(){ return chWall && section === "chores" && chView === "today"; }
+function chApplyWall(){
+  var on = chWallOn();
+  document.body.classList.toggle("ch-wall", on);
+  chToastEl.classList.toggle("top", section === "chores" && chView === "today" && (on || chLook !== "buttons"));
+  chKeepAwake(on);
+}
+function chKeepAwake(on){
+  if (!on) { if (chWake && chWake.release) chWake.release().catch(function(){}); chWake = null; return; }
+  if (chWake || !navigator.wakeLock || document.visibilityState !== "visible") return;
+  var ask = chWake = {};   // holds the place while the browser answers
+  navigator.wakeLock.request("screen").then(function(w){
+    if (chWake !== ask) { w.release(); return; }
+    chWake = w;
+    w.addEventListener("release", function(){ if (chWake === w) chWake = null; });
+  }).catch(function(){ if (chWake === ask) chWake = null; });
+}
+document.addEventListener("visibilitychange", function(){ if (state) chKeepAwake(chWallOn()); });
+function chSetWall(on){
+  chWall = on; chView = "today";
+  try { localStorage.setItem(LS_KEY + ":chore-wall", on ? "1" : "0"); } catch (e) {}
+  if (on) chHideToast();
+  renderChores(); window.scrollTo(0, 0);
+}
+// Someone looks at yesterday and walks off: the next tap should still land on today.
+function chIdle(){
+  clearTimeout(chIdleT);
+  if (chDay && chWallOn()) chIdleT = setTimeout(function(){ if (chDay && chWallOn()) { chDay = null; renderChores(); } }, 60000);
+}
+function chOpenLook(){
+  document.getElementById("cl-list").innerHTML = CH_LOOKS.map(function(l){
+    return '<button type="button" data-look="' + l[0] + '" aria-pressed="' + (l[0] === chLook) + '">' + chThumb(l[0]) + "<span><b>" + l[1] + "</b><small>" + l[2] + "</small></span></button>";
+  }).join("");
+  dlgLook.showModal();
+}
+function chThumb(id){
+  var A = "var(--g-indigo)", B = "var(--g-ochre)", h = "", i;
+  function r(x, y, w, ht, rx, fill, o){ return '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + ht + '" rx="' + rx + '" fill="' + fill + '"' + (o ? ' opacity="' + o + '"' : "") + "/>"; }
+  if (id === "buttons") {
+    h = r(6, 6, 26, 9, 3, A) + r(35, 6, 26, 9, 3, B, 0.4);
+    for (i = 0; i < 8; i++) h += r(6 + i % 4 * 24.5, 20 + (i > 3 ? 24 : 0), 21, 20, 3, "var(--hairline-2)");
+  } else if (id === "half") {
+    for (i = 0; i < 8; i++) { var x = 6 + i % 4 * 24.5, y = i > 3 ? 38 : 8; h += i === 1 ? r(x, y, 21, 26, 4, A) : i === 6 ? r(x, y, 21, 26, 4, B) : r(x, y, 10.5, 26, 2, A, 0.35) + r(x + 10.5, y, 10.5, 26, 2, B, 0.45); }
+  } else if (id === "sides") {
+    h = r(4, 4, 49, 64, 4, A) + r(55, 4, 49, 64, 4, B);
+    for (i = 0; i < 12; i++) h += r((i % 4 > 1 ? 60 : 9) + i % 2 * 21, 14 + Math.floor(i / 4) * 17, 18, 14, 2, "var(--surface)", i === 5 || i === 2 ? 1 : 0.35);
+  } else {
+    [[4, 4, 32, 64, "ochre"], [38, 4, 32, 26, "moss"], [38, 33, 32, 35, "sea"], [72, 4, 32, 26, "plum"], [72, 33, 32, 35, "clay"]].forEach(function(q){
+      h += r(q[0], q[1], q[2], q[3], 4, "var(--g-" + q[4] + ")", 0.35);
+      for (var j = 0; j < Math.floor((q[3] - 6) / 11); j++) h += r(q[0] + 15, q[1] + 6 + j * 11, 6, 6, 3, A) + r(q[0] + 23, q[1] + 6 + j * 11, 6, 6, 3, B);
+    });
+  }
+  return '<svg viewBox="0 0 108 72" width="108" height="72" aria-hidden="true">' + h + "</svg>";
+}
+document.getElementById("cl-list").addEventListener("click", function(e){
+  var b = e.target.closest("[data-look]"); if (!b) return;
+  chLook = b.dataset.look;
+  try { localStorage.setItem(LS_KEY + ":chore-look", chLook); } catch (err) {}
+  dlgLook.close(); renderChores(); window.scrollTo(0, 0);
+});
+document.getElementById("cl-close").addEventListener("click", function(){ dlgLook.close(); });
 function chTodayHTML(){
   var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), me = chMe(), live = state.chores.list.filter(function(c){ return !c.off; });
   var day = state.chores.log.filter(function(e){ return e.d === k; }),
@@ -8996,7 +9318,7 @@ function chTodayHTML(){
   }
   return '<div class="today-head"><div class="ch-day"><button type="button" data-ch="prev" aria-label="Previous day">\u2039</button>' +
     '<p class="eyebrow">' + chDayName(k) + '</p><button type="button" data-ch="next" aria-label="Next day"' + (k === TODAY ? " disabled" : "") + ">\u203a</button>" +
-    (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + "</div>" +
+    (k === TODAY ? "" : '<button type="button" class="ch-now" data-ch="now">Back to today</button>') + chToolsHTML() + "</div>" +
     '<h1 class="headline">' + (day.length ? day.length + (day.length === 1 ? " chore" : " chores") + " <em>\u00b7 " + chLen(chSum(day)) + "</em>" : "Nothing logged yet") + "</h1></div>" +
     '<div class="ch-who"><p>Who did it? Then tap the chore.</p><div class="ch-people">' + chLivePeople().map(function(p){
       return '<button type="button" data-ch="who" data-id="' + esc(p.id) + '" aria-pressed="' + (p === me) + '" style="' + chVar(p) + '"><i class="ch-dot"></i>' + esc(p.name) + "</button>";
@@ -9134,15 +9456,16 @@ function chLogHTML(){
 }
 
 function chHideToast(){ clearTimeout(chToastT); chToastEl.hidden = true; chToastId = null; }
-function chLogOne(c){
-  var k = chK(), p = chMe(), e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c: c.id, w: p.id, d: k, t: k === TODAY ? nowHM() : "", m: c.m, u: 0 };
+function chLogOne(c, p){
+  p = p || chMe();
+  var k = chK(), e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c: c.id, w: p.id, d: k, t: k === TODAY ? nowHM() : "", m: c.m, u: 0 };
   state.chores.log.push(e);
   chSort(state.chores.log);
-  chJust = c.id;
+  chJust = c.id; chJustW = p.id;
   sndCheck();
   scheduleSave();
   renderChores();
-  var again = chEl.querySelector('.ch-btn[data-id="' + CSS.escape(c.id) + '"]');
+  var again = chEl.querySelector('[data-ch="log"][data-id="' + CSS.escape(c.id) + '"]' + (chLook === "buttons" ? "" : '[data-w="' + CSS.escape(p.id) + '"]'));
   if (again) again.focus({ preventScroll: true });
   document.getElementById("ch-toast-text").textContent = c.name + " \u00b7 " + p.name + " \u00b7 " + chLen(e.m);
   chToastEl.hidden = false; chToastId = e.id;
@@ -9164,7 +9487,9 @@ document.getElementById("ch-tabs").addEventListener("click", function(e){
 chEl.addEventListener("click", function(e){
   var b = e.target.closest("[data-ch]"); if (!b) return;
   var a = b.dataset.ch, id = b.dataset.id;
-  if (a === "log") { chLogOne(chJob(id)); return; }
+  if (a === "log") { chLogOne(chJob(id), b.dataset.w ? chPerson(b.dataset.w) : null); chIdle(); return; }
+  if (a === "look") { chOpenLook(); return; }
+  if (a === "wall") { chSetWall(!chWall); return; }
   if (a === "edit") { chOpenEntry(id); return; }
   if (a === "manage") { chOpenManage(); return; }
   if (a === "csv") { chCSV(); return; }
@@ -9172,6 +9497,7 @@ chEl.addEventListener("click", function(e){
   if (a === "prev") chDay = shiftKey(chK(), -1);
   if (a === "next") { chDay = shiftKey(chK(), 1); if (chDay >= TODAY) chDay = null; }
   if (a === "now") chDay = null;
+  chIdle();
   if (a === "period") chPeriod = id;
   if (a === "more") chShown += 30;
   renderChores();
@@ -9230,6 +9556,7 @@ function chJobRow(c){
     '<input type="text" class="n" maxlength="32" aria-label="Chore" placeholder="Chore" value="' + esc(c.name) + '">' +
     '<input type="number" class="m" min="1" max="600" inputmode="numeric" aria-label="Minutes" value="' + c.m + '">' +
     '<select class="f" aria-label="How often"><option value="d"' + (c.f === "d" ? " selected" : "") + '>Daily</option><option value="w"' + (c.f === "w" ? " selected" : "") + ">Weekly</option></select>" +
+    '<select class="r" aria-label="Room">' + CH_ROOMS.map(function(r){ return '<option value="' + r[0] + '"' + (r[0] === c.r ? " selected" : "") + ">" + r[1] + "</option>"; }).join("") + "</select>" +
     '<button type="button" aria-label="Remove ' + esc(c.name || "chore") + '">\u00d7</button></div>';
 }
 function chOpenManage(){
@@ -9247,7 +9574,7 @@ function chAddRow(id, html){
   el.lastElementChild.querySelector(".n").focus();
 }
 document.getElementById("cm-addp").addEventListener("click", function(){ chAddRow("cm-people", chPersonRow({ id: "", name: "" })); });
-document.getElementById("cm-addc").addEventListener("click", function(){ chAddRow("cm-jobs", chJobRow({ id: "", name: "", emoji: "\u{1F9F9}", f: "w", m: 10 })); });
+document.getElementById("cm-addc").addEventListener("click", function(){ chAddRow("cm-jobs", chJobRow({ id: "", name: "", emoji: "\u{1F9F9}", f: "w", m: 10, r: "other" })); });
 document.getElementById("cm-cancel").addEventListener("click", function(){ dlgChores.close(); });
 document.getElementById("cm-save").addEventListener("click", function(){
   var ch = state.chores;
@@ -9277,6 +9604,7 @@ document.getElementById("cm-save").addEventListener("click", function(){
     c.emoji = row.querySelector(".e").value.trim() || "\u{1F9F9}";
     c.m = chMin(row.querySelector(".m").value, c.m || 10);
     c.f = row.querySelector(".f").value;
+    c.r = row.querySelector(".r").value;
   });
   ch.at = Date.now();
   scheduleSave(); dlgChores.close(); render();
@@ -9303,6 +9631,7 @@ swChores.addEventListener("click", function(){
 function start(){
   updateGroupBtn();
   setDial(15);
+  if (chWall && state.chores.on) section = "chores";   // a wall tablet comes back to its chores
   applyNav();
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");

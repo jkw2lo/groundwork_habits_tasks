@@ -1486,19 +1486,23 @@ span.ch-ic{font-size:.8em; width:auto}
 .ch-room h3{display:flex; align-items:center; gap:10px; margin-top:6px; font-size:14px; font-family:var(--body); font-weight:700; color:var(--ink-2)}
 .ch-room h3::after{content:""; flex:1; height:1px; margin-right:4px; background:color-mix(in srgb, var(--rc) 45%, transparent)}
 .ch-room h3.late{color:var(--ink)}
-.ch-line{flex:1; min-height:70px; max-height:120px; display:flex; align-items:center; gap:12px}
+.ch-line{flex:1; min-height:70px; display:flex; align-items:center; gap:12px}
 .ch-line .ch-ic{font-size:38px}
 .ch-line .tx{flex:1; min-width:0}
 .ch-line b{display:block; font-size:17px}
 .ch-line small{display:block; font-size:13.5px; color:var(--ink-2); margin-top:2px}
-.ch-dots{display:flex; gap:8px; flex-wrap:wrap; justify-content:flex-end; max-width:60%}
-.ch-circ{width:62px; height:62px; border-radius:50%; font-size:21px; font-weight:700; background:var(--surface); color:color-mix(in srgb, var(--pc) 52%, var(--ink))}
+.ch-picks{display:flex; gap:6px; flex:0 0 52%; align-self:stretch; padding:4px 0}
+.ch-pick{flex:1 1 0; min-width:0; min-height:62px; padding:4px 6px; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:3px;
+  font-size:16px; font-weight:700; line-height:1.15; background:var(--surface); color:color-mix(in srgb, var(--pc) 52%, var(--ink))}
+.ch-pick span{max-width:100%; overflow:hidden; text-overflow:ellipsis; white-space:nowrap}
+.ch-pick i{font-style:normal; font-size:16px; line-height:1; white-space:nowrap}
 .ch-rooms.crowd .ch-line{flex-wrap:wrap; align-content:center; gap:8px 12px; padding:8px 0}
 .ch-rooms.crowd .tx{flex:1 1 60%}
-.ch-rooms.crowd .ch-dots{max-width:none; width:100%; justify-content:flex-start; padding-left:50px}
-.ch-rooms.crowd .ch-circ{width:54px; height:54px; font-size:18px}
-.ch-circ.on{background:var(--pc); color:var(--pt)}
-.ch-circ:active{transform:scale(.94)}
+.ch-rooms.crowd .ch-line{max-height:none}
+.ch-rooms.crowd .ch-picks{flex:1 1 100%; padding:0}
+.ch-rooms.crowd .ch-pick{min-height:56px}
+.ch-pick.on{background:var(--pc); color:var(--pt)}
+.ch-pick:active{transform:scale(.97)}
 .ch-face small{font-size:13.5px; font-weight:600; margin-top:-5px}
 .ch-face:has(small) .ch-ic{font-size:40px}
 .ch-tools button{white-space:nowrap}
@@ -1542,7 +1546,8 @@ span.ch-ic{font-size:.8em; width:auto}
   .ch-halves.tight .ch-face b{font-size:17.5px}
   .ch-halves.tight .ch-face:has(small) .ch-ic{font-size:30px}
   .ch-rooms{flex-direction:row}
-  .ch-line b{font-size:19px}
+  .ch-line b{font-size:18px}
+  .ch-line{max-height:120px}
 }
 body.ch-wall{padding-bottom:0}
 body.ch-wall header.top{display:none}
@@ -9294,15 +9299,6 @@ function chIcon(c){
   return id ? '<svg class="ch-ic" viewBox="0 0 48 48" aria-hidden="true"><path d="' + CH_ICONS[id] + '"/></svg>'
     : '<span class="ch-ic" aria-hidden="true">' + esc(c.emoji) + "</span>";
 }
-function chMarks(people){   // one letter each, more only where two names start alike
-  return people.map(function(p){
-    for (var n = 1; n < 4; n++) {
-      var m = p.name.slice(0, n).toLowerCase();
-      if (!people.some(function(q){ return q !== p && q.name.slice(0, n).toLowerCase() === m; })) break;
-    }
-    return p.name.charAt(0).toUpperCase() + p.name.slice(1, Math.min(n, 3));
-  });
-}
 function chBigHTML(){
   var k = chK(), mon = woMonday(k), sun = shiftKey(mon, 6), people = chLivePeople(), d = parseKey(k), groups = chGroups(k);
   function btn(cell, p, cls, inner){
@@ -9348,11 +9344,12 @@ function chBigHTML(){
     }).join("") + "</div>";
   }
   function rooms(){
-    var marks = chMarks(people), cols = [{ n: 0, h: [] }, { n: 0, h: [] }, { n: 0, h: [] }];
+    var cols = [{ n: 0, h: [] }, { n: 0, h: [] }, { n: 0, h: [] }];
     function line(x){
-      var small = x.last ? esc(x.last.name) + ", " + x.lastDay : x.from;
-      return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b>" + (small ? "<small>" + small + "</small>" : "") + '</div><div class="ch-dots">' +
-        people.map(function(p, i){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-circ", n > 1 ? "\u00d7" + n : n ? "\u2713" : esc(marks[i])); }).join("") + "</div></div>";
+      // the buttons say who and when, unless that person has since been removed
+      var small = !x.last ? x.from : x.who.some(function(w){ return chFind(people, w); }) ? "" : esc(x.last.name) + ", " + x.lastDay;
+      return '<div class="ch-line">' + chIcon(x.c) + '<div class="tx"><b>' + esc(x.c.name) + "</b>" + (small ? "<small>" + small + "</small>" : "") + '</div><div class="ch-picks">' +
+        people.map(function(p){ var n = x.by[p.id] ? x.by[p.id].n : 0; return btn(x, p, "ch-pick", (n ? "<i>\u2713" + (n > 1 || x.c.f !== "d" ? " " + x.say(p) : "") + "</i>" : "") + "<span>" + esc(p.name) + "</span>"); }).join("") + "</div></div>";
     }
     CH_ROOMS.map(function(r){
       var gs = groups.map(function(g){ return { id: g.id, name: g.name, xs: g.xs.filter(function(x){ return x.c.r === r[0]; }) }; }).filter(function(g){ return g.xs.length; });
@@ -9425,7 +9422,7 @@ function chThumb(id){
   } else {
     [[4, 4, 32, 64, "ochre"], [38, 4, 32, 26, "moss"], [38, 33, 32, 35, "sea"], [72, 4, 32, 26, "plum"], [72, 33, 32, 35, "clay"]].forEach(function(q){
       h += r(q[0], q[1], q[2], q[3], 4, "var(--g-" + q[4] + ")", 0.35);
-      for (var j = 0; j < Math.floor((q[3] - 6) / 11); j++) h += r(q[0] + 15, q[1] + 6 + j * 11, 6, 6, 3, A) + r(q[0] + 23, q[1] + 6 + j * 11, 6, 6, 3, B);
+      for (var j = 0; j < Math.floor((q[3] - 6) / 11); j++) h += r(q[0] + 12, q[1] + 5 + j * 11, 8, 8, 2, A) + r(q[0] + 21, q[1] + 5 + j * 11, 8, 8, 2, B);
     });
   }
   return '<svg viewBox="0 0 108 72" width="108" height="72" aria-hidden="true">' + h + "</svg>";

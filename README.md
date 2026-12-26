@@ -81,8 +81,8 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
 - **Layout** picks how the Chores page looks on this device: **Buttons** (the default), **Tap
   your half**, **A side each** or **By room**. In the last three, one tap logs both the chore
   and the person.
-- **Who shows** (in the Layout dialog) sets each person to always, on a schedule (weekdays and
-  optional hours) or hidden on this device. Hidden people's entries still count; a button at
+- **Who shows** (in the Layout dialog) sets each person to always, on a schedule (one or
+  more slots of weekdays and optional hours) or hidden on this device. Hidden people's entries still count; a button at
   the top brings them back, for a minute in wall mode. If nobody is due to show, everyone does.
 - **Plan by day** (off by default, shared by all devices) gives weekly chores weekdays and
   monthly ones a "first Monday" and so on, then shows only that day's chores. Daily chores

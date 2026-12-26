@@ -1518,7 +1518,10 @@ span.ch-ic{font-size:.8em; width:auto}
 .cl-m button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
 .cl-t{flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px}
 .cl-t .cp-days{flex:0 1 310px}
-.cl-t small{flex:1 1 100%; font-size:12.5px; color:var(--ink-2)}
+.cl-t + .cl-t{padding-top:10px; border-top:1px dashed var(--hairline)}
+.cl-x{min-height:40px; padding:0 8px; font-size:13.5px; font-weight:600; color:var(--ink-2); text-decoration:underline; margin-left:auto}
+.cl-f{flex:1 1 100%; display:flex; flex-wrap:wrap; align-items:center; gap:8px 14px}
+.cl-f small{flex:1 1 180px; font-size:12.5px; color:var(--ink-2)}
 .cl-h{display:flex; flex-wrap:wrap; gap:8px 12px; font-size:13.5px}
 .cl-h input{height:40px; padding:0 8px; font-size:16px; border-radius:10px; border:1px solid var(--hairline-2); background:var(--ground); color:var(--ink)}
 .cg-row{display:flex; align-items:center; gap:8px; padding:9px 0; border-top:1px solid var(--hairline)}
@@ -9245,18 +9248,24 @@ function chPerson(id){ return chFind(state.chores.people, id) || { id: id, name:
 function chLivePeople(){ return state.chores.people.filter(function(p){ return !p.off; }); }
 /* ---- who shows on this device ----
    Kept per device: one phone can show only its owner while the wall shows everybody.
-   chShow[id] = { m: "off" | "timed", days, from, to }; nobody listed means always there. */
+   chShow[id] = { m: "off" | "timed", slots: [{ days, from, to }] }; not listed means always there. */
 var chShow = {}, chGuests = false, chSeen = "";   // chGuests: hidden people brought back for a moment
 try { chShow = JSON.parse(localStorage.getItem(LS_KEY + ":chore-show")) || {}; } catch (e) {}
 if (typeof chShow !== "object" || Array.isArray(chShow)) chShow = {};
+function chSlots(r){   // the first version kept a single slot on the person itself
+  var a = r && Array.isArray(r.slots) ? r.slots : r && r.days ? [r] : [];
+  return a.map(function(x){ return { days: Array.isArray(x.days) ? x.days : [], from: x.from || "", to: x.to || "" }; });
+}
+function chInSlot(x, day, hm){
+  var from = x.from, to = x.to === "00:00" ? "" : x.to;   // until midnight is until the day ends
+  if (from && from === to) from = to = "";
+  // past midnight, a late slot still belongs to the day it started
+  if (from && to && from > to) return hm < to ? x.days.indexOf((day + 6) % 7) >= 0 : hm >= from && x.days.indexOf(day) >= 0;
+  return x.days.indexOf(day) >= 0 && (!from || hm >= from) && (!to || hm < to);
+}
 function chDueToShow(r, day, hm){
   if (!r || r.m !== "off" && r.m !== "timed") return true;
-  if (r.m === "off") return false;
-  var from = r.from || "", to = r.to || "", days = Array.isArray(r.days) ? r.days : [];
-  // past midnight, a late slot still belongs to the day it started
-  if (from && to && from > to && hm < to) return days.indexOf((day + 6) % 7) >= 0;
-  if (days.indexOf(day) < 0) return false;
-  return from && to && from > to ? hm >= from : (!from || hm >= from) && (!to || hm < to);
+  return r.m === "timed" && chSlots(r).some(function(x){ return chInSlot(x, day, hm); });
 }
 function chHidden(){
   var live = chLivePeople(), day = new Date().getDay(), hm = nowHM();
@@ -9602,13 +9611,16 @@ var CH_SHOW = [["on", "Always"], ["timed", "On a schedule"], ["off", "Hidden"]];
 function chPaintShow(){
   var live = chLivePeople(), box = document.getElementById("cl-who");
   box.innerHTML = live.length < 2 ? "" : "<h3>Who shows</h3>" + live.map(function(p){
-    var r = chShow[p.id] || {}, m = r.m || "on", days = r.days || [];
+    var r = chShow[p.id] || {}, m = r.m || "on", slots = chSlots(r);
     return '<div class="cl-p" data-id="' + esc(p.id) + '" role="group" aria-label="' + esc(p.name) + '"><b>' + chDot(p) + esc(p.name) + '</b><div class="cl-m">' + CH_SHOW.map(function(o){
       return '<button type="button" data-m="' + o[0] + '" aria-pressed="' + (o[0] === m) + '">' + o[1] + "</button>";
-    }).join("") + "</div>" + (m !== "timed" ? "" : '<div class="cl-t"><div class="cp-days">' + [1, 2, 3, 4, 5, 6, 0].map(function(d){
-      return '<button type="button" data-d="' + d + '" aria-pressed="' + (days.indexOf(d) >= 0) + '" aria-label="' + WDFULL[d] + '">' + WD[d].slice(0, 2) + "</button>";
-    }).join("") + '</div><div class="cl-h"><label>From <input type="time" data-h="from" value="' + esc(r.from || "") + '"></label><label>until <input type="time" data-h="to" value="' + esc(r.to || "") + '"></label></div>' +
-      "<small>" + (days.length ? "Leave the times empty for the whole day." : "No days picked, so " + esc(p.name) + " stays hidden.") + "</small></div>") + "</div>";
+    }).join("") + "</div>" + (m !== "timed" ? "" : slots.map(function(x, i){
+      return '<div class="cl-t" data-s="' + i + '" role="group" aria-label="Time ' + (i + 1) + '"><div class="cp-days">' + [1, 2, 3, 4, 5, 6, 0].map(function(d){
+        return '<button type="button" data-d="' + d + '" aria-pressed="' + (x.days.indexOf(d) >= 0) + '" aria-label="' + WDFULL[d] + '">' + WD[d].slice(0, 2) + "</button>";
+      }).join("") + '</div><div class="cl-h"><label>From <input type="time" data-h="from" value="' + esc(x.from) + '"></label><label>until <input type="time" data-h="to" value="' + esc(x.to) + '"></label></div>' +
+        (slots.length > 1 ? '<button type="button" class="cl-x" data-rm="1" aria-label="Remove time ' + (i + 1) + '">Remove</button>' : "") + "</div>";
+    }).join("") + '<div class="cl-f"><button type="button" class="btn btn-soft" data-add="1">Add another time</button><small>' +
+      (slots.some(function(x){ return x.days.length; }) ? "Leave the times empty for the whole day." : "No days picked, so " + esc(p.name) + " stays hidden.") + "</small></div>") + "</div>";
   }).join("") + '<p class="note">' + (live.every(function(p){ return !chDueToShow(chShow[p.id], new Date().getDay(), nowHM()); })
     ? "Nobody is due to show right now, so everyone does." : "A button at the top brings hidden people back when you need them. Their entries still count.") + "</p>";
 }
@@ -9620,19 +9632,27 @@ function chSetShow(id, r){
 }
 document.getElementById("cl-who").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
-  var id = b.closest("[data-id]").dataset.id, r = chShow[id] || {}, m = b.dataset.m, d = +b.dataset.d;
-  if (m) chSetShow(id, m === "on" ? null : { m: m, days: r.days || [0, 6], from: r.from || "", to: r.to || "" });
-  else {
-    r.days = r.days.indexOf(d) >= 0 ? r.days.filter(function(x){ return x !== d; }) : r.days.concat([d]);
-    chSetShow(id, r);
+  var id = b.closest("[data-id]").dataset.id, slots = chSlots(chShow[id]), box = b.closest("[data-s]"), i = box ? +box.dataset.s : -1, m = b.dataset.m, d = +b.dataset.d, again;
+  if (m) { if (!slots.length) slots = [{ days: [0, 6], from: "", to: "" }]; again = '[data-m="' + m + '"]'; }
+  else if (b.dataset.add) {   // start with whichever days have no time yet
+    slots.push({ days: [1, 2, 3, 4, 5, 6, 0].filter(function(x){ return !slots.some(function(o){ return o.days.indexOf(x) >= 0; }); }), from: "", to: "" });
+    again = '[data-s="' + (slots.length - 1) + '"] [data-h="from"]';
   }
+  else if (b.dataset.rm) { slots.splice(i, 1); again = '[data-add]'; }
+  else {
+    var ds = slots[i].days;
+    slots[i].days = ds.indexOf(d) >= 0 ? ds.filter(function(x){ return x !== d; }) : ds.concat([d]);
+    again = '[data-s="' + i + '"] [data-d="' + d + '"]';
+  }
+  chSetShow(id, m === "on" ? null : { m: m || "timed", slots: slots });
   chPaintShow();
-  var again = document.querySelector('#cl-who [data-id="' + CSS.escape(id) + '"] ' + (m ? '[data-m="' + m + '"]' : '[data-d="' + d + '"]'));
+  again = document.querySelector('#cl-who [data-id="' + CSS.escape(id) + '"] ' + again);
   if (again) again.focus({ preventScroll: true });
 });
 document.getElementById("cl-who").addEventListener("change", function(e){
-  var h = e.target.dataset.h, id = e.target.closest("[data-id]").dataset.id;
-  if (h && chShow[id]) { chShow[id][h] = e.target.value; chSetShow(id, chShow[id]); }
+  var h = e.target.dataset.h; if (!h) return;
+  var id = e.target.closest("[data-id]").dataset.id, slots = chSlots(chShow[id]), x = slots[+e.target.closest("[data-s]").dataset.s];
+  if (x) { x[h] = e.target.value; chSetShow(id, { m: "timed", slots: slots }); }
 });
 document.getElementById("cl-close").addEventListener("click", function(){ dlgLook.close(); });
 function chTodayHTML(){

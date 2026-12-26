@@ -107,6 +107,12 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   room (used by By room; guessed from the name until picked).
   Removing a chore or person keeps their past entries.
 
+- **What the wall shows.** Starting wall mode (from Chores or Settings) asks which of Habits,
+  Tasks, Chores and Recipe book to show. With more than Chores picked, a side bar (a bottom bar
+  under 900px) switches between them. Left alone on Habits or Tasks for five minutes it returns to
+  Chores, unless a focus session is running; a recipe stays up. The pick is per device
+  (`day-rings-v1:wall-secs`).
+
 The layout, wall mode and who shows are per device (`day-rings-v1:chore-look`, `:chore-wall`,
 `:chore-show`), not synced.
 Data is in `state.chores`. Other data syncs as "newest copy wins", but chore entries from
@@ -114,6 +120,14 @@ two devices are combined (`chMerge`), so two phones on one account don't erase e
 This also means that importing an older backup while signed in brings back entries another
 device still has. Both people sign in to the same account, so they also share its habits,
 tasks and workouts.
+
+## Recipes
+
+Settings > Recipe book adds a Recipes tab. It shows the separate `recipe_book` project's own
+GitHub Pages site in a frame (`RECIPES_URL`), so nothing is copied and new recipes appear once
+that repo is pushed. The frame is made on first open and kept, so a recipe holds its place and its
+timers run on while another section is up; the first look on a new day reloads it. It needs the
+internet, and its favorites and notes stay in each browser.
 
 ## Workout mode
 

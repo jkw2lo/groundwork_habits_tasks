@@ -1612,6 +1612,33 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
    The sections (Habits, Tasks, Chores, Workout) move to a bar along the bottom edge, and
    the header keeps only the views inside the section you're in. */
 .nav-ic{display:none}
+#rb-frame{position:fixed; border:0; background:#FBFAF8; z-index:5}
+#wall-rail{position:fixed; z-index:20; left:0; top:0; bottom:0; width:92px; padding:14px 8px; display:flex; flex-direction:column; gap:8px; background:var(--surface); border-right:1px solid var(--hairline)}
+#wall-rail[hidden]{display:none}
+#wall-rail button{min-height:74px; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:5px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+#wall-rail [aria-current]{background:var(--ink); color:var(--ground)}
+#wall-rail .out{margin-top:auto; min-height:60px}
+#wall-rail .nav-ic, .dw-list .nav-ic{display:block; width:28px; height:28px}
+body.railed{padding-left:92px}
+@media (max-width:899px){
+  #wall-rail{top:auto; right:0; width:auto; flex-direction:row; padding:6px 10px calc(6px + env(safe-area-inset-bottom, 0px)); border-right:0; border-top:1px solid var(--hairline)}
+  #wall-rail button{flex:1; min-height:58px}
+  #wall-rail .out{margin:0; flex:0 0 72px}
+  body.ch-wall.railed{padding-left:0; padding-bottom:78px}
+  body.railed .ch-toast:not(.top){bottom:92px}
+}
+@media (min-width:900px) and (max-width:1300px){   /* three columns: room for a long word beside the names */
+  .ch-rooms:not(.solo):not(.crowd) .ch-line{column-gap:8px}
+  .ch-rooms:not(.solo):not(.crowd) .ch-picks{flex-basis:47%}
+  .ch-rooms:not(.solo):not(.crowd) .ch-line b{font-size:15px}
+}
+.dw-list{display:grid; gap:8px; margin:12px 0 4px}
+.dw-list button{display:flex; align-items:center; gap:14px; min-height:60px; padding:0 16px; border-radius:14px; border:2px solid var(--hairline); background:var(--ground); color:var(--ink); text-align:left}
+.dw-list b{flex:1; font-size:15.5px}
+.dw-list i{width:22px; height:22px; border-radius:50%; border:2px solid var(--hairline-2)}
+.dw-list [aria-pressed="true"]{border-color:var(--ink)}
+.dw-list [aria-pressed="true"] i{border:7px solid var(--ink)}
+#dw-go:disabled{opacity:.4}
 /* a phone on its side, or a narrow window: one row of header, so drop the words that don't navigate */
 @media (max-width:980px){ .brand span, .chip span.txt{display:none} }
 @media (max-width:640px){
@@ -1717,6 +1744,7 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
 }
 </style>
 
+<nav id="wall-rail" aria-label="Wall sections" hidden></nav>
 <header class="top">
   <div class="wrap top-in">
     <div class="brand">
@@ -1752,6 +1780,7 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
         <button role="tab" data-sec="habits" aria-selected="true"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.5 2.5 4.8-5.2"/></svg>Habits</button>
         <button role="tab" data-sec="tasks" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 6.5l1.3 1.3L7.8 5M4 13l1.3 1.3 2.5-2.8M4 19.5l1.3 1.3 2.5-2.8M12 6.5h8M12 13h8M12 19.5h8"/></svg>Tasks</button>
         <button role="tab" data-sec="chores" aria-selected="false"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v7.5M7.5 14.5a4.5 4.5 0 0 1 9 0zM7.5 14.5L5.5 21.5h13l-2-7M12 18v3.5"/></svg>Chores</button>
+        <button role="tab" data-sec="recipes" aria-selected="false" hidden><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 6.5C10 4.8 7 4.3 3.5 4.5v13.5c3.5-.2 6.5.3 8.5 2 2-1.7 5-2.2 8.5-2V4.5C17 4.3 14 4.8 12 6.5zM12 6.5V20"/></svg>Recipes</button>
         <button role="tab" data-sec="workout" aria-selected="false" hidden><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg>Workout</button>
       </nav>
     </div>
@@ -1885,6 +1914,7 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
     <div id="y-body"></div>
   </section>
   <section class="view" id="view-chores"></section>
+  <section class="view" id="view-recipes"><p class="note" id="rb-off" hidden>The recipe book needs the internet the first time it opens. <button type="button" class="btn btn-soft" id="rb-again">Try again</button></p></section>
   <section class="view" id="view-workout">
     <button type="button" class="wo-helpbar" id="wo-helpbar" data-wo="help">
       <span class="ic" aria-hidden="true">?</span>
@@ -2198,6 +2228,13 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
   <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="cl-close">Close</button></div>
 </dialog>
 
+<dialog id="dlg-wall">
+  <h2>Wall mode</h2>
+  <p class="note">Pick what this tablet shows. Anyone using it can see and change what you pick.</p>
+  <div class="dw-list" id="dw-list"></div>
+  <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="dw-cancel">Cancel</button><button type="button" class="btn btn-primary" id="dw-go">Start</button></div>
+</dialog>
+
 <dialog id="dlg-ch-logged">
   <h2 id="cg-title">Logged</h2>
   <div id="cg-list"></div>
@@ -2301,6 +2338,14 @@ body.ch-wall .view{padding-top:14px; padding-bottom:18px}
   <div class="toggle-row" style="margin-top:14px">
     <p>Chores<small>A Chores tab for logging who did what around the house. Turning it off keeps the log</small></p>
     <button class="sw" id="s-chores" aria-pressed="true" aria-label="Show the Chores tab"></button>
+  </div>
+  <div class="toggle-row" style="margin-top:14px">
+    <p>Recipe book<small>A Recipes tab that opens your recipe book here. It needs the internet, and keeps favorites and notes on each device</small></p>
+    <button class="sw" id="s-recipes" aria-pressed="false" aria-label="Show the Recipes tab"></button>
+  </div>
+  <div class="toggle-row" style="margin-top:14px">
+    <p>Wall mode<small>For a shared tablet: only the sections you pick, and the screen stays on</small></p>
+    <button type="button" class="btn btn-soft" id="s-wall" style="flex:none">Set up</button>
   </div>
   <div class="toggle-row" style="margin-top:14px">
     <p>Wall mode code<small>4 digits to leave wall mode on a shared tablet. Empty means no code. For casual privacy, not real security</small><small id="s-ch-pin-msg" role="status"></small></p>
@@ -3018,6 +3063,7 @@ function defaults(){
     layouts: normalizeLayouts({}),
     workout: woDefaults(),
     chores: normalizeChores(null),
+    recipes: { on: false },
     savedAt: 0
   };
 }
@@ -3053,6 +3099,7 @@ function normalize(raw){
     layouts: normalizeLayouts(raw),
     workout: normalizeWorkout(raw.workout),
     chores: normalizeChores(raw.chores),
+    recipes: { on: !!(raw.recipes && raw.recipes.on) },
     savedAt: Math.max(0, +raw.savedAt || 0)
   };
   if (Array.isArray(raw.categories)) {
@@ -4307,14 +4354,20 @@ var reorder = false;
 var section = "habits";
 var view = "today";
 function render(){
+  // a wall shows only what was picked for it
+  if (chWall && wallList().length && wallList().indexOf(section) < 0) { section = wallHome(); applyNav(); return; }
+  document.querySelector('#main-tabs [data-sec="recipes"]').hidden = !state.recipes.on;
+  if (section === "recipes" && !state.recipes.on && !wallOn()) { section = "habits"; applyNav(); return; }
   // the Workout tab exists only while workout mode is on (it can change from a sync or import)
   document.querySelector('#main-tabs [data-sec="workout"]').hidden = !state.workout.on;
   if (section === "workout" && !state.workout.on) { section = "habits"; applyNav(); return; }
   document.querySelector('#main-tabs [data-sec="chores"]').hidden = !state.chores.on;
   if (section === "chores" && !state.chores.on) { section = "habits"; applyNav(); return; }
+  if (section !== "recipes") rbSeen = false;
   if (section !== "chores") { chHideToast(); woHideTT(); }
   chApplyWall();
   if (section === "chores") { renderChores(); return; }
+  if (section === "recipes") { openRecipes(); return; }
   if (section === "workout") { renderWorkout(); return; }
   if (section === "tasks") { renderTasks(); startDayLoop(); return; }
   if (view === "today") renderToday();
@@ -4333,10 +4386,40 @@ function applyNav(){
   document.getElementById("wo-tabs").hidden = section !== "workout";
   document.getElementById("ch-tabs").hidden = section !== "chores";
   btnGroup.style.visibility = section === "habits" ? "" : "hidden";
-  var active = section === "tasks" || section === "chores" ? "view-" + section : (section === "workout" ? "view-workout" : "view-" + view);
+  var active = section === "tasks" || section === "chores" || section === "recipes" ? "view-" + section : (section === "workout" ? "view-workout" : "view-" + view);
   document.querySelectorAll(".view").forEach(function(v){ v.classList.toggle("on", v.id === active); });
   render();
 }
+
+/* ---- the recipe book: its own site, shown in a frame that is kept once opened,
+   so a recipe holds its place and its timers run on while another section is up ---- */
+var RECIPES_URL = "https://jkw2lo.github.io/recipe_book/", rbFrame = null, rbDay = "", rbSeen = false;
+function openRecipes(){
+  // first look of a new day gets the latest recipes. Not at midnight: an overnight timer still has to ring
+  if (rbFrame && rbDay !== TODAY && rbFrame.getClientRects().length && !rbSeen && navigator.onLine !== false) { rbFrame.remove(); rbFrame = null; }
+  rbSeen = true;
+  var off = !rbFrame && navigator.onLine === false;
+  document.getElementById("rb-off").hidden = !off;
+  if (!rbFrame && !off) {
+    rbFrame = document.createElement("iframe");
+    rbFrame.id = "rb-frame"; rbFrame.title = "Recipe book"; rbFrame.src = RECIPES_URL;
+    rbFrame.setAttribute("allow", "screen-wake-lock; autoplay; clipboard-write");
+    rbDay = TODAY;
+    document.getElementById("view-recipes").appendChild(rbFrame);
+  }
+  placeRecipes();
+}
+function placeRecipes(){   // fill whatever the header, tab bar or wall rail leave free
+  if (!rbFrame || section !== "recipes") return;
+  var h = document.querySelector("header.top").getBoundingClientRect(), nav = document.getElementById("main-tabs"), rail = document.getElementById("wall-rail");
+  var top = h.height, left = 0, bottom = 0;
+  if (getComputedStyle(nav).position === "fixed") bottom = nav.getBoundingClientRect().height;
+  if (!rail.hidden) { var r = rail.getBoundingClientRect(); if (r.height > r.width) left = r.width; else bottom = r.height; }
+  rbFrame.style.top = top + "px"; rbFrame.style.left = left + "px";
+  rbFrame.style.width = "calc(100% - " + left + "px)"; rbFrame.style.height = "calc(100% - " + (top + bottom) + "px)";
+}
+window.addEventListener("resize", placeRecipes);
+document.getElementById("rb-again").addEventListener("click", openRecipes);
 
 document.getElementById("main-tabs").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
@@ -5562,6 +5645,7 @@ function syncSettings(){
   swSound.setAttribute("aria-pressed", String(!!state.sound));
   swWorkout.setAttribute("aria-pressed", String(!!state.workout.on));
   swChores.setAttribute("aria-pressed", String(!!state.chores.on));
+  document.getElementById("s-recipes").setAttribute("aria-pressed", String(state.recipes.on));
   document.getElementById("s-ch-pin").value = state.chores.pin; document.getElementById("s-ch-pin-msg").textContent = "";
   document.getElementById("s-wo").hidden = !state.workout.on;
   if (state.workout.on) woRenderSettings();
@@ -5795,7 +5879,7 @@ function onAuth(user){
         replaceState(remote, ":before-sync");
         scheduleSave(!extra);
         syncSettings();
-        if (!chWallOn()) flashNote(first ? "Loaded your synced habits." : "Updated from another device.");
+        if (!wallOn()) flashNote(first ? "Loaded your synced habits." : "Updated from another device.");
       } else if (first && (!remote || mine > theirs)) {
         if (remote && chMerge(state, remote)) { render(); scheduleSave(); }
         fbPush();
@@ -5954,11 +6038,12 @@ function showNudge(open){
 function tick(){
   var k = todayKey();
   if (k !== TODAY) { TODAY = k; render(); }
+  wallStray();
   if (state && section === "chores" && chView === "today" && chSeenNow() !== chSeen && !document.querySelector("dialog[open]")) renderChores();   // someone's hours began or ended
   wxMaybeRefresh();
   if (firedDay !== TODAY) { firedDay = TODAY; fired = []; saveFired(); }
   if (!state || !state.reminder.on || !liveHabits().length) return;
-  if (chWallOn()) return;   // habits stay off the shared screen
+  if (wallOn() && wallList().indexOf("habits") < 0) return;   // habits stay off the shared screen
 
   var now = new Date();
   var hm = pad(now.getHours()) + ":" + pad(now.getMinutes());
@@ -9384,7 +9469,7 @@ function chGuestBtn(){
 function chToolsHTML(){
   var n = state.chores.log.filter(function(e){ return e.d === chK(); }).length;
   return '<span class="ch-tools">' + (chWall ? '<button type="button" data-ch="logged">Logged (' + n + ")</button>" : "") + chGuestBtn() + (state.chores.plan.on ? '<button type="button" data-ch="all" aria-pressed="' + chAll + '">All chores</button>' : "") + '<button type="button" data-ch="look">Layout</button>' +
-    '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button></span>";
+    (wallRailed() ? "" : '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button>") + "</span>";
 }
 /* ---- the one-tap layouts: every person has their own button on every chore ---- */
 function chPC(p){ return ' data-pc="' + p.c + '" style="' + chVar(p) + '"'; }
@@ -9485,12 +9570,67 @@ function chBigHTML(){
     (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : ""));
 }
 /* ---- wall mode: only the chores, for a tablet that stays up ---- */
+var WALL_SECS = [["habits", "Habits"], ["tasks", "Tasks"], ["chores", "Chores"], ["recipes", "Recipe book"]];
+var wallSecs = ["chores"], wallTouched = Date.now(), dlgWall = document.getElementById("dlg-wall");
+try { wallSecs = JSON.parse(localStorage.getItem(LS_KEY + ":wall-secs")) || wallSecs; } catch (e) {}
+if (!Array.isArray(wallSecs)) wallSecs = ["chores"];
+function wallList(){
+  return WALL_SECS.map(function(x){ return x[0]; }).filter(function(id){ return wallSecs.indexOf(id) >= 0 && (id !== "chores" || state.chores.on); });
+}
+function wallHome(){ var l = wallList(); return l.indexOf("chores") >= 0 ? "chores" : l[0]; }
+function wallOn(){ return chWall && wallList().indexOf(section) >= 0; }
+function wallRailed(){ return wallOn() && wallList().join() !== "chores"; }   // chores alone has its own Exit button
+function wallIcon(id){ return document.querySelector('#main-tabs [data-sec="' + id + '"] svg').outerHTML; }
+function paintRail(){
+  var rail = document.getElementById("wall-rail"), on = wallRailed();
+  rail.hidden = !on;
+  document.body.classList.toggle("railed", on);
+  if (!on) return;
+  var html = wallList().map(function(id){
+    return '<button type="button" data-wall="' + id + '"' + (id === section ? ' aria-current="page"' : "") + ">" + wallIcon(id) + "<span>" + (id === "recipes" ? "Recipes" : id.charAt(0).toUpperCase() + id.slice(1)) + "</span></button>";
+  }).join("") + '<button type="button" class="out" data-wall="exit"><svg class="nav-ic" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H9"/></svg><span>Exit</span></button>';
+  if (rail.innerHTML !== html) rail.innerHTML = html;
+}
+document.getElementById("wall-rail").addEventListener("click", function(e){
+  var b = e.target.closest("[data-wall]"); if (!b) return;
+  if (b.dataset.wall === "exit") { chLeaveWall(); return; }
+  section = b.dataset.wall; applyNav(); window.scrollTo(0, 0);
+  var again = document.querySelector('#wall-rail [data-wall="' + section + '"]'); if (again) again.focus({ preventScroll: true });
+});
+function chLeaveWall(){ if (state.chores.pin) chOpenPin(); else chSetWall(false); }
+// left on habits or tasks for five minutes, the wall goes back to chores. A recipe stays put.
+["pointerdown", "keydown"].forEach(function(n){ document.addEventListener(n, function(){ wallTouched = Date.now(); }, true); });
+function wallStray(){
+  if (!state || !wallOn() || section === "recipes" || section === wallHome() || run || Date.now() - wallTouched < 300000 || document.querySelector("dialog[open]")) return;
+  section = wallHome(); applyNav(); window.scrollTo(0, 0);
+}
+function openWallSetup(){
+  document.getElementById("dw-list").innerHTML = WALL_SECS.map(function(x){
+    var no = x[0] === "chores" && !state.chores.on;
+    return no ? "" : '<button type="button" data-id="' + x[0] + '" aria-pressed="' + (wallSecs.indexOf(x[0]) >= 0) + '">' + wallIcon(x[0]) + "<b>" + x[1] + '</b><i aria-hidden="true"></i></button>';
+  }).join("");
+  wallSetupOk(); dlgWall.showModal();
+}
+function wallPicked(){ return [].map.call(document.querySelectorAll('#dw-list [aria-pressed="true"]'), function(b){ return b.dataset.id; }); }
+function wallSetupOk(){ document.getElementById("dw-go").disabled = !wallPicked().length; }
+document.getElementById("dw-list").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); wallSetupOk();
+});
+document.getElementById("dw-cancel").addEventListener("click", function(){ dlgWall.close(); });
+document.getElementById("dw-go").addEventListener("click", function(){
+  wallSecs = wallPicked();
+  try { localStorage.setItem(LS_KEY + ":wall-secs", JSON.stringify(wallSecs)); } catch (e) {}
+  document.querySelectorAll("dialog[open]").forEach(function(d){ d.close(); });
+  chSetWall(true);
+});
 function chWallOn(){ return chWall && section === "chores" && chView === "today"; }
 function chApplyWall(){
   var on = chWallOn();
-  document.body.classList.toggle("ch-wall", on);
+  document.body.classList.toggle("ch-wall", wallOn());
+  paintRail();
   chToastEl.classList.toggle("top", section === "chores" && chView === "today" && (on || chLook !== "buttons"));
-  chKeepAwake(on);
+  chKeepAwake(wallOn());
 }
 function chKeepAwake(on){
   if (!on) { if (chWake && chWake.release) chWake.release().catch(function(){}); chWake = null; return; }
@@ -9502,12 +9642,13 @@ function chKeepAwake(on){
     w.addEventListener("release", function(){ if (chWake === w) chWake = null; });
   }).catch(function(){ if (chWake === ask) chWake = null; });
 }
-document.addEventListener("visibilitychange", function(){ if (state) chKeepAwake(chWallOn()); });
+document.addEventListener("visibilitychange", function(){ if (state) chKeepAwake(wallOn()); });
 function chSetWall(on){
-  chWall = on; chView = "today";
+  chWall = on; chView = "today"; view = "today"; wallTouched = Date.now();
+  if (on) section = wallHome();
   try { localStorage.setItem(LS_KEY + ":chore-wall", on ? "1" : "0"); } catch (e) {}
   if (on) chHideToast();
-  renderChores(); window.scrollTo(0, 0);
+  applyNav(); window.scrollTo(0, 0);
 }
 // Someone looks at yesterday and walks off: the next tap should still land on today.
 function chIdle(){
@@ -9519,7 +9660,7 @@ function chIdle(){
 var chLeftT = null;
 function chLeftOpen(dlg){
   clearTimeout(chLeftT);
-  if (chWallOn()) chLeftT = setTimeout(function(){ if (dlg.open && chWallOn()) dlg.close(); }, 60000);
+  if (wallOn()) chLeftT = setTimeout(function(){ if (dlg.open && wallOn()) dlg.close(); }, 60000);
 }
 /* what was logged that day, to put a mis-tap right without leaving wall mode */
 var dlgLogged = document.getElementById("dlg-ch-logged");
@@ -9838,7 +9979,7 @@ chEl.addEventListener("click", function(e){
   if (a === "all") chAll = !chAll;
   if (a === "guests") chGuests = !chGuests;
   if (a === "logged") { chOpenLogged(); return; }
-  if (a === "wall") { if (chWall && state.chores.pin) chOpenPin(); else chSetWall(!chWall); return; }
+  if (a === "wall") { if (chWall) chLeaveWall(); else openWallSetup(); return; }
   if (a === "edit") { chOpenEntry(id); return; }
   if (a === "manage") { chOpenManage(); return; }
   if (a === "csv") { chCSV(); return; }
@@ -10025,6 +10166,12 @@ function chCSV(){
   });
   saveFile("groundwork-chores-" + TODAY + ".csv", rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n") + "\n", "text/csv", flashNote);
 }
+document.getElementById("s-wall").addEventListener("click", openWallSetup);
+document.getElementById("s-recipes").addEventListener("click", function(){
+  state.recipes.on = !state.recipes.on;
+  this.setAttribute("aria-pressed", String(state.recipes.on));
+  scheduleSave(); render();
+});
 var swChores = document.getElementById("s-chores");
 swChores.addEventListener("click", function(){
   state.chores.on = !state.chores.on; state.chores.at = Date.now();
@@ -10036,7 +10183,7 @@ swChores.addEventListener("click", function(){
 function start(){
   updateGroupBtn();
   setDial(15);
-  if (chWall && state.chores.on) section = "chores";   // a wall tablet comes back to its chores
+  if (chWall && wallList().length) section = wallHome();   // a wall tablet comes back to its chores
   applyNav();
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");

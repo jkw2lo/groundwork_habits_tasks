@@ -89,6 +89,11 @@ header.top{
   .top-in{flex-wrap:wrap; height:auto; padding-top:10px; padding-bottom:10px; row-gap:10px}
   .navs{order:5; width:100%; flex-wrap:wrap; row-gap:8px}
 }
+/* an upright tablet with the Recipes or Workout tab on has more tabs than one row holds */
+@media (min-width:761px) and (max-width:919px){
+  .top-in:has(#main-tabs :is([data-sec="recipes"], [data-sec="workout"]):not([hidden])){flex-wrap:wrap; height:auto; padding-top:10px; padding-bottom:10px; row-gap:10px}
+  .top-in:has(#main-tabs :is([data-sec="recipes"], [data-sec="workout"]):not([hidden])) .navs{order:5; width:100%}
+}
 
 .tabs{display:flex; gap:2px; background:var(--surface-2); padding:3px; border-radius:999px}
 .tabs button{
@@ -475,7 +480,49 @@ button.cell{cursor:pointer; border:none; font-family:var(--body)}
 .task .row-btn:hover{background:var(--surface-2); color:var(--ink)}
 .task .row-btn svg{display:block}
 
+.ttext small{display:inline-flex; width:100%; align-items:center; gap:6px; font-size:12.5px; color:var(--ink-2); margin-top:1px}
+.tic{flex:none; display:grid; place-items:center; width:1.15em; font-size:22px; line-height:1; color:var(--ink-2)}
+.tic .ch-ic{font-size:24px}
+.tic span.ch-ic{font-size:20px}
 .start-row{display:flex; gap:10px; flex-wrap:wrap; align-items:center}
+
+/* adding tasks: the picks scroll, what's been added stays in view below them */
+#dlg-add{padding:0; overflow:hidden}
+#dlg-add[open]{display:flex; flex-direction:column}
+.t-head{display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 20px; padding:16px 24px 14px; border-bottom:1px solid var(--hairline)}
+.t-head h2{margin:0}
+.t-head .tabs button{min-height:44px; padding:0 18px; font-size:15px}
+.t-head .tabs button{white-space:nowrap}
+@media (max-width:640px){ .t-head .tabs{width:100%} .t-head .tabs button{flex:1; padding:0 6px} }
+.t-scroll{flex:1; min-height:0; overflow-y:auto; padding:18px 24px 22px}
+.t-scroll .note{margin:0 0 12px; font-size:13.5px; color:var(--ink-2)}
+#dlg-add.wide{height:min(760px, calc(100vh - 32px)); height:min(760px, calc(100dvh - 32px))}
+.t-who{margin-bottom:12px}
+.t-who button{display:flex; align-items:center; gap:8px; min-height:44px; padding:0 18px; font-size:15px}
+.t-picks{display:grid; grid-template-columns:repeat(auto-fill, minmax(196px, 1fr)); gap:8px}
+.t-picks button{display:flex; align-items:center; gap:12px; min-height:60px; padding:8px 14px; border-radius:14px; border:2px solid var(--hairline); background:var(--ground); text-align:left}
+.t-picks button:hover{border-color:var(--hairline-2)}
+.t-picks b{display:block; font-size:15px; font-weight:600; line-height:1.25; overflow-wrap:anywhere}
+.t-picks small{display:block; font-size:12.5px; color:var(--ink-2); margin-top:2px}
+.t-picks button[aria-pressed="true"]{background:var(--ink); border-color:var(--ink); color:var(--ground)}
+.t-picks button[aria-pressed="true"] :is(small, .tic){color:inherit}
+.t-own{display:flex; gap:8px}
+.t-own input{flex:1; min-width:0; min-height:48px}
+#dlg-add .dial-chips{flex-flow:row wrap}
+#dlg-add .dial-chips button{min-height:44px; padding:0 18px; font-size:15px}
+.t-foot{border-top:1px solid var(--hairline); padding:12px 24px 18px; display:grid; grid-template-columns:minmax(0,1fr) auto; gap:8px 16px; align-items:center}
+.t-foot .added-note{margin:0; height:auto; font-size:14px; order:1}
+.t-foot #t-close{order:2}
+.t-list{grid-column:1 / -1; max-height:min(168px, 24vh); overflow-y:auto}
+.t-list:empty{display:none}
+.t-list > div{display:flex; align-items:center; gap:8px; min-height:50px; border-bottom:1px solid var(--hairline)}
+.t-list > div:last-child{border-bottom:0}
+.t-list b{flex:1; min-width:0; font-size:15px; font-weight:600; overflow-wrap:anywhere}
+.t-list small{font-weight:400; color:var(--ink-2); margin-left:8px; font-size:13px}
+.t-list span:not([class]){min-width:58px; text-align:center; font-weight:600; font-size:15px; font-variant-numeric:tabular-nums}
+.t-list button{width:44px; height:44px; flex:none; border-radius:12px; background:var(--surface-2); font-size:20px; line-height:1}
+.t-list button:disabled{opacity:.35}
+.t-list .x{background:none; color:var(--ink-3)}
 .btn-big{padding:13px 24px; font-size:15.5px; border-radius:12px}
 
 .log-day{margin-bottom:22px}
@@ -514,7 +561,7 @@ button.cell{cursor:pointer; border:none; font-family:var(--body)}
 .focus-actions{display:flex; gap:9px; flex-wrap:wrap; justify-content:center}
 .focus-actions .btn{border:1.5px solid var(--hairline)}
 .focus-actions .btn-primary{border-color:var(--ink)}
-.focus-note{font-size:12.5px; color:var(--ink-3); margin-top:16px; height:16px}
+.focus-note{font-size:14px; color:var(--ink-2); margin-top:16px; min-height:20px; text-align:center}
 
 .dial-wrap{display:flex; gap:18px; align-items:center}
 .dial{width:132px; height:132px; flex:none; cursor:pointer; touch-action:none; border-radius:50%}
@@ -1022,14 +1069,47 @@ dialog h2{font-size:20px; font-stretch:112%; margin-bottom:18px}
 .wo-feel-b button[data-feel="3"]{background:color-mix(in srgb, var(--g-clay) 20%, var(--surface))}
 .wo-feel-b button:hover{filter:brightness(.96)}
 .wo-feel .x{width:30px; height:30px; border-radius:50%; color:var(--ink-3); flex:none; font-size:18px; line-height:1}
-/* workout settings inside the main Settings */
-.s-wo{margin-top:6px}
-.s-wo summary{cursor:pointer; list-style:none; display:flex; align-items:center; justify-content:space-between; padding:11px 14px;
-  border-radius:12px; background:var(--surface-2); font-weight:600; font-size:14.5px}
-.s-wo summary::-webkit-details-marker{display:none}
-.s-wo summary::after{content:"\203A"; font-size:20px; color:var(--ink-3); transition:transform .15s}
-.s-wo[open] summary::after{transform:rotate(90deg)}
-.s-wo .ws-body{padding:16px 2px 4px}
+/* ---------- settings: the sections on the left, the open one on the right ---------- */
+#dlg-settings{padding:0; overflow:hidden; width:min(860px, calc(100vw - 32px)); height:min(700px, calc(100vh - 32px)); height:min(700px, calc(100dvh - 32px))}
+#dlg-settings[open]{display:flex; flex-direction:column}
+.set-top{display:flex; align-items:center; gap:10px; padding:14px 18px 14px 24px; border-bottom:1px solid var(--hairline)}
+.set-top h2{flex:1; margin:0}
+#s-back{display:none; width:44px; height:44px; margin-left:-12px}
+.set-main{flex:1; min-height:0; display:flex}
+.set-nav{flex:0 0 250px; padding:12px; overflow-y:auto; border-right:1px solid var(--hairline); background:var(--ground)}
+.set-nav button{display:flex; align-items:center; gap:13px; width:100%; min-height:56px; padding:8px 12px; border-radius:12px; text-align:left; color:var(--ink-2)}
+.set-nav button[hidden]{display:none}
+.set-nav button:hover{background:var(--surface-2)}
+.set-nav svg{flex:none}
+.set-nav b, .set-go b{display:block; font-size:15px; font-weight:600; color:var(--ink)}
+.set-nav small, .set-go small{display:block; font-size:12.5px; color:var(--ink-2); margin-top:1px}
+.set-nav [aria-current]{background:var(--surface); box-shadow:var(--shadow); color:var(--ink)}
+.set-panes{flex:1; min-width:0; overflow-y:auto; padding:22px 26px 30px}
+.set-panes > section{display:none}
+.set-panes > section.on{display:block}
+.set-panes h3{font-size:19px; font-stretch:110%; margin-bottom:14px}
+.set-panes h3 + .note{margin:-6px 0 16px; font-size:13.5px; color:var(--ink-2)}
+.set-panes h4{margin:24px 0 10px; font-size:13.5px; font-weight:600; color:var(--ink-2)}
+.set-panes h3 + h4{margin-top:0}
+.set-panes .toggle-row{min-height:60px}
+.set-panes .toggle-row small{color:var(--ink-2)}
+.set-panes h3 + .toggle-row{border-top:0}
+.set-panes .toggle-row + h4{margin-top:18px}
+.set-panes .btn-big{margin-top:14px}
+#s-wall-msg:empty{display:none}
+.set-go{display:flex; align-items:center; gap:14px; width:100%; min-height:64px; padding:10px 2px; text-align:left; border-top:1px solid var(--hairline)}
+h3 + .set-go{border-top:0}
+.set-go span{flex:1}
+.set-go::after{content:"\203A"; font-size:22px; color:var(--ink-3)}
+.set-go:hover b{text-decoration:underline; text-underline-offset:3px}
+@media (max-width:699px){
+  .set-nav{flex:1; border:0}
+  .set-nav button{min-height:62px}
+  .set-panes{display:none; padding:18px 20px 30px}
+  #dlg-settings.in .set-nav{display:none}
+  #dlg-settings.in .set-panes{display:block}
+  #dlg-settings.in #s-back{display:grid}
+}
 .wo-choice3{grid-template-columns:repeat(3, 1fr)}
 /* How it works: the illustrated guide, full size */
 #dlg-wo-help{width:min(1140px, calc(100vw - 24px)); height:calc(100vh - 24px); height:calc(100dvh - 24px); max-height:none;
@@ -1597,7 +1677,81 @@ body.ch-wall header.top{display:none}
 body.ch-wall .wrap{max-width:none; padding:0 20px}
 body.ch-wall .view{padding-top:14px; padding-bottom:18px}
 @media (min-width:900px){ body.ch-wall .ch-fit{min-height:calc(100vh - 92px); min-height:calc(100dvh - 92px)} }
-@media (max-width:640px){ .ch-wallbtn{display:none} body.ch-wall .ch-wallbtn{display:block} }
+@media (max-width:640px){ #btn-wall{display:none} }
+/* read from across the room: habits fill the screen, tasks and the timer are written large */
+body.ch-wall #view-today .today-head{display:flex; flex-wrap:wrap; align-items:center; gap:6px 22px; margin-bottom:12px}
+body.ch-wall #view-today :is(.eyebrow, .wx){margin:0; font-size:15px}
+body.ch-wall #view-today .headline{font-size:30px}
+body.ch-wall #view-today .meter{flex:1 1 120px; max-width:none; height:10px; margin:0}
+body.ch-wall #today-foot :is(.today-actions, .shelf){display:none}
+body.ch-wall #tiles{flex-direction:row; flex-wrap:wrap; justify-content:center; gap:12px 28px}
+body.ch-wall #tiles .sec-head{margin-bottom:4px}
+body.ch-wall #tiles .sec-head h2{font-size:17px}
+body.ch-wall #tiles .tiles:not(.board){display:flex; flex-wrap:wrap; justify-content:center; gap:10px}
+body.ch-wall #tiles .tiles:not(.board) .tile{width:var(--ws)}
+body.ch-wall #tiles .board{grid-template-columns:repeat(var(--cols), var(--ws)); gap:10px}
+body.ch-wall #tiles .hit{padding:4%; gap:1cqw}
+body.ch-wall #tiles .hit .emo{font-size:20cqw}
+body.ch-wall #tiles .hit .nm{font-size:clamp(13px, 9.2cqw, 40px); white-space:normal; line-height:1.12; display:-webkit-box; -webkit-line-clamp:2; -webkit-box-orient:vertical}
+body.ch-wall #tiles .hit .sub{font-size:clamp(12px, 6.4cqw, 26px); display:block}
+body.ch-wall .tile-menu{width:44px; height:44px}
+@container (max-width:125px){ body.ch-wall #tiles .hit .nm{font-size:12px} body.ch-wall #tiles .hit .sub{display:none} }
+
+body.ch-wall .task-head{margin-bottom:18px}
+body.ch-wall .scene-box{width:200px; height:132px}
+body.ch-wall #view-tasks .headline{font-size:clamp(38px, 6vw, 60px)}
+body.ch-wall #view-tasks .eyebrow{font-size:16px}
+body.ch-wall #view-tasks .dim{font-size:19px; color:var(--ink-2)}
+body.ch-wall .task-bar .tabs button{min-height:52px; padding:0 24px; font-size:19px}
+body.ch-wall .task-bar .btn{min-height:58px; padding:0 30px; font-size:20px}
+body.ch-wall .tasklist{gap:12px}
+body.ch-wall .task{gap:20px; min-height:92px; padding:12px 18px; border-radius:18px}
+body.ch-wall .tick{width:56px; height:56px; border-width:3px; position:relative}
+body.ch-wall .tick::after{content:""; position:absolute; inset:-14px}
+body.ch-wall .tick svg{width:30px; height:30px}
+body.ch-wall .task .tic{font-size:44px}
+body.ch-wall .task .tic .ch-ic{font-size:50px}
+body.ch-wall .task .tic span.ch-ic{font-size:40px}
+body.ch-wall .ttext{font-size:clamp(23px, 2.9vw, 32px); font-weight:600; white-space:normal; line-height:1.2; overflow-wrap:anywhere}
+body.ch-wall .ttext small{font-size:18px; font-weight:500; margin-top:4px}
+body.ch-wall .ttext .ch-dot{width:13px; height:13px}
+body.ch-wall .tmins{font-size:21px; padding:8px 16px; color:var(--ink-2)}
+body.ch-wall .tage{font-size:18px; color:var(--ink-2)}
+body.ch-wall .task .row-btn{width:60px; height:60px; border-radius:16px}
+body.ch-wall .task .row-btn[data-act="go"]{background:var(--surface-2); color:var(--ink)}
+body.ch-wall .task .row-btn svg{width:30px; height:30px}
+body.ch-wall .task .row-btn[data-act="del"] svg{width:22px; height:22px}
+body.ch-wall .start-row .btn-big{min-height:72px; padding:0 40px; font-size:24px; border-radius:18px}
+body.ch-wall .start-row .dim{font-size:18px; margin:0}
+body.ch-wall .log-row{font-size:19px; min-height:56px}
+body.ch-wall .log-row :is(.at, .len){font-size:16px; width:auto}
+body.ch-wall .log-day h3, body.ch-wall .log-day h3 span{font-size:17px}
+body.ch-wall .empty h2{font-size:30px}
+body.ch-wall .empty p{font-size:19px}
+body.ch-wall .empty .btn{min-height:58px; padding:0 30px; font-size:20px}
+
+body.ch-wall .focus{padding-top:76px}
+body.ch-wall .focus h2{font-size:clamp(34px, 5.4vw, 60px); max-width:90vw}
+body.ch-wall #focus-canvas{width:min(760px, 100%); height:min(38vh, 420px)}
+body.ch-wall .focus-time{font-size:clamp(84px, 17vh, 170px); line-height:1; margin:6px 0 26px}
+body.ch-wall .focus-actions{gap:12px}
+body.ch-wall .focus-actions .btn{min-height:68px; padding:0 28px; font-size:21px; border-radius:16px}
+body.ch-wall .focus-note{font-size:20px; min-height:28px}
+body.ch-wall .focus-count{font-size:17px}
+body.ch-wall .focus-top .icon-btn{width:60px; height:60px}
+body.ch-wall .focus-top .icon-btn svg{width:32px; height:32px}
+
+body.ch-wall .t-picks{grid-template-columns:repeat(auto-fill, minmax(236px, 1fr)); gap:10px}
+body.ch-wall .t-picks button{min-height:78px}
+body.ch-wall .t-picks b{font-size:18px}
+body.ch-wall .t-head .tabs button{min-height:52px; padding:0 24px; font-size:18px}
+body.ch-wall :is(.t-picks, .t-list) small{font-size:15px}
+body.ch-wall .t-picks .tic{font-size:32px}
+body.ch-wall .t-picks .ch-ic{font-size:36px}
+body.ch-wall .t-list b, body.ch-wall .t-list span:not([class]){font-size:18px}
+body.ch-wall #dlg-next .btn-big{min-height:64px; font-size:19px}
+body.ch-wall .ch-toast p{font-size:18px}
+body.ch-wall .ch-toast button{min-height:52px; padding:6px 24px; font-size:17px}
 @media (prefers-reduced-motion:reduce){ .ch-half.just, .ch-key.just{animation:none} }
 /* at night the two sides go deep instead of bright */
 @media (prefers-color-scheme: dark){
@@ -1642,12 +1796,14 @@ body.railed{padding-left:92px}
 .dw-list{display:grid; gap:8px; margin:12px 0 4px}
 .dw-list button{display:flex; align-items:center; gap:14px; min-height:60px; padding:0 16px; border-radius:14px; border:2px solid var(--hairline); background:var(--ground); color:var(--ink); text-align:left}
 .dw-list b{flex:1; font-size:15.5px}
-.dw-list i{width:22px; height:22px; border-radius:50%; border:2px solid var(--hairline-2)}
+.dw-list i{width:26px; height:26px; border-radius:8px; border:2px solid var(--hairline-2); display:grid; place-items:center}
 .dw-list [aria-pressed="true"]{border-color:var(--ink)}
-.dw-list [aria-pressed="true"] i{border:7px solid var(--ink)}
+.dw-list [aria-pressed="true"] i{border-color:var(--ink); background:var(--ink)}
+.dw-list [aria-pressed="true"] i::after{content:""; width:6px; height:11px; margin-top:-3px; border:solid var(--ground); border-width:0 2.5px 2.5px 0; transform:rotate(45deg)}
+.set-panes .dw-list + .note + .toggle-row{margin-top:20px}
 #dw-go:disabled{opacity:.4}
-/* a phone on its side, or a narrow window: one row of header, so drop the words that don't navigate */
-@media (max-width:980px){ .brand span, .chip span.txt{display:none} }
+/* a tablet, a phone on its side, or a narrow window: one row of header, so drop the words that don't navigate */
+@media (max-width:1180px){ .brand span, .chip span.txt{display:none} }
 @media (max-width:640px){
   body{--nav-h:calc(57px + env(safe-area-inset-bottom, 0px)); padding-bottom:calc(var(--nav-h) + 44px)}
   body.wo-focusing{--nav-h:0px}
@@ -1803,6 +1959,9 @@ body.railed{padding-left:92px}
           <rect x="3" y="14" width="7" height="7" rx="1.6"></rect>
           <rect x="14" y="14" width="7" height="7" rx="1.6"></rect>
         </svg>
+      </button>
+      <button class="icon-btn" id="btn-wall" aria-label="Wall mode" title="Wall mode: show this full screen">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg>
       </button>
       <button class="icon-btn" id="btn-settings" aria-label="Settings" title="Settings">
         <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
@@ -2031,21 +2190,30 @@ body.railed{padding-left:92px}
   <div class="focus-time" id="focus-time">00:00</div>
   <div class="focus-actions">
     <button class="btn btn-ghost" id="focus-skip">Do later</button>
-    <button class="btn btn-ghost" id="focus-extend">+5 min</button>
+    <button class="btn btn-ghost" data-more="5">+5 min</button>
+    <button class="btn btn-ghost" data-more="15">+15 min</button>
     <button class="btn btn-ghost" id="focus-pause">Pause</button>
     <button class="btn btn-primary" id="focus-done">Done</button>
   </div>
   <p class="focus-note" id="focus-note"></p>
 </div>
 
-<dialog id="dlg-add">
-  <h2>Add tasks</h2>
-  <div class="field">
-    <label for="t-text">Task</label>
-    <input type="text" id="t-text" maxlength="80" placeholder="Email the landlord" autocomplete="off">
+<dialog id="dlg-add" class="wide xwide">
+  <div class="t-head">
+    <h2>Add tasks</h2>
+    <div class="tabs" id="t-tabs" role="tablist" aria-label="What to add">
+      <button type="button" role="tab" data-tab="chores">Chores</button>
+      <button type="button" role="tab" data-tab="ideas">Not chores</button>
+      <button type="button" role="tab" data-tab="own">Type one</button>
+    </div>
   </div>
-  <div class="field">
-    <label>How long</label>
+  <div class="t-scroll">
+    <div id="t-ideas"></div>
+    <div id="t-type">
+    <div class="field t-own">
+      <input type="text" id="t-text" maxlength="80" placeholder="Type a task" aria-label="Task" autocomplete="off">
+      <button type="button" class="btn btn-soft" id="t-add">Add</button>
+    </div>
     <div class="dial-wrap">
       <svg class="dial" id="dial" viewBox="0 0 120 120" tabindex="0" role="slider"
            aria-valuemin="5" aria-valuemax="60" aria-valuenow="15" aria-label="Minutes">
@@ -2057,12 +2225,12 @@ body.railed{padding-left:92px}
       </svg>
       <div class="dial-chips" id="dial-chips"></div>
     </div>
+    </div>
   </div>
-  <p class="added-note" id="t-added"></p>
-  <div class="dlg-actions">
-    <button type="button" class="btn btn-ghost" id="t-close">Done adding</button>
-    <div style="flex:1"></div>
-    <button type="button" class="btn btn-primary" id="t-add">Add task</button>
+  <div class="t-foot">
+    <p class="added-note" id="t-added" role="status"></p>
+    <div class="t-list" id="t-list"></div>
+    <button type="button" class="btn btn-primary btn-big" id="t-close">Done adding</button>
   </div>
 </dialog>
 
@@ -2237,7 +2405,7 @@ body.railed{padding-left:92px}
 
 <dialog id="dlg-wall">
   <h2>Wall mode</h2>
-  <p class="note">Pick what this tablet shows. Anyone using it can see and change what you pick.</p>
+  <p class="note">Pick what this tablet shows. Anyone using it can see and change what you pick. You're only asked once: change it later in Settings, under Wall mode.</p>
   <div class="dw-list" id="dw-list"></div>
   <div class="dlg-actions"><div style="flex:1"></div><button type="button" class="btn btn-ghost" id="dw-cancel">Cancel</button><button type="button" class="btn btn-primary" id="dw-go">Start</button></div>
 </dialog>
@@ -2291,45 +2459,69 @@ body.railed{padding-left:92px}
   </div>
 </dialog>
 
-<dialog id="dlg-settings">
-  <h2>Settings</h2>
-  <div class="field">
-    <label>Nudge me at</label>
-    <div class="times" id="s-times"></div>
-    <p class="times-empty" id="s-times-empty" hidden>No times set yet.</p>
-    <div class="time-add">
-      <input type="time" id="s-newtime" value="20:30" aria-label="New nudge time">
-      <button type="button" class="btn btn-ghost" id="s-addtime">Add time</button>
-    </div>
+<dialog id="dlg-settings" aria-labelledby="s-title">
+  <div class="set-top">
+    <button type="button" class="icon-btn" id="s-back" aria-label="All settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <h2 id="s-title">Settings</h2>
+    <button type="button" class="btn btn-primary" id="s-close">Done</button>
   </div>
-  <div class="toggle-row">
-    <p>Nudges on<small>Only fires if something is still open</small></p>
-    <button class="sw" id="s-remind" aria-pressed="true" aria-label="Enable daily nudges"></button>
-  </div>
-  <div class="field">
-    <label>Categories</label>
-    <div class="cat-rows" id="s-cats"></div>
-    <p class="times-empty" id="s-cats-empty" hidden>No categories yet. Habits stay in one list.</p>
-    <div class="time-add">
-      <input type="text" id="s-newcat" maxlength="20" placeholder="Body, Mind, Home…" aria-label="New category">
-      <button type="button" class="btn btn-ghost" id="s-addcat">Add</button>
-    </div>
-  </div>
-  <div class="toggle-row">
-    <p>Group by category<small>Sections everywhere, instead of one list</small></p>
-    <button class="sw" id="s-grouped" aria-pressed="false" aria-label="Group habits by category"></button>
-  </div>
-  <div class="toggle-row">
-    <p>Sound<small>A soft chime on check-in and nudge</small></p>
-    <button class="sw" id="s-sound" aria-pressed="true" aria-label="Enable sound"></button>
-  </div>
-  <div class="toggle-row">
-    <p>Desktop notification<small id="s-notif-state">Not enabled</small></p>
-    <button class="sw" id="s-notif" aria-pressed="false" aria-label="Enable notifications"></button>
-  </div>
-  <p class="note" id="s-note">Nudges arrive while this page is open in a tab — keep it pinned and it will find you.</p>
-  <div class="field" style="margin-top:18px">
-    <label>Weather on Today</label>
+  <div class="set-main">
+    <nav class="set-nav" id="s-nav" aria-label="Settings sections">
+      <button type="button" data-pane="tabs"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="16" rx="2.5"/><path d="M3 9.5h18M9 4v5.5M15 4v5.5"/></svg><span><b>Tabs</b><small>What's in the menu</small></span></button>
+      <button type="button" data-pane="wall"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 3H5a2 2 0 0 0-2 2v4M15 3h4a2 2 0 0 1 2 2v4M21 15v4a2 2 0 0 1-2 2h-4M3 15v4a2 2 0 0 0 2 2h4"/></svg><span><b>Wall mode</b><small>For a shared tablet</small></span></button>
+      <button type="button" data-pane="habits"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M8.4 12.2l2.5 2.5 4.8-5.2"/></svg><span><b>Habits</b><small>Categories and weather</small></span></button>
+      <button type="button" data-pane="chores"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.5v7.5M7.5 14.5a4.5 4.5 0 0 1 9 0zM7.5 14.5L5.5 21.5h13l-2-7M12 18v3.5"/></svg><span><b>Chores</b><small>The list, people and days</small></span></button>
+      <button type="button" data-pane="workout"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 6.5v11M4 9v6M17 6.5v11M20 9v6M7 12h10"/></svg><span><b>Workout settings</b><small>Sets, rest and colors</small></span></button>
+      <button type="button" data-pane="remind"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 16V11a6 6 0 0 1 12 0v5l1.5 2h-15zM10 21h4"/></svg><span><b>Reminders and sound</b><small>Nudges and chimes</small></span></button>
+      <button type="button" data-pane="data"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12a8 8 0 0 1 14-5.3L20 9M20 4v5h-5M20 12a8 8 0 0 1-14 5.3L4 15M4 20v-5h5"/></svg><span><b>Sync and backup</b><small>Your devices and data</small></span></button>
+    </nav>
+    <div class="set-panes" id="s-panes">
+
+      <section data-pane="tabs">
+        <h3>Tabs</h3>
+        <p class="note">Habits and Tasks are always there. Turning a tab off hides it and keeps its data.</p>
+        <div class="toggle-row">
+          <p>Chores<small>Who did what around the house</small></p>
+          <button type="button" class="sw" id="s-chores" aria-pressed="true" aria-label="Show the Chores tab"></button>
+        </div>
+        <div class="toggle-row">
+          <p>Recipe book<small>Your recipe book, opened here. It needs the internet, and keeps favorites and notes on each device</small></p>
+          <button type="button" class="sw" id="s-recipes" aria-pressed="false" aria-label="Show the Recipes tab"></button>
+        </div>
+        <div class="toggle-row">
+          <p>Workout mode<small>Logging sets, kept apart from habits and tasks</small></p>
+          <button type="button" class="sw" id="s-workout" aria-pressed="false" aria-label="Enable workout mode"></button>
+        </div>
+      </section>
+
+      <section data-pane="wall">
+        <h3>Wall mode</h3>
+        <p class="note">Fills a shared tablet with the sections you pick, bigger, and keeps the screen on. Start it from any tab with the corners button at the top, and it opens on that tab.</p>
+        <h4>Show on this device</h4>
+        <div class="dw-list" id="s-wall-list"></div>
+        <p class="note err" id="s-wall-msg" role="status"></p>
+        <div class="toggle-row">
+          <p>Code to leave<small>4 digits, or empty for none. Keeps casual hands out; it isn't real security</small><small id="s-ch-pin-msg" role="status"></small></p>
+          <input type="text" id="s-ch-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="None" aria-label="Code to leave wall mode">
+        </div>
+        <button type="button" class="btn btn-primary btn-big" id="s-wall">Start wall mode</button>
+      </section>
+
+      <section data-pane="habits">
+        <h3>Habits</h3>
+        <h4>Categories</h4>
+        <div class="cat-rows field" id="s-cats"></div>
+        <p class="times-empty" id="s-cats-empty" hidden>No categories yet. Habits stay in one list.</p>
+        <div class="time-add field">
+          <input type="text" id="s-newcat" maxlength="20" placeholder="Body, Mind, Home…" aria-label="New category">
+          <button type="button" class="btn btn-soft" id="s-addcat">Add</button>
+        </div>
+        <div class="toggle-row">
+          <p>Group by category<small>Sections everywhere, instead of one list</small></p>
+          <button type="button" class="sw" id="s-grouped" aria-pressed="false" aria-label="Group habits by category"></button>
+        </div>
+        <h4>Weather on Today</h4>
+        <div class="field">
     <div class="cat-picks" id="s-wx-unit">
       <button type="button" data-wxu="c">°C</button>
       <button type="button" data-wxu="f">°F</button>
@@ -2341,30 +2533,18 @@ body.railed{padding-left:92px}
       <button type="button" class="btn btn-ghost" id="s-wx-here">Use my location</button>
     </div>
     <p class="note" id="s-wx-note">Wind is shown in km/h. Kept on this device only.</p>
-  </div>
-  <div class="toggle-row" style="margin-top:14px">
-    <p>Chores<small>A Chores tab for logging who did what around the house. Turning it off keeps the log</small></p>
-    <button class="sw" id="s-chores" aria-pressed="true" aria-label="Show the Chores tab"></button>
-  </div>
-  <div class="toggle-row" style="margin-top:14px">
-    <p>Recipe book<small>A Recipes tab that opens your recipe book here. It needs the internet, and keeps favorites and notes on each device</small></p>
-    <button class="sw" id="s-recipes" aria-pressed="false" aria-label="Show the Recipes tab"></button>
-  </div>
-  <div class="toggle-row" style="margin-top:14px">
-    <p>Wall mode<small>For a shared tablet: only the sections you pick, and the screen stays on</small></p>
-    <button type="button" class="btn btn-soft" id="s-wall" style="flex:none">Set up</button>
-  </div>
-  <div class="toggle-row" style="margin-top:14px">
-    <p>Wall mode code<small>4 digits to leave wall mode on a shared tablet. Empty means no code. For casual privacy, not real security</small><small id="s-ch-pin-msg" role="status"></small></p>
-    <input type="text" id="s-ch-pin" inputmode="numeric" maxlength="4" autocomplete="off" placeholder="None" aria-label="Wall mode code">
-  </div>
-  <div class="toggle-row" style="margin-top:14px">
-    <p>Workout mode<small>A Workout tab for logging sets, kept apart from habits and tasks</small></p>
-    <button class="sw" id="s-workout" aria-pressed="false" aria-label="Enable workout mode"></button>
-  </div>
-  <div class="s-wo" id="s-wo" hidden>
-    <details id="s-wo-det">
-      <summary>Workout settings</summary>
+        </div>
+      </section>
+
+      <section data-pane="chores">
+        <h3>Chores</h3>
+        <button type="button" class="set-go" id="s-ch-list"><span><b>Chores and people</b><small>Names, minutes, rooms and how often</small></span></button>
+        <button type="button" class="set-go" id="s-ch-plan"><span><b>Plan by day</b><small>Laundry on Monday, and so on</small></span></button>
+        <button type="button" class="set-go" id="s-ch-look"><span><b>Layout on this device</b><small>How the page looks, and who shows</small></span></button>
+      </section>
+
+      <section data-pane="workout" id="s-wo">
+        <h3>Workout settings</h3>
       <div class="ws-body" id="ws-body">
     <div class="field">
       <label>A tap on a circle logs</label>
@@ -2469,14 +2649,37 @@ body.railed{padding-left:92px}
       <div class="data-row"><button type="button" class="btn btn-ghost" id="ws-guide">Replay setup guide</button>
         <button type="button" class="btn btn-ghost" id="ws-help">How workout mode works</button></div>
       </div>
-    </details>
-  </div>
-  <div class="field dlg-extra">
-    <label>Sync across devices</label>
-    <div id="s-sync"></div>
-  </div>
-  <div class="field">
-    <label>Your data</label>
+      </section>
+
+      <section data-pane="remind">
+        <h3>Reminders and sound</h3>
+        <div class="toggle-row">
+          <p>Nudges<small>Only when a habit is still open</small></p>
+          <button type="button" class="sw" id="s-remind" aria-pressed="true" aria-label="Enable daily nudges"></button>
+        </div>
+        <h4>Nudge me at</h4>
+        <div class="times" id="s-times"></div>
+        <p class="times-empty" id="s-times-empty" hidden>No times set yet.</p>
+        <div class="time-add field">
+          <input type="time" id="s-newtime" value="20:30" aria-label="New nudge time">
+          <button type="button" class="btn btn-soft" id="s-addtime">Add time</button>
+        </div>
+        <div class="toggle-row">
+          <p>Desktop notification<small id="s-notif-state">Not enabled</small></p>
+          <button type="button" class="sw" id="s-notif" aria-pressed="false" aria-label="Enable notifications"></button>
+        </div>
+        <div class="toggle-row">
+          <p>Sound<small>A soft chime on check-in and nudge</small></p>
+          <button type="button" class="sw" id="s-sound" aria-pressed="true" aria-label="Enable sound"></button>
+        </div>
+        <p class="note" id="s-note">Nudges arrive while this page is open in a tab. Keep it pinned and it will find you.</p>
+      </section>
+
+      <section data-pane="data">
+        <h3>Sync and backup</h3>
+        <h4>Sync across devices</h4>
+        <div class="field" id="s-sync"></div>
+        <h4>Your data</h4>
     <div class="data-row">
       <button type="button" class="btn btn-soft" id="s-export">
         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
@@ -2494,10 +2697,8 @@ body.railed{padding-left:92px}
         <button type="button" class="btn btn-remove" id="s-import-yes">Replace my data</button>
       </div>
     </div>
-  </div>
-  <div class="dlg-actions">
-    <div style="flex:1"></div>
-    <button type="button" class="btn btn-primary" id="s-close">Done</button>
+      </section>
+    </div>
   </div>
 </dialog>
 
@@ -2741,7 +2942,7 @@ footer{padding-top:36px; display:flex; flex-wrap:wrap; gap:10px 24px; color:var(
     <span class="eyebrow">Groundwork · Workout mode</span>
     <h1>Every lift is a <em>circle</em>.</h1>
     <p class="lede">Workout mode logs sets the way Groundwork logs habits: tap a circle when it's done. It plans your week, picks what's due, tells you when to go up in weight, and keeps your training apart from your habits and tasks.</p>
-    <div class="where"><span>Turn it on:</span><kbd>⚙ Settings</kbd><span class="arr">→</span><kbd>Workout mode</kbd><span class="arr">→</span><span>a Workout tab appears</span></div>
+    <div class="where"><span>Turn it on:</span><kbd>⚙ Settings</kbd><span class="arr">→</span><kbd>Tabs</kbd><span class="arr">→</span><kbd>Workout mode</kbd><span class="arr">→</span><span>a Workout tab appears</span></div>
   </div>
   <div class="specimens" aria-hidden="true">
     <div class="circ rec" style="--pct:0%"><svg class="ring" viewBox="0 0 100 100" data-ring="0"></svg>
@@ -3147,11 +3348,14 @@ function normalize(raw){
       s.tasks.push({
         id: String(t.id || uid()),
         text: t.text.slice(0, 80),
-        mins: Math.max(5, Math.min(60, Math.round(+t.mins || 15))),
+        mins: Math.max(1, Math.min(600, Math.round(+t.mins || 15))),
         day: t.day,
         done: !!t.done,
         doneAt: typeof t.doneAt === "string" ? t.doneAt : null
       });
+      var nt = s.tasks[s.tasks.length - 1];
+      if (typeof t.icon === "string" && t.icon) nt.icon = t.icon.slice(0, 12);
+      if (t.chore) { nt.chore = String(t.chore); nt.who = t.who ? String(t.who) : ""; nt.entry = t.entry ? String(t.entry) : ""; }
     });
   }
   if (Array.isArray(raw.sessions)) {
@@ -3518,11 +3722,25 @@ function applyTileSize(){ document.documentElement.style.setProperty("--tile", c
 // (never grow them past the layout's size) until the page height fits. Measuring
 // the real page covers every case at once: auto rows, boards, grouped sections.
 var FIT_MQ = window.matchMedia ? window.matchMedia("(min-width: 900px)") : null;
+// On the wall it's the other way round: grow them until the screen is full.
+function wallFit(){
+  if (section !== "habits" || view !== "today" || arranging) return;
+  var root = document.documentElement, L = curLayout(), W = tilesEl.clientWidth;
+  var hi = boardOn() ? (W - 10 * (L.cols - 1)) / L.cols : W, lo = Math.min(96, hi);
+  for (var i = 0; i < 11; i++) {
+    var mid = (lo + hi) / 2;
+    tilesEl.style.setProperty("--ws", mid + "px");
+    if (root.scrollHeight <= window.innerHeight + 1) lo = mid; else hi = mid;
+  }
+  tilesEl.style.setProperty("--ws", Math.floor(lo) + "px");
+}
 function fitToScreen(){
   tilesEl.style.removeProperty("--tile");
+
   // workout circles keep their own size (Workout settings) and the page scrolls:
   // shrinking them to fit made the text too small to read on laptops
   if (section === "workout") { woTilesEl.style.setProperty("--tile", state.workout.size); return; }
+  if (wallOn()) { wallFit(); return; }
   var el = tilesEl;
   if (arranging || section !== "habits" || view !== "today") return;
   if (!FIT_MQ || !FIT_MQ.matches) return;
@@ -3912,6 +4130,38 @@ function ago(day){
   return n <= 1 ? "yesterday" : n + " days ago";
 }
 
+function taskById(id){ return state.tasks.filter(function(t){ return t.id === id; })[0] || null; }
+/* ---- a task can stand for a chore ----
+   t.chore is the chore's id, t.who the person, t.entry the line it put in the chore log.
+   Finishing the task logs the chore; reopening it takes that line out again. */
+function taskWho(t){ return chFind(chLivePeople(), t.who) || chMe(); }
+// its length with any extra time added, or the time it really took if that ran longer
+function taskMins(t){
+  var spent = state.sessions.reduce(function(a, x){ return x.taskId === t.id ? a + x.spent : a; }, 0);
+  return Math.max(t.mins, Math.round(spent / 60));
+}
+function taskFinish(t){
+  t.done = true; t.doneAt = TODAY + "T" + nowHM();
+  if (!t.chore || !chFind(state.chores.list, t.chore)) return;
+  var e = chNewEntry(t.chore, taskWho(t).id, TODAY, chMin(taskMins(t), t.mins));
+  t.entry = e.id;
+}
+function taskReopen(t){
+  t.done = false; t.doneAt = null;
+  // drop only the untimed entry a tick created; real focus time stays logged
+  state.sessions = state.sessions.filter(function(x){ return !(x.taskId === t.id && !x.spent); });
+  if (t.entry) { chForget(t.entry); t.entry = ""; }
+}
+function taskToast(t){
+  var e = t && t.entry && chFind(state.chores.log, t.entry); if (!e) return false;
+  chToast("Logged in Chores: " + chJob(e.c).name + (chLivePeople().length > 1 ? " \u00b7 " + chPerson(e.w).name : "") + " \u00b7 " + chLen(e.m), e.id, t.id);
+  return true;
+}
+function taskIcon(t){
+  var c = t.chore && chFind(state.chores.list, t.chore);
+  return c ? '<span class="tic">' + chIcon(c) + "</span>" : t.icon ? '<span class="tic" aria-hidden="true">' + esc(t.icon) + "</span>" : "";
+}
+
 function renderTasks(){
   var now = parseKey(TODAY);
   document.getElementById("task-date").textContent =
@@ -3945,7 +4195,7 @@ function renderTasks(){
     tasksEl.innerHTML = '<div class="empty"><h2>' +
       (taskList === "today" ? "Today is empty" : "Nothing outstanding") + "</h2><p>" +
       (taskList === "today"
-        ? "Add a few small things you want off your plate. Give each one a length \u2014 an hour at most."
+        ? "Tap a few things you want off your plate: chores, errands, or anything you type in."
         : "Anything you do not finish today shows up here tomorrow, so nothing gets lost.") +
       '</p><button class="btn btn-primary" id="empty-add">Add tasks</button></div>';
     return;
@@ -3957,9 +4207,10 @@ function renderTasks(){
         (t.done ? "Reopen " : "Complete ") + esc(t.text) + '">' +
         '<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>' +
       "</button>" +
-      '<span class="ttext">' + esc(t.text) + "</span>" +
+      taskIcon(t) + '<span class="ttext">' + esc(t.text) +
+        (t.chore && chLivePeople().length > 1 ? "<small>" + chDot(taskWho(t)) + esc(taskWho(t).name) + "</small>" : "") + "</span>" +
       (taskList === "open" && !t.done ? '<span class="tage">' + ago(t.day) + "</span>" : "") +
-      '<span class="tmins">' + t.mins + "m</span>" +
+      '<span class="tmins">' + chLen(t.done ? taskMins(t) : t.mins) + "</span>" +
       (t.done ? "" :
         '<button class="row-btn" data-act="go" aria-label="Focus on ' + esc(t.text) + '">' +
         '<svg width="15" height="15" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg></button>') +
@@ -4011,8 +4262,7 @@ tasksEl.addEventListener("click", function(e){
   var btn = e.target.closest("button[data-act]");
   if (!btn) return;
   var row = btn.closest(".task"), id = row.dataset.id;
-  var t = null;
-  state.tasks.forEach(function(x){ if (x.id === id) t = x; });
+  var t = taskById(id);
   if (!t) return;
   if (btn.dataset.act === "go") { startQueue(taskList, id); return; }
   if (btn.dataset.act === "del") {
@@ -4024,15 +4274,13 @@ tasksEl.addEventListener("click", function(e){
   }
   // tick
   if (t.done) {
-    t.done = false;
-    t.doneAt = null;
-    // drop only the untimed entry this tick created; real focus time stays logged
-    state.sessions = state.sessions.filter(function(x){ return !(x.taskId === t.id && !x.spent); });
+    taskReopen(t);
+    chHideToast();
   } else {
-    t.done = true;
-    t.doneAt = TODAY + "T" + nowHM();
+    taskFinish(t);
     state.sessions.push({ id: uid(), taskId: t.id, text: t.text, day: TODAY, at: nowHM(), spent: 0, done: true });
     sndCheck();
+    if (!taskToast(t)) chHideToast();
   }
   scheduleSave();
   row.classList.toggle("done", t.done);
@@ -4048,9 +4296,16 @@ document.getElementById("btn-add-tasks").addEventListener("click", function(){ o
 
 function nowHM(){ var d = new Date(); return pad(d.getHours()) + ":" + pad(d.getMinutes()); }
 
-/* ---------------- add tasks (the dialog that stays open) ---------------- */
+/* ---------------- add tasks (the dialog that stays open) ----------------
+   Tapping covers the usual things: the chore list first, then things that aren't chores.
+   Typing is for anything else, and what was typed before is offered again. */
 var dlgAdd = document.getElementById("dlg-add");
-var addedCount = 0, dialMins = 15;
+var addedCount = 0, dialMins = 15, addedIds = [], addWho = "", addTab = "chores";
+var TASK_IDEAS = [
+  ["Email and messages", "\u{1F4E8}", 15], ["Make a phone call", "\u{1F4DE}", 10], ["Pay bills", "\u{1F4B3}", 15], ["Paperwork", "\u{1F4C4}", 25],
+  ["Run an errand", "\u{1F3C3}", 30], ["Groceries", "\u{1F6D2}", 45], ["Plan the week", "\u{1F4C5}", 15], ["Tidy my desk", "\u{1F5C2}\uFE0F", 10],
+  ["Read", "\u{1F4D6}", 25], ["Study or practice", "\u270F\uFE0F", 45], ["Go for a walk", "\u{1F6B6}", 30], ["Stretch", "\u{1F9D8}", 10]
+];
 var DIAL_CHIPS = [5, 10, 15, 25, 45];
 
 document.getElementById("dial-chips").innerHTML = DIAL_CHIPS.map(function(m){
@@ -4104,31 +4359,115 @@ function setDial(m){
   });
 })();
 
-function openAdd(){
-  addedCount = 0;
-  document.getElementById("t-text").value = "";
-  document.getElementById("t-added").textContent = "";
-  setDial(dialMins);
-  dlgAdd.showModal();
-  setTimeout(function(){ document.getElementById("t-text").focus(); }, 30);
+// today's open task for a chore or an idea, if it's on the list already
+function taskOnList(chore, text){
+  return tasksFor("today").filter(function(t){ return chore ? t.chore === chore : !t.chore && t.text === text; })[0] || null;
 }
+function addTask(text, mins, more){
+  var t = { id: uid(), text: text.slice(0, 80), mins: mins, day: TODAY, done: false, doneAt: null };
+  Object.keys(more || {}).forEach(function(k){ t[k] = more[k]; });
+  state.tasks.push(t); addedIds.push(t.id);
+  scheduleSave(); renderTasks(); paintAdd();
+}
+function dropTask(id){
+  state.tasks = state.tasks.filter(function(t){ return t.id !== id; });
+  scheduleSave(); renderTasks(); paintAdd();
+}
+function pickHTML(attrs, on, icon, name, sub){
+  return '<button type="button" ' + attrs + ' aria-pressed="' + on + '"><span class="tic" aria-hidden="true">' + icon + "</span><span><b>" + esc(name) + "</b><small>" + sub + "</small></span></button>";
+}
+function paintAdd(){
+  var people = chOnScreen(), me = chFind(people, addWho) || chMe(), html = "";
+  var hasChores = state.chores.on && state.chores.list.some(function(c){ return !c.off; });
+  if (addTab === "chores" && !hasChores) addTab = "ideas";
+  document.querySelectorAll("#t-tabs button").forEach(function(b){
+    b.setAttribute("aria-selected", String(b.dataset.tab === addTab));
+    if (b.dataset.tab === "chores") b.hidden = !hasChores;
+  });
+  document.getElementById("t-type").hidden = addTab !== "own";
+  if (addTab === "chores") {
+    // still to do first, then ones not planned for today, then the ones that are done
+    var seen = {}, open = [], done = [], rest;
+    chGroups(TODAY).forEach(function(g){ g.xs.forEach(function(x){ seen[x.c.id] = 1; (x.log.length ? done : open).push(x); }); });
+    rest = state.chores.list.filter(function(c){ return !c.off && !seen[c.id]; }).map(function(c){ return { c: c, log: [] }; });
+    var all = open.concat(rest, done);
+    html = '<p class="note">Finishing one of these logs it in Chores too.</p>' +
+      (people.length < 2 ? "" : '<div class="cat-picks t-who" role="group" aria-label="Who is doing it">' + people.map(function(p){
+        return '<button type="button" data-who="' + esc(p.id) + '" aria-pressed="' + (p === me) + '">' + chDot(p) + esc(p.name) + "</button>";
+      }).join("") + "</div>") +
+      '<div class="t-picks">' + all.map(function(x){
+        return pickHTML('data-chore="' + esc(x.c.id) + '"', !!taskOnList(x.c.id), chIcon(x.c), x.c.name, chLen(x.c.m) + (x.log.length ? " \u00b7 done " + x.lastDay : ""));
+      }).join("") + "</div>";
+  }
+  var known = {}, mine = [];
+  TASK_IDEAS.forEach(function(x){ known[x[0].toLowerCase()] = 1; });
+  state.tasks.slice().reverse().forEach(function(t){
+    var k = t.text.toLowerCase();
+    if (!t.chore && !known[k] && mine.length < 6) { known[k] = 1; mine.push([t.text, "\u2B50", t.mins]); }
+  });
+  if (addTab === "ideas") html = '<div class="t-picks">' + TASK_IDEAS.concat(mine).map(function(x){
+    return pickHTML('data-idea="' + esc(x[0]) + '" data-icon="' + (x[1] === "\u2B50" ? "" : x[1]) + '" data-m="' + x[2] + '"', !!taskOnList("", x[0]), x[1], x[0], chLen(x[2]) + (x[1] === "\u2B50" ? " \u00b7 typed before" : ""));
+  }).join("") + "</div>";
+  document.getElementById("t-ideas").innerHTML = html;
+
+  var added = addedIds.map(taskById).filter(Boolean);
+  addedCount = added.length;
+  document.getElementById("t-list").innerHTML = added.slice().reverse().map(function(t){
+    return '<div data-id="' + t.id + '">' + taskIcon(t) + "<b>" + esc(t.text) + (t.chore && people.length > 1 ? "<small>" + esc(taskWho(t).name) + "</small>" : "") + "</b>" +
+      '<button type="button" data-d="-5" aria-label="5 minutes less for ' + esc(t.text) + '"' + (t.mins <= 5 ? " disabled" : "") + ">\u2212</button><span>" + chLen(t.mins) + "</span>" +
+      '<button type="button" data-d="5" aria-label="5 minutes more for ' + esc(t.text) + '">+</button>' +
+      '<button type="button" class="x" data-d="x" aria-label="Take ' + esc(t.text) + ' off the list">\u00d7</button></div>';
+  }).join("");
+  document.getElementById("t-added").textContent = addedCount ? addedCount + (addedCount === 1 ? " task added" : " tasks added") : "Tap what you want to do";
+}
+document.getElementById("t-tabs").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  addTab = b.dataset.tab; paintAdd();
+  document.querySelector("#dlg-add .t-scroll").scrollTop = 0;
+  if (addTab === "own") document.getElementById("t-text").focus();
+});
+function openAdd(){
+  addTab = "chores"; addedIds = []; addWho = chMe().id;
+  document.getElementById("t-text").value = "";
+  setDial(dialMins);
+  paintAdd();
+  dlgAdd.showModal(); chLeftOpen(dlgAdd);
+  document.querySelector("#dlg-add .t-scroll").scrollTop = 0;
+}
+document.getElementById("t-ideas").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var d = b.dataset, on = d.who ? null : taskOnList(d.chore, d.idea), sel;
+  if (d.who) { addWho = d.who; paintAdd(); sel = '[data-who="' + CSS.escape(d.who) + '"]'; }
+  else {
+    if (on) dropTask(on.id);
+    else if (d.chore) { var c = chJob(d.chore); addTask(c.name, c.m, { chore: c.id, who: addWho, entry: "" }); }
+    else addTask(d.idea, +d.m, d.icon ? { icon: d.icon } : null);
+    sel = d.chore ? '[data-chore="' + CSS.escape(d.chore) + '"]' : '[data-idea="' + CSS.escape(d.idea) + '"]';
+  }
+  var again = document.querySelector("#t-ideas " + sel); if (again) again.focus({ preventScroll: true });
+});
+document.getElementById("t-list").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var id = b.closest("[data-id]").dataset.id, t = taskById(id); if (!t) return;
+  if (b.dataset.d === "x") { dropTask(id); return; }
+  // on to the next multiple of five, so 12 minutes goes to 15 or 10
+  t.mins = +b.dataset.d > 0 ? Math.min(240, Math.floor(t.mins / 5) * 5 + 5) : Math.max(5, Math.ceil(t.mins / 5) * 5 - 5);
+  scheduleSave(); renderTasks(); paintAdd();
+  var again = document.querySelector('#t-list [data-id="' + CSS.escape(id) + '"] [data-d="' + b.dataset.d + '"]'); if (again) again.focus({ preventScroll: true });
+});
 function addOne(){
   var input = document.getElementById("t-text");
   var text = input.value.trim();
   if (!text) { input.focus(); return; }
-  state.tasks.push({ id: uid(), text: text.slice(0, 80), mins: dialMins, day: TODAY, done: false, doneAt: null });
-  addedCount++;
-  scheduleSave();
   input.value = "";
-  input.focus();
-  var note = document.getElementById("t-added");
-  note.textContent = addedCount + (addedCount === 1 ? " task added" : " tasks added") + " \u00b7 keep going";
-  renderTasks();
+  addTask(text, dialMins);
+  input.focus({ preventScroll: true });
 }
 document.getElementById("t-add").addEventListener("click", addOne);
 document.getElementById("t-text").addEventListener("keydown", function(e){
   if (e.key === "Enter") { e.preventDefault(); addOne(); }
 });
+["input", "click"].forEach(function(n){ dlgAdd.addEventListener(n, function(){ if (dlgAdd.open) chLeftOpen(dlgAdd); }); });
 document.getElementById("t-close").addEventListener("click", function(){
   dlgAdd.close();
   if (addedCount) offerStart();
@@ -4181,9 +4520,7 @@ function startQueue(which, firstId){
 }
 
 function currentTask(){
-  var id = queue[qi], found = null;
-  state.tasks.forEach(function(t){ if (t.id === id) found = t; });
-  return found;
+  return taskById(queue[qi]);
 }
 
 function beginTask(){
@@ -4241,7 +4578,7 @@ function loop(now){
       run.over = true;
       run.nextPing = Date.now() + 60000;
       document.getElementById("focus-time").classList.add("up");
-      document.getElementById("focus-note").textContent = "Time is up \u2014 finish it, or take five more.";
+      document.getElementById("focus-note").textContent = "Time is up \u2014 finish it, or take a little more.";
       sndTimeUp();
       notify(run.text, "Time is up on this one.");
     }
@@ -4271,15 +4608,18 @@ function logSession(done){
 function finishTask(done){
   var t = currentTask();
   logSession(done);
-  if (done && t) { t.done = true; t.doneAt = TODAY + "T" + nowHM(); }
+  if (done && t) taskFinish(t);
   scheduleSave();
   qi++;
   if (qi < queue.length) {
     if (done) sndCheck();
     beginTask();
+    var e = done && t && t.entry && chFind(state.chores.log, t.entry);
+    if (e && run) document.getElementById("focus-note").textContent = chJob(e.c).name + " logged in Chores, " + chLen(e.m) + ".";
   } else {
     if (done) sndWin();
-    endFocus(done ? "Queue clear. That is the lot." : null);
+    endFocus(done && !(t && t.entry) ? "Queue clear. That is the lot." : null);
+    if (done) taskToast(t);
   }
 }
 
@@ -4299,15 +4639,18 @@ function flashNote(msg){
 
 document.getElementById("focus-done").addEventListener("click", function(){ finishTask(true); });
 document.getElementById("focus-skip").addEventListener("click", function(){ finishTask(false); });
-document.getElementById("focus-extend").addEventListener("click", function(){
-  if (!run) return;
-  run.total += 300;
+// More time is added to the task itself, so it's still there if you stop and come back,
+// and a chore is logged with it. Past the end, the extra minutes start from now.
+document.querySelector(".focus-actions").addEventListener("click", function(e){
+  var b = e.target.closest("[data-more]"), t = currentTask(); if (!b || !run || !t) return;
+  run.spent = spentSeconds();
+  run.total = Math.min(36000, Math.max(run.spent, run.total) + b.dataset.more * 60);
   run.left = Math.max(0, run.total - run.spent);
-  if (run.over && run.left > 0) {
-    run.over = false;
-    document.getElementById("focus-time").classList.remove("up");
-    document.getElementById("focus-note").textContent = "Five more minutes.";
-  }
+  run.over = false; run.pings = 0;
+  t.mins = Math.max(t.mins, Math.round(run.total / 60));
+  scheduleSave();
+  document.getElementById("focus-time").classList.remove("up");
+  document.getElementById("focus-note").textContent = b.dataset.more + " more minutes. That makes " + chLen(Math.round(run.total / 60)) + " in all.";
   paintTime();
 });
 document.getElementById("focus-pause").addEventListener("click", function(){
@@ -4371,7 +4714,8 @@ function render(){
   document.querySelector('#main-tabs [data-sec="chores"]').hidden = !state.chores.on;
   if (section === "chores" && !state.chores.on) { section = "habits"; applyNav(); return; }
   if (section !== "recipes") rbSeen = false;
-  if (section !== "chores") { chHideToast(); woHideTT(); }
+  if (section !== "chores") woHideTT();
+  if (section !== "chores" && section !== "tasks") chHideToast();
   chApplyWall();
   if (section === "chores") { renderChores(); return; }
   if (section === "recipes") { openRecipes(); return; }
@@ -5490,7 +5834,7 @@ function wxHere(){
     wxSetPlace({ name: "Your location", lat: +pos.coords.latitude.toFixed(3), lon: +pos.coords.longitude.toFixed(3) });
   }, function(){
     wxNote("Couldn’t get your location here. Type a city instead.");
-    if (!dlgSet.open) { wxSyncSettings(); dlgSet.showModal(); wxNote("Couldn’t get your location here. Type a city instead."); }
+    if (!dlgSet.open) { openSettings("habits"); wxNote("Couldn’t get your location here. Type a city instead."); }
     document.getElementById("s-wx-city").focus();
   }, { timeout: 10000, maximumAge: 30 * 60 * 1000 });
 }
@@ -5654,21 +5998,54 @@ function syncSettings(){
   swChores.setAttribute("aria-pressed", String(!!state.chores.on));
   document.getElementById("s-recipes").setAttribute("aria-pressed", String(state.recipes.on));
   document.getElementById("s-ch-pin").value = state.chores.pin; document.getElementById("s-ch-pin-msg").textContent = "";
-  document.getElementById("s-wo").hidden = !state.workout.on;
+  wallSyncSettings();
+  paintSetNav();
   if (state.workout.on) woRenderSettings();
   renderTimes();
   refreshNotifState();
   renderSync();
 }
-document.getElementById("btn-settings").addEventListener("click", function(){
+/* Settings: a list of sections beside the one that's open. On a phone the list comes
+   first and a section opens over it. */
+var SET_WIDE = window.matchMedia ? window.matchMedia("(min-width: 700px)") : { matches: true };
+var SET_FOR = { habits: "habits", tasks: "tabs", chores: "chores", recipes: "tabs", workout: "workout" };
+var setPane = null;
+function setHas(id){ return id === "chores" ? state.chores.on : id === "workout" ? state.workout.on : true; }
+function paintSetNav(){
+  if (setPane && !setHas(setPane)) setPane = "tabs";
+  document.querySelectorAll("#s-nav button").forEach(function(b){
+    b.hidden = !setHas(b.dataset.pane);
+    if (b.dataset.pane === setPane) b.setAttribute("aria-current", "true"); else b.removeAttribute("aria-current");
+  });
+  document.querySelectorAll("#s-panes > section").forEach(function(x){ x.classList.toggle("on", x.dataset.pane === setPane); });
+  dlgSet.classList.toggle("in", !!setPane);
+}
+function showPane(id){ setPane = id; paintSetNav(); document.getElementById("s-panes").scrollTop = 0; }
+function openSettings(pane){
+  setPane = pane || (SET_WIDE.matches ? SET_FOR[section] : null);
   syncSettings();
   wxSyncSettings();
-  document.getElementById("s-wo-det").open = section === "workout";
   pendingImport = null;
   document.getElementById("s-import-confirm").hidden = true;
   dataNote("");
-  dlgSet.showModal();
+  if (!dlgSet.open) dlgSet.showModal();
+  document.getElementById("s-panes").scrollTop = 0;
+}
+document.getElementById("btn-settings").addEventListener("click", function(){ openSettings(); });
+document.getElementById("s-nav").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  showPane(b.dataset.pane);
+  if (!SET_WIDE.matches) document.getElementById("s-back").focus();
 });
+document.getElementById("s-back").addEventListener("click", function(){
+  var was = setPane; showPane(null);
+  var b = document.querySelector('#s-nav [data-pane="' + was + '"]'); if (b) b.focus();
+});
+// turned to its side with the list open: there's room for a section beside it
+if (SET_WIDE.addEventListener) SET_WIDE.addEventListener("change", function(){ if (dlgSet.open && SET_WIDE.matches && !setPane) showPane(SET_FOR[section]); });
+document.getElementById("s-ch-list").addEventListener("click", function(){ chOpenManage(); });
+document.getElementById("s-ch-plan").addEventListener("click", function(){ chOpenPlan(); });
+document.getElementById("s-ch-look").addEventListener("click", function(){ chOpenLook(); });
 document.getElementById("s-close").addEventListener("click", function(){ dlgSet.close(); });
 swRemind.addEventListener("click", function(){
   state.reminder.on = !state.reminder.on;
@@ -8520,13 +8897,7 @@ document.getElementById("wd-close").addEventListener("click", function(){ dlgDay
 
 /* ---- workout settings ---- */
 var dlgWoSet = document.getElementById("ws-body");
-// Workout settings are a section of Settings; from the Workout tab it opens already expanded.
-function woOpenSettings(){
-  syncSettings();
-  document.getElementById("s-wo-det").open = true;
-  if (!dlgSet.open) dlgSet.showModal();
-  document.getElementById("s-wo").scrollIntoView({ block: "start" });
-}
+function woOpenSettings(){ openSettings("workout"); }
 function woRenderSettings(){
   var w = state.workout;
   dlgWoSet.querySelectorAll("[data-tap]").forEach(function(b){ b.setAttribute("aria-pressed", String(b.dataset.tap === w.tap)); });
@@ -9187,7 +9558,7 @@ swWorkout.addEventListener("click", function(){
     applyNav();
     if (!w.setup) woOpenGuide(WO_FULL_GUIDE);
   } else {
-    document.getElementById("s-wo").hidden = true;
+    paintSetNav();
     applyNav();
   }
 });
@@ -9242,7 +9613,7 @@ var CH_LOOKS = [
   ["rooms", "By room", "Chores grouped by room"]
 ];
 var CH_DAY = /^\d{4}-\d{2}-\d{2}$/;
-var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chEditId = null, chEditWho = null, chJust = null, chJustW = null;
+var chView = "today", chDay = null, chPeriod = "week", chShown = 30, chToastT = null, chToastId = null, chToastTask = null, chEditId = null, chEditWho = null, chJust = null, chJustW = null;
 var chAll = false;   // with a day plan on, look past it for a moment
 var chWho = null;   // who this device logs for
 try { chWho = localStorage.getItem(LS_KEY + ":chore-who"); } catch (e) {}
@@ -9476,7 +9847,7 @@ function chGuestBtn(){
 function chToolsHTML(){
   var n = state.chores.log.filter(function(e){ return e.d === chK(); }).length;
   return '<span class="ch-tools">' + (chWall ? '<button type="button" data-ch="logged">Logged (' + n + ")</button>" : "") + chGuestBtn() + (state.chores.plan.on ? '<button type="button" data-ch="all" aria-pressed="' + chAll + '">All chores</button>' : "") + '<button type="button" data-ch="look">Layout</button>' +
-    (wallRailed() ? "" : '<button type="button" class="ch-wallbtn" data-ch="wall">' + (chWall ? "Exit wall mode" : "Wall mode") + "</button>") + "</span>";
+    (chWallOn() && !wallRailed() ? '<button type="button" data-ch="wall">Exit wall mode</button>' : "") + "</span>";
 }
 /* ---- the one-tap layouts: every person has their own button on every chore ---- */
 function chPC(p){ return ' data-pc="' + p.c + '" style="' + chVar(p) + '"'; }
@@ -9576,15 +9947,22 @@ function chBigHTML(){
     chActionsHTML() +
     (day.length ? '<div class="log-day ch-list"><h3>' + chDayName(k) + "<span>Tap an entry to change it</span></h3>" + day.slice().reverse().map(chRowHTML).join("") + "</div>" : ""));
 }
-/* ---- wall mode: only the chores, for a tablet that stays up ---- */
-var WALL_SECS = [["habits", "Habits"], ["tasks", "Tasks"], ["chores", "Chores"], ["recipes", "Recipe book"]];
-var wallSecs = ["chores"], wallTouched = Date.now(), dlgWall = document.getElementById("dlg-wall");
-try { wallSecs = JSON.parse(localStorage.getItem(LS_KEY + ":wall-secs")) || wallSecs; } catch (e) {}
-if (!Array.isArray(wallSecs)) wallSecs = ["chores"];
+/* ---- wall mode: only the picked sections, for a tablet that stays up ----
+   It can start from any section and opens there. What it shows is asked once, the first
+   time; after that it's changed in Settings. */
+var WALL_SECS = [["habits", "Habits"], ["tasks", "Tasks"], ["chores", "Chores"], ["recipes", "Recipe book"], ["workout", "Workout"]];
+var wallSecs = ["chores"], wallSet = false, wallFrom = null, wallTouched = Date.now(), dlgWall = document.getElementById("dlg-wall");
+try {
+  var wallSaved = JSON.parse(localStorage.getItem(LS_KEY + ":wall-secs"));
+  if (Array.isArray(wallSaved) && wallSaved.length) { wallSecs = wallSaved; wallSet = true; }
+  wallFrom = localStorage.getItem(LS_KEY + ":wall-from");
+} catch (e) {}
+function wallCan(id){ return id === "chores" ? state.chores.on : id === "workout" ? state.workout.on : true; }
+// the picks, plus the section it was started from even if that isn't one of them
 function wallList(){
-  return WALL_SECS.map(function(x){ return x[0]; }).filter(function(id){ return wallSecs.indexOf(id) >= 0 && (id !== "chores" || state.chores.on); });
+  return WALL_SECS.map(function(x){ return x[0]; }).filter(function(id){ return (wallSecs.indexOf(id) >= 0 || id === wallFrom) && wallCan(id); });
 }
-function wallHome(){ var l = wallList(); return l.indexOf("chores") >= 0 ? "chores" : l[0]; }
+function wallHome(){ var l = wallList(); return l.indexOf(wallFrom) >= 0 ? wallFrom : l.indexOf("chores") >= 0 ? "chores" : l[0]; }
 function wallOn(){ return chWall && wallList().indexOf(section) >= 0; }
 function wallRailed(){ return wallOn() && wallList().join() !== "chores"; }   // chores alone has its own Exit button
 function wallIcon(id){ return document.querySelector('#main-tabs [data-sec="' + id + '"] svg').outerHTML; }
@@ -9601,35 +9979,61 @@ function paintRail(){
 document.getElementById("wall-rail").addEventListener("click", function(e){
   var b = e.target.closest("[data-wall]"); if (!b) return;
   if (b.dataset.wall === "exit") { chLeaveWall(); return; }
-  section = b.dataset.wall; applyNav(); window.scrollTo(0, 0);
+  section = b.dataset.wall; view = "today"; applyNav(); window.scrollTo(0, 0);
   var again = document.querySelector('#wall-rail [data-wall="' + section + '"]'); if (again) again.focus({ preventScroll: true });
 });
 function chLeaveWall(){ if (state.chores.pin) chOpenPin(); else chSetWall(false); }
-// left on habits or tasks for five minutes, the wall goes back to chores. A recipe stays put.
+// left on another section for five minutes, the wall goes back to where it started. A recipe or a workout stays put.
 ["pointerdown", "keydown"].forEach(function(n){ document.addEventListener(n, function(){ wallTouched = Date.now(); }, true); });
 function wallStray(){
-  if (!state || !wallOn() || section === "recipes" || section === wallHome() || run || Date.now() - wallTouched < 300000 || document.querySelector("dialog[open]")) return;
+  if (!state || !wallOn() || section === "recipes" || section === "workout" || section === wallHome() || run || Date.now() - wallTouched < 300000 || document.querySelector("dialog[open]")) return;
   section = wallHome(); applyNav(); window.scrollTo(0, 0);
 }
-function openWallSetup(){
-  document.getElementById("dw-list").innerHTML = WALL_SECS.map(function(x){
-    var no = x[0] === "chores" && !state.chores.on;
-    return no ? "" : '<button type="button" data-id="' + x[0] + '" aria-pressed="' + (wallSecs.indexOf(x[0]) >= 0) + '">' + wallIcon(x[0]) + "<b>" + x[1] + '</b><i aria-hidden="true"></i></button>';
+function wallRows(on){
+  return WALL_SECS.filter(function(x){ return wallCan(x[0]); }).map(function(x){
+    return '<button type="button" data-id="' + x[0] + '" aria-pressed="' + (on.indexOf(x[0]) >= 0) + '">' + wallIcon(x[0]) + "<b>" + x[1] + '</b><i aria-hidden="true"></i></button>';
   }).join("");
-  wallSetupOk(); dlgWall.showModal();
 }
-function wallPicked(){ return [].map.call(document.querySelectorAll('#dw-list [aria-pressed="true"]'), function(b){ return b.dataset.id; }); }
-function wallSetupOk(){ document.getElementById("dw-go").disabled = !wallPicked().length; }
+function wallPicked(box){ return [].map.call(document.querySelectorAll("#" + box + ' [aria-pressed="true"]'), function(b){ return b.dataset.id; }); }
+function wallSave(ids){
+  // a section that's switched off right now keeps its pick for when it's back
+  wallSecs = ids.concat(wallSecs.filter(function(id){ return wallSet && !wallCan(id); })); wallSet = true;
+  try { localStorage.setItem(LS_KEY + ":wall-secs", JSON.stringify(wallSecs)); } catch (e) {}
+}
+function enterWall(){
+  if (wallSet && wallSecs.some(wallCan)) { chSetWall(true); return; }
+  document.getElementById("dw-list").innerHTML = wallRows(wallSecs.concat([section]));
+  document.getElementById("dw-go").disabled = false;
+  dlgWall.showModal();
+}
 document.getElementById("dw-list").addEventListener("click", function(e){
   var b = e.target.closest("button"); if (!b) return;
-  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true")); wallSetupOk();
+  b.setAttribute("aria-pressed", String(b.getAttribute("aria-pressed") !== "true"));
+  document.getElementById("dw-go").disabled = !wallPicked("dw-list").length;
 });
 document.getElementById("dw-cancel").addEventListener("click", function(){ dlgWall.close(); });
 document.getElementById("dw-go").addEventListener("click", function(){
-  wallSecs = wallPicked();
-  try { localStorage.setItem(LS_KEY + ":wall-secs", JSON.stringify(wallSecs)); } catch (e) {}
-  document.querySelectorAll("dialog[open]").forEach(function(d){ d.close(); });
-  chSetWall(true);
+  wallSave(wallPicked("dw-list"));
+  dlgWall.close();
+  chSetWall(true, wallSecs.indexOf(section) < 0);
+});
+document.getElementById("btn-wall").addEventListener("click", enterWall);
+/* the same list in Settings, saved as it's tapped */
+function wallSyncSettings(){
+  document.getElementById("s-wall-list").innerHTML = wallRows(wallSecs);
+  document.getElementById("s-wall-msg").textContent = "";
+}
+document.getElementById("s-wall-list").addEventListener("click", function(e){
+  var b = e.target.closest("button"); if (!b) return;
+  var on = b.getAttribute("aria-pressed") === "true", last = on && wallPicked("s-wall-list").length < 2;
+  document.getElementById("s-wall-msg").textContent = last ? "Keep at least one." : "";
+  if (last) return;
+  b.setAttribute("aria-pressed", String(!on));
+  wallSave(wallPicked("s-wall-list"));
+});
+document.getElementById("s-wall").addEventListener("click", function(){
+  if (!wallSet) wallSave(wallPicked("s-wall-list"));
+  dlgSet.close(); enterWall();
 });
 function chWallOn(){ return chWall && section === "chores" && chView === "today"; }
 function chApplyWall(){
@@ -9650,10 +10054,16 @@ function chKeepAwake(on){
   }).catch(function(){ if (chWake === ask) chWake = null; });
 }
 document.addEventListener("visibilitychange", function(){ if (state) chKeepAwake(wallOn()); });
-function chSetWall(on){
-  chWall = on; chView = "today"; view = "today"; wallTouched = Date.now();
+function chSetWall(on, elsewhere){   // elsewhere: start on the first pick, not on the section that's open
+  chWall = on; chView = "today"; view = "today"; woView = "today"; wallTouched = Date.now();
+  reorder = false;
+  if (arranging) { arranging = false; arr = null; arrDrafts = null; arrSel = null; }
+  wallFrom = on && !elsewhere ? section : null;
   if (on) section = wallHome();
-  try { localStorage.setItem(LS_KEY + ":chore-wall", on ? "1" : "0"); } catch (e) {}
+  try {
+    localStorage.setItem(LS_KEY + ":chore-wall", on ? "1" : "0");
+    if (wallFrom) localStorage.setItem(LS_KEY + ":wall-from", wallFrom); else localStorage.removeItem(LS_KEY + ":wall-from");
+  } catch (e) {}
   if (on) chHideToast();
   applyNav(); window.scrollTo(0, 0);
 }
@@ -9948,26 +10358,36 @@ function chLogHTML(){
     }).join("") + (days.length > chShown ? '<button type="button" class="btn btn-soft" data-ch="more">Show older days</button>' : "");
 }
 
-function chHideToast(){ clearTimeout(chToastT); chToastEl.hidden = true; chToastId = null; }
-function chLogOne(c, p){
-  p = p || chMe();
-  var k = chK(), e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c: c.id, w: p.id, d: k, t: k === TODAY ? nowHM() : "", m: c.m, u: 0 };
+function chHideToast(){ clearTimeout(chToastT); chToastEl.hidden = true; chToastId = null; chToastTask = null; }
+function chToast(text, id, task){   // task: the finished task that logged it, so Undo reopens it as well
+  document.getElementById("ch-toast-text").textContent = text;
+  chToastEl.hidden = false; chToastId = id; chToastTask = task || null;
+  clearTimeout(chToastT);
+  chToastT = setTimeout(chHideToast, 7000);
+}
+function chNewEntry(chore, who, day, mins){
+  var e = { id: "e" + Date.now().toString(36) + Math.random().toString(36).slice(2, 7), c: chore, w: who, d: day, t: day === TODAY ? nowHM() : "", m: mins, u: 0 };
   state.chores.log.push(e);
   chSort(state.chores.log);
+  return e;
+}
+function chForget(id){   // remembered as deleted, so another device doesn't bring it back
+  state.chores.log = state.chores.log.filter(function(e){ return e.id !== id; });
+  if (state.chores.gone.indexOf(id) < 0) state.chores.gone.push(id);
+}
+function chLogOne(c, p){
+  p = p || chMe();
+  var e = chNewEntry(c.id, p.id, chK(), c.m);
   chJust = c.id; chJustW = p.id;
   sndCheck();
   scheduleSave();
   renderChores();
   var again = chEl.querySelector('[data-ch="log"][data-id="' + CSS.escape(c.id) + '"]' + (chLook === "buttons" ? "" : '[data-w="' + CSS.escape(p.id) + '"]'));
   if (again) again.focus({ preventScroll: true });
-  document.getElementById("ch-toast-text").textContent = c.name + " \u00b7 " + p.name + " \u00b7 " + chLen(e.m);
-  chToastEl.hidden = false; chToastId = e.id;
-  clearTimeout(chToastT);
-  chToastT = setTimeout(chHideToast, 7000);
+  chToast(c.name + " \u00b7 " + p.name + " \u00b7 " + chLen(e.m), e.id);
 }
 function chDelete(id){
-  state.chores.log = state.chores.log.filter(function(e){ return e.id !== id; });
-  if (state.chores.gone.indexOf(id) < 0) state.chores.gone.push(id);
+  chForget(id);
   if (chToastId === id) chHideToast();
   sndUndo(); scheduleSave(); render();
 }
@@ -9986,7 +10406,7 @@ chEl.addEventListener("click", function(e){
   if (a === "all") chAll = !chAll;
   if (a === "guests") chGuests = !chGuests;
   if (a === "logged") { chOpenLogged(); return; }
-  if (a === "wall") { if (chWall) chLeaveWall(); else openWallSetup(); return; }
+  if (a === "wall") { chLeaveWall(); return; }
   if (a === "edit") { chOpenEntry(id); return; }
   if (a === "manage") { chOpenManage(); return; }
   if (a === "csv") { chCSV(); return; }
@@ -10001,7 +10421,11 @@ chEl.addEventListener("click", function(e){
   var back = chEl.querySelector('[data-ch="' + a + '"]' + (id ? '[data-id="' + CSS.escape(id) + '"]' : ""));
   if (back) back.focus({ preventScroll: true });
 });
-document.getElementById("ch-toast-undo").addEventListener("click", function(){ if (chToastId) chDelete(chToastId); });
+document.getElementById("ch-toast-undo").addEventListener("click", function(){
+  var t = chToastTask && taskById(chToastTask);
+  if (t) { taskReopen(t); chHideToast(); sndUndo(); scheduleSave(); render(); }
+  else if (chToastId) chDelete(chToastId);
+});
 document.getElementById("ch-toast-edit").addEventListener("click", function(){ if (chToastId) chOpenEntry(chToastId); });
 
 /* ---- one entry ---- */
@@ -10173,7 +10597,6 @@ function chCSV(){
   });
   saveFile("groundwork-chores-" + TODAY + ".csv", rows.map(function(r){ return r.map(csvCell).join(","); }).join("\n") + "\n", "text/csv", flashNote);
 }
-document.getElementById("s-wall").addEventListener("click", openWallSetup);
 document.getElementById("s-recipes").addEventListener("click", function(){
   state.recipes.on = !state.recipes.on;
   this.setAttribute("aria-pressed", String(state.recipes.on));
@@ -10183,6 +10606,7 @@ var swChores = document.getElementById("s-chores");
 swChores.addEventListener("click", function(){
   state.chores.on = !state.chores.on; state.chores.at = Date.now();
   swChores.setAttribute("aria-pressed", String(state.chores.on));
+  wallSyncSettings(); paintSetNav();
   scheduleSave(); render();
 });
 
@@ -10190,7 +10614,7 @@ swChores.addEventListener("click", function(){
 function start(){
   updateGroupBtn();
   setDial(15);
-  if (chWall && wallList().length) section = wallHome();   // a wall tablet comes back to its chores
+  if (chWall && wallList().length) section = wallHome();   // a wall tablet comes back to where it was started
   applyNav();
   if (window.matchMedia) {
     var mq = window.matchMedia("(prefers-color-scheme: dark)");

@@ -26,7 +26,7 @@ of it; that would overwrite real history.
 
 ## Backups
 
-Settings → **Your data**:
+Settings → **Sync and backup**:
 
 - **Download backup** saves `groundwork-backup-YYYY-MM-DD.json` — every habit, check-in,
   task, layout and setting.
@@ -63,7 +63,7 @@ and text boxes are 16px so iOS doesn't zoom in on them.
 ## Weather
 
 Today shows the current weather under the date: temperature, conditions, high/low, "feels
-like" when it differs by 2° or more, and wind (always km/h). Settings → **Weather on Today**
+like" when it differs by 2° or more, and wind (always km/h). Settings → **Habits**
 picks °C, °F or Off, and the place: type a city (**Set city**) or **Use my location**.
 Clicking the temperature on Today also flips °C/°F. Data comes from Open-Meteo (free, no
 key), is refreshed every 30 minutes, and the place and unit are kept in this browser's
@@ -71,7 +71,7 @@ localStorage only (`day-rings-v1:weather`), never in the shared data.
 
 ## Chores
 
-The **Chores** tab logs who did what around the house. Settings → **Chores** hides it
+The **Chores** tab logs who did what around the house. Settings → **Tabs** hides it
 (the log is kept).
 
 - **Chores:** pick who did it, then tap the chore. Daily chores reset each day, weekly ones
@@ -89,14 +89,9 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   always show; ones with no day picked show until they're done that week or month. **Keep
   missed chores** lists undone ones under Left over until they're done or due again (`chDue`);
   off, they drop away. **All chores** looks past the plan.
-- **Wall mode** (screens over 640px) is for a shared tablet: it hides the rest of the app,
-  keeps the screen awake where the browser allows it, opens on Chores, holds back habit
-  reminders, and returns to today a minute after someone looks at another day.
+- In wall mode (below), Chores returns to today a minute after someone looks at another day.
   **Logged** lists the day's entries to edit or remove. Dialogs left open
   there close after a minute.
-- **Wall mode code** (Settings, optional) asks for 4 digits to leave wall mode. It's shared by
-  all devices and readable in Settings, the synced data and backups, so it keeps casual hands
-  out rather than securing anything.
 - **Tally:** time, share and number of chores per person, and a table by chore, for this
   week, last week, this month or all time. Time is each chore's set minutes unless the
   entry was edited. **Week by week** charts each person's hours for the last eight weeks,
@@ -107,12 +102,6 @@ The **Chores** tab logs who did what around the house. Settings → **Chores** h
   room (used by By room; guessed from the name until picked).
   Removing a chore or person keeps their past entries.
 
-- **What the wall shows.** Starting wall mode (from Chores or Settings) asks which of Habits,
-  Tasks, Chores and Recipe book to show. With more than Chores picked, a side bar (a bottom bar
-  under 900px) switches between them. Left alone on Habits or Tasks for five minutes it returns to
-  Chores, unless a focus session is running; a recipe stays up. The pick is per device
-  (`day-rings-v1:wall-secs`).
-
 The layout, wall mode and who shows are per device (`day-rings-v1:chore-look`, `:chore-wall`,
 `:chore-show`), not synced.
 Data is in `state.chores`. Other data syncs as "newest copy wins", but chore entries from
@@ -121,9 +110,43 @@ This also means that importing an older backup while signed in brings back entri
 device still has. Both people sign in to the same account, so they also share its habits,
 tasks and workouts.
 
+## Wall mode
+
+For a shared tablet that stays up. The corners button in the header (screens over 640px) starts it
+from any section, and it opens on that section.
+
+- **What it shows** is asked once, the first time, and kept on that device (`day-rings-v1:wall-secs`).
+  After that it's changed only in Settings > Wall mode. Started from a section that isn't one of the
+  picks, it shows that one too until wall mode ends (`:wall-from`).
+- A side bar (a bottom bar under 900px) switches sections. Left alone for five minutes it goes back to
+  the section it was started from, unless a focus session is running; a recipe or a workout stays up.
+- It hides the rest of the app, keeps the screen awake where the browser allows it, and holds back
+  habit reminders if Habits isn't picked. Dialogs left open close after a minute.
+- **Sizes.** Habits grow until they fill the screen (`wallFit`), whatever the layout's circle size;
+  tasks, the focus timer and Add tasks are written large (`body.ch-wall` rules).
+- **Code to leave** (Settings > Wall mode, optional) asks for 4 digits. It's shared by all devices and
+  readable in Settings, the synced data and backups, so it keeps casual hands out rather than securing
+  anything.
+
+## Tasks
+
+- **Add tasks** is mostly tapping: **Chores** lists the chore list (what's still to do first), **Not
+  chores** has everyday things (`TASK_IDEAS`) plus what was typed before, and **Type one** is for
+  anything else. Tapping again takes it off. The list at the bottom changes the minutes.
+- **A task from a chore** keeps the chore, the person and, once done, the log entry it made
+  (`chore`, `who`, `entry`). Finishing it logs the chore; reopening it, or Undo, removes that entry.
+- **Minutes logged** are the task's length with any extra time added in the timer (30 + 15 logs 45),
+  or the time it really took if that ran longer (`taskMins`).
+
+## Settings
+
+Sections on the left, the open one on the right; on a phone the list comes first. It opens on the
+section for the tab you're on. Chores and Workout only appear while their tabs are on. To add one, give
+it a button in `#s-nav` and a `section[data-pane]` in `#s-panes`.
+
 ## Recipes
 
-Settings > Recipe book adds a Recipes tab. It shows the separate `recipe_book` project's own
+Settings > Tabs > Recipe book adds a Recipes tab. It shows the separate `recipe_book` project's own
 GitHub Pages site in a frame (`RECIPES_URL`), so nothing is copied and new recipes appear once
 that repo is pushed. The frame is made on first open and kept, so a recipe holds its place and its
 timers run on while another section is up; the first look on a new day reloads it. It needs the
@@ -131,7 +154,7 @@ internet, and its favorites and notes stay in each browser.
 
 ## Workout mode
 
-Off by default. Settings → **Workout mode** adds a **Workout** tab after Habits and Tasks
+Off by default. Settings → **Tabs** → **Workout mode** adds a **Workout** tab after Habits and Tasks
 and opens a setup guide the first time: how a tap logs sets, lb or kg, which exercises
 (picked from a list grouped by muscle, with Select all per group or for everything),
 your starting numbers, and an optional weekly plan of muscle groups. Starting numbers go
@@ -214,8 +237,8 @@ It lives in its own slice of the data, `workout`, and never touches habits or ta
   `groundwork.html` and shows it in an iframe, so its styles never mix with the app's.
   After editing `workout-guide.html`, paste its contents (minus the `<title>` and the
   `claude:viewport-fit-sides` meta line) into that template.
-- **Workout settings** are a section of the main Settings (the gear), opened already
-  expanded when you're on the Workout tab.
+- **Workout settings** are a section of the main Settings (the gear), which opens on it
+  from the Workout tab.
 - **Rearrange** (on Today) orders exercises within a group: drag circles, or rows by their
   handle on a phone, or use the arrows. Arrows beside a group's name (or on its card) move
   the whole group. Workout settings decide whether today's planned groups jump to the top.
